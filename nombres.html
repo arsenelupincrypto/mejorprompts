@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090d16">
+    <title>Creador de Marca Paso a Paso | MejorPrompts.es</title>
+    <meta name="description" content="Crea el branding de tu negocio paso a paso: nombres, slogans, dominios, logo y herramientas. IA a prueba de fallos.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155;
+            --accent: #38bdf8; --gold: #f59e0b; --success: #10b981; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+            --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+        .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 18px; }
+        
+        /* HONEYPOT */
+        .hp-field { position: absolute; left: -9999px; opacity: 0; height: 0; width: 0; z-index: -1; }
+
+        /* BARRA SUPERIOR */
+        .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 20px; }
+        .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+        .brand span { color: var(--accent); }
+        .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; text-decoration: none; transition: all .15s; border: 1px solid var(--border); }
+        .btn-back:hover { color: var(--text); border-color: var(--accent); }
+
+        .bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .lang { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+        .lang-btn { font: inherit; font-size: 0.78rem; font-weight: 700; min-width: 38px; min-height: 28px; padding: 0 8px; background: transparent; color: var(--muted); border: 0; border-radius: 6px; cursor: pointer; transition: all .15s; }
+        .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+        
+        /* HERO */
+        .hero { text-align: center; margin-bottom: 30px; }
+        .hero h1 { font-family: var(--serif); font-size: 2rem; margin: 0 0 10px; }
+        .hero p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+        /* CAJA PRINCIPAL */
+        .main-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+        .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 0; }
+        .field label { font-size: 1rem; font-weight: 800; color: var(--accent); }
+        .field input { width: 100%; background: #050811; border: 2px solid var(--border); color: var(--text); padding: 16px; border-radius: 10px; font: inherit; font-size: 1.05rem; }
+        .field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56,189,248,0.2); }
+
+        /* PASOS / TARJETAS */
+        .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 20px; overflow: hidden; transition: border-color 0.3s; }
+        .step-card:hover { border-color: rgba(56, 189, 248, 0.4); }
+        
+        .step-header { padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; flex-wrap: wrap; cursor: pointer; background: var(--surface-2); }
+        .step-title-group { display: flex; align-items: center; gap: 12px; }
+        .step-icon { font-size: 1.5rem; }
+        .step-title { margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--text); }
+        .step-desc { font-size: 0.85rem; color: var(--muted); margin: 4px 0 0; }
+
+        .btn-step { background: var(--accent); color: #090d16; border: 0; padding: 10px 20px; border-radius: 8px; font-weight: 800; font-size: 0.9rem; cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 6px; }
+        .btn-step:hover { filter: brightness(1.1); transform: translateY(-1px); }
+        .btn-step:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+        .step-content { padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.4s ease; background: #050811; border-top: 1px solid transparent; }
+        .step-content.active { max-height: 2000px; padding: 20px; border-top-color: var(--border); }
+        
+        .result-text { font-family: var(--mono); font-size: 0.9rem; color: #f1f5f9; white-space: pre-wrap; line-height: 1.6; margin: 0; }
+        .result-text strong { color: var(--accent); }
+        
+        .domain-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+        .domain-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 700; transition: all .15s; display: flex; align-items: center; gap: 8px; }
+        .domain-btn:hover { border-color: var(--success); color: var(--success); background: rgba(16, 185, 129, 0.1); transform: translateY(-2px); }
+
+        .btn-copy-small { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; margin-top: 15px; transition: all .15s; display: inline-flex; align-items: center; gap: 4px; }
+        .btn-copy-small:hover { color: var(--text); border-color: var(--accent); }
+
+        .prompt-rescue-box { display: none; background: linear-gradient(180deg, rgba(245, 158, 11, 0.1), #050811); border: 1px dashed var(--gold); border-radius: 10px; padding: 16px; margin-top: 20px; }
+        .prompt-rescue-box.visible { display: block; animation: fadeIn .4s ease-out; }
+        .prompt-rescue-title { color: var(--gold); font-size: 0.9rem; font-weight: 800; margin: 0 0 8px; display: flex; align-items: center; gap: 6px; }
+        .prompt-rescue-text { font-family: var(--mono); font-size: 0.8rem; color: var(--text); background: #000; padding: 12px; border-radius: 6px; border: 1px solid var(--border); margin-bottom: 10px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ========================================== */
+        /* MODAL Y CARRUSEL                           */
+        /* ========================================== */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(9, 13, 22, 0.9); backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 99999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.show { opacity: 1; pointer-events: all; }
+        
+        .modal-box {
+            background: var(--surface); border: 2px solid var(--accent);
+            border-radius: 20px; padding: 24px; text-align: center;
+            max-width: 480px; width: 90%; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-overlay.show .modal-box { transform: scale(1); }
+        
+        .modal-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 5px; color: var(--text); }
+        .modal-text { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+        
+        .modal-timer { 
+            font-size: 3.5rem; font-weight: 800; color: var(--accent); 
+            font-family: var(--mono); margin-bottom: 10px; line-height: 1;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+        .modal-subtext { color: var(--gold); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+
+        .modal-carousel {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #050811;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .carousel-img.active {
+            opacity: 1;
+        }
+
+        /* BANNER Y MONETIZACIÓN */
+        .ad-inline { margin: 20px 0; text-align: center; }
+        .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
+        #banner-cpm { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        #ad-inner { width: 728px; height: 90px; transform-origin: top center; }
+
+        .support-bar { margin: 20px 0 40px; background: rgba(19, 28, 46, 0.6); border: 1px solid var(--border); border-radius: 16px; padding: 26px 20px 20px; text-align: center; }
+        .support-head { margin-bottom: 22px; }
+        .support-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+        .support-title { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; color: var(--text); }
+        .support-desc { margin: 0 auto; color: var(--muted); font-size: 0.92rem; max-width: 60ch; line-height: 1.5; }
+        .support-options { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+        @media (min-width: 780px) { .support-options { grid-template-columns: 1fr 1fr 1fr; } }
+        .support-card { background: rgba(9, 13, 22, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; display: flex; flex-direction: column; text-align: left; transition: border-color .2s, transform .2s; }
+        .support-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .support-card-primary { background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), rgba(9, 13, 22, 0.55)); border-color: rgba(245, 158, 11, 0.5); }
+        .support-card-primary:hover { border-color: var(--gold); }
+        .support-card-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .support-card-title { font-size: 1rem; font-weight: 800; margin: 0 0 8px; color: var(--text); }
+        .support-card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; flex-grow: 1; margin: 0 0 14px; }
+        .support-card-desc strong { color: var(--text); }
+        .support-card-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; background: var(--gold); color: #090d16; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 0.85rem; transition: filter .15s; }
+        .support-card-btn:hover { filter: brightness(1.1); }
+        .support-card-btn-alt { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .support-card-btn-alt:hover { background: var(--gold); color: #090d16; }
+        .support-links { display: flex; flex-direction: column; gap: 8px; }
+        .support-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 0.82rem; transition: all .15s; }
+        .support-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+        .support-thanks { margin: 0; font-size: 0.78rem; color: var(--muted); font-style: italic; opacity: 0.85; }
+        
+        footer { margin-top: auto; padding: 20px 0; text-align: center; color: var(--muted); font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.07); }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="bar">
+            <div class="brand-group">
+                <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+                <a href="index.html" class="btn-back" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+            </div>
+            <div class="bar-actions">
+                <div class="lang" role="group" aria-label="Idioma / Language">
+                    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </nav>
+        <main>
+            <div class="hero">
+                <h1 data-es="Creador de Marca Paso a Paso" data-en="Step-by-Step Brand Creator">Creador de Marca Paso a Paso</h1>
+                <p data-es="Rellena el primer paso y usa los botones para generar cada parte de tu branding." data-en="Fill in the first step and use the buttons to generate each part of your branding.">Rellena el primer paso y usa los botones para generar cada parte de tu branding.</p>
+            </div>
+
+            <div class="main-box">
+                <div class="field">
+                    <label for="idea-input" data-es="1. Describe tu idea de negocio o proyecto:" data-en="1. Describe your business idea or project:">1. Describe tu idea de negocio o proyecto:</label>
+                    <input type="text" id="idea-input" data-es-placeholder="Ej: Una tienda online de camisetas de surf, una cafetería vegana..." data-en-placeholder="Ex: An online surf t-shirt store, a vegan cafe..." placeholder="Ej: Una tienda online de camisetas de surf, una cafetería vegana...">
+                    <input type="text" id="website_url" class="hp-field" tabindex="-1" autocomplete="off" placeholder="Leave this field empty">
+                </div>
+            </div>
+
+            <!-- PASO 2: NOMBRES -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-title-group">
+                        <div class="step-icon">💡</div>
+                        <div>
+                            <h3 class="step-title" data-es="2. Genera Nombres" data-en="2. Generate Names">2. Genera Nombres</h3>
+                            <p class="step-desc" data-es="5 ideas de nombres cortos y pegadizos." data-en="5 catchy, short name ideas.">5 ideas de nombres cortos y pegadizos.</p>
+                        </div>
+                    </div>
+                    <button class="btn-step" id="btn-nombres" data-es="Generar Nombres <span>→</span>" data-en="Generate Names <span>→</span>">Generar Nombres <span>→</span></button>
+                </div>
+                <div class="step-content" id="content-nombres">
+                    <div class="result-text" id="text-nombres"></div>
+                    <button class="btn-copy-small" id="copy-nombres" data-es="📋 Copiar Nombres" data-en="📋 Copy Names">📋 Copiar Nombres</button>
+                    <div class="prompt-rescue-box" id="rescue-nombres">
+                        <div class="prompt-rescue-title" data-es="🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:" data-en="🚨 Want more ideas? Ask your ChatGPT:">🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:</div>
+                        <div class="prompt-rescue-text" id="rescue-text-nombres"></div>
+                        <button class="btn-copy-small" style="margin-top:0; border-color:var(--gold); color:var(--gold);" onclick="copiarTexto('rescue-text-nombres', this)" data-es="📋 Copiar Prompt para IA" data-en="📋 Copy Prompt for AI">📋 Copiar Prompt para IA</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 3: SLOGANS -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-title-group">
+                        <div class="step-icon">📢</div>
+                        <div>
+                            <h3 class="step-title" data-es="3. Genera Slogans" data-en="3. Generate Slogans">3. Genera Slogans</h3>
+                            <p class="step-desc" data-es="Una frase magnética para acompañar tu marca." data-en="A magnetic phrase to accompany your brand.">Una frase magnética para acompañar tu marca.</p>
+                        </div>
+                    </div>
+                    <button class="btn-step" id="btn-slogans" data-es="Generar Slogans <span>→</span>" data-en="Generate Slogans <span>→</span>">Generar Slogans <span>→</span></button>
+                </div>
+                <div class="step-content" id="content-slogans">
+                    <div class="result-text" id="text-slogans"></div>
+                    <button class="btn-copy-small" id="copy-slogans" data-es="📋 Copiar Slogans" data-en="📋 Copy Slogans">📋 Copiar Slogans</button>
+                    <div class="prompt-rescue-box" id="rescue-slogans">
+                        <div class="prompt-rescue-title" data-es="🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:" data-en="🚨 Want more ideas? Ask your ChatGPT:">🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:</div>
+                        <div class="prompt-rescue-text" id="rescue-text-slogans"></div>
+                        <button class="btn-copy-small" style="margin-top:0; border-color:var(--gold); color:var(--gold);" onclick="copiarTexto('rescue-text-slogans', this)" data-es="📋 Copiar Prompt para IA" data-en="📋 Copy Prompt for AI">📋 Copiar Prompt para IA</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 4: DOMINIOS -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-title-group">
+                        <div class="step-icon">🌐</div>
+                        <div>
+                            <h3 class="step-title" data-es="4. Busca Dominios SEO" data-en="4. Search SEO Domains">4. Busca Dominios SEO</h3>
+                            <p class="step-desc" data-es="Opciones de .com y .es listas para comprobar." data-en=".com and .es options ready to check.">Opciones de .com y .es listas para comprobar.</p>
+                        </div>
+                    </div>
+                    <button class="btn-step" id="btn-dominios" data-es="Buscar Dominios <span>→</span>" data-en="Search Domains <span>→</span>">Buscar Dominios <span>→</span></button>
+                </div>
+                <div class="step-content" id="content-dominios">
+                    <div class="result-text" id="text-dominios"></div>
+                    <div class="domain-links" id="links-dominios"></div>
+                    <div class="prompt-rescue-box" id="rescue-dominios">
+                        <div class="prompt-rescue-title" data-es="🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:" data-en="🚨 Want more ideas? Ask your ChatGPT:">🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:</div>
+                        <div class="prompt-rescue-text" id="rescue-text-dominios"></div>
+                        <button class="btn-copy-small" style="margin-top:0; border-color:var(--gold); color:var(--gold);" onclick="copiarTexto('rescue-text-dominios', this)" data-es="📋 Copiar Prompt para IA" data-en="📋 Copy Prompt for AI">📋 Copiar Prompt para IA</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 5: PROMPT LOGO -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-title-group">
+                        <div class="step-icon">🎨</div>
+                        <div>
+                            <h3 class="step-title" data-es="5. Prompt para tu Logo" data-en="5. Prompt for your Logo">5. Prompt para tu Logo</h3>
+                            <p class="step-desc" data-es="Copia este texto y pégalo en Midjourney o DALL-E." data-en="Copy this text and paste it into Midjourney or DALL-E.">Copia este texto y pégalo en Midjourney o DALL-E.</p>
+                        </div>
+                    </div>
+                    <button class="btn-step" id="btn-logo" data-es="Crear Prompt de Logo <span>→</span>" data-en="Create Logo Prompt <span>→</span>">Crear Prompt de Logo <span>→</span></button>
+                </div>
+                <div class="step-content" id="content-logo">
+                    <div class="result-text" id="text-logo"></div>
+                    <button class="btn-copy-small" id="copy-logo" data-es="📋 Copiar Prompt del Logo" data-en="📋 Copy Logo Prompt">📋 Copiar Prompt del Logo</button>
+                    <div class="prompt-rescue-box" id="rescue-logo">
+                        <div class="prompt-rescue-title" data-es="🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:" data-en="🚨 Want more ideas? Ask your ChatGPT:">🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:</div>
+                        <div class="prompt-rescue-text" id="rescue-text-logo"></div>
+                        <button class="btn-copy-small" style="margin-top:0; border-color:var(--gold); color:var(--gold);" onclick="copiarTexto('rescue-text-logo', this)" data-es="📋 Copiar Prompt para IA" data-en="📋 Copy Prompt for AI">📋 Copiar Prompt para IA</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASO 6: HERRAMIENTAS -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-title-group">
+                        <div class="step-icon">🛠️</div>
+                        <div>
+                            <h3 class="step-title" data-es="6. Herramientas para Empezar" data-en="6. Tools to Get Started">6. Herramientas para Empezar</h3>
+                            <p class="step-desc" data-es="Apps y webs recomendadas para tu negocio." data-en="Recommended apps and websites for your business.">Apps y webs recomendadas para tu negocio.</p>
+                        </div>
+                    </div>
+                    <button class="btn-step" id="btn-herramientas" data-es="Ver Herramientas <span>→</span>" data-en="View Tools <span>→</span>">Ver Herramientas <span>→</span></button>
+                </div>
+                <div class="step-content" id="content-herramientas">
+                    <div class="result-text" id="text-herramientas"></div>
+                    <button class="btn-copy-small" id="copy-herramientas" data-es="📋 Copiar Herramientas" data-en="📋 Copy Tools">📋 Copiar Herramientas</button>
+                    <div class="prompt-rescue-box" id="rescue-herramientas">
+                        <div class="prompt-rescue-title" data-es="🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:" data-en="🚨 Want more ideas? Ask your ChatGPT:">🚨 ¿Quieres más ideas? Pídeselo a tu ChatGPT:</div>
+                        <div class="prompt-rescue-text" id="rescue-text-herramientas"></div>
+                        <button class="btn-copy-small" style="margin-top:0; border-color:var(--gold); color:var(--gold);" onclick="copiarTexto('rescue-text-herramientas', this)" data-es="📋 Copiar Prompt para IA" data-en="📋 Copy Prompt for AI">📋 Copiar Prompt para IA</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ad-inline">
+                <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+                <div id="banner-cpm">
+                    <div id="ad-inner">
+                        <script type="text/javascript">
+                            atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                        </script>
+                        <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-bar">
+                <div class="support-head">
+                    <span class="support-icon">💙</span>
+                    <h3 class="support-title" data-es="Esta web es gratis gracias a ti" data-en="This website is free thanks to you">Esta web es gratis gracias a ti</h3>
+                    <!-- 3 VÍAS DE INGRESOS -->
+                    <p class="support-desc" data-es="MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:" data-en="MejorPrompts has no paywalls. It is supported by <strong>three income streams</strong> that we explain with total clarity:">MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:</p>
+                </div>
+                <div class="support-options">
+                    <div class="support-card support-card-primary">
+                        <div class="support-card-icon">⭐</div>
+                        <h4 class="support-card-title" data-es="1. Manual Pro (9€)" data-en="1. Pro Manual (€9)">1. Manual Pro (9€)</h4>
+                        <p class="support-card-desc" data-es="Aprende a escribir los mejores prompts. 100% relacionado con IA. Pago único." data-en="Learn to write the best prompts. 100% AI related. One-time payment.">Aprende a escribir los mejores prompts. 100% relacionado con IA. Pago único.</p>
+                        <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="support-product-link" target="_blank" rel="noopener noreferrer" class="support-card-btn" data-es="Ver el Manual Pro →" data-en="See Pro Manual →">Ver el Manual Pro →</a>
+                    </div>
+                    <div class="support-card">
+                        <div class="support-card-icon">🔗</div>
+                        <h4 class="support-card-title" data-es="2. Enlaces Patrocinados" data-en="2. Sponsored Links">2. Enlaces Patrocinados</h4>
+                        <p class="support-card-desc" data-es="Ofertas de nuestros socios. No están relacionadas con IA. Se abren en pestaña nueva." data-en="Offers from our partners. Not AI related. They open in a new tab.">Ofertas de nuestros socios. No están relacionadas con IA. Se abren en pestaña nueva.</p>
+                        <div class="support-links">
+                            <a href="https://asiafilm.org/4/a24ca2d2fe2c516e61b737432048b325" target="_blank" rel="noopener noreferrer sponsored" class="support-link" data-es="🌐 Enlace patrocinado" data-en="🌐 Sponsored link">🌐 Enlace patrocinado</a>
+                        </div>
+                    </div>
+                    <div class="support-card">
+                        <div class="support-card-icon">☕</div>
+                        <h4 class="support-card-title" data-es="3. Apoya el proyecto" data-en="3. Support the project">3. Apoya el proyecto</h4>
+                        <p class="support-card-desc" data-es="Donaciones voluntarias. Si esta herramienta te ha ahorrado tiempo, puedes apoyar con lo que quieras. Cero presión." data-en="Voluntary donations. If this tool saved you time, you can support with whatever you want. Zero pressure.">Donaciones voluntarias. Si esta herramienta te ha ahorrado tiempo, puedes apoyar con lo que quieras. Cero presión.</p>
+                        <a href="https://ko-fi.com/mejorprompts" target="_blank" rel="noopener noreferrer" class="support-card-btn support-card-btn-alt" data-es="☕ Apoyar →" data-en="☕ Support →">☕ Apoyar →</a>
+                    </div>
+                </div>
+                <p class="support-thanks" data-es="Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos." data-en="Thanks for using MejorPrompts. We don't sell your data or spam you.">Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos.</p>
+            </div>
+        </main>
+    </div>
+    <footer class="wrap">
+        <p>© <span id="year"></span> MejorPrompts.es</p>
+    </footer>
+
+    <!-- MODAL DE ESPERA CON CARRUSEL -->
+    <div class="modal-overlay" id="wait-modal">
+        <div class="modal-box">
+            <h3 class="modal-title" data-es="Protegiendo tu sesión..." data-en="Protecting your session...">Protegiendo tu sesión...</h3>
+            <p class="modal-text" data-es="Espera unos segundos mientras la IA trabaja." data-en="Wait a few seconds while AI works.">Espera unos segundos mientras la IA trabaja.</p>
+            
+            <div class="modal-timer" id="modal-timer">15</div>
+
+            <!-- CARRUSEL DE IMÁGENES -->
+            <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="modal-product-link-2" target="_blank" rel="noopener" style="display: block; text-decoration: none; margin-bottom: 15px;">
+                <div class="modal-carousel">
+                    <img src="ebook-portada.webp" class="carousel-img active" alt="Portada Manual">
+                    <img src="ebook-interior.webp" class="carousel-img" alt="Interior Manual">
+                    <img src="ebook-antes-despues.webp" class="carousel-img" alt="Antes y Después">
+                    
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--gold); color: #000; font-weight: 800; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.5);" data-es="⭐ Manual Pro · 9€" data-en="⭐ Pro Manual · €9">
+                        ⭐ Manual Pro · 9€
+                    </div>
+                </div>
+                
+                <div style="background: var(--gold); color: #090d16; font-weight: 800; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; transition: filter 0.2s;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='brightness(1)'" data-es="👉 Click aquí para ver el Manual" data-en="👉 Click here to see the Manual">
+                    👉 Click aquí para ver el Manual
+                </div>
+            </a>
+            
+            <p class="modal-subtext" data-es="Generando tu resultado..." data-en="Generating your result...">Generando tu resultado...</p>
+        </div>
+    </div>
+
+    <!-- CONFIG GLOBAL -->
+    <script src="/config.js"></script>
+    <script>
+        var APP_CONFIG    = window.APP_CONFIG || {};
+        var MODAL_SECONDS = APP_CONFIG.MODAL_SECONDS || 15;
+        var PRODUCT_URL   = APP_CONFIG.PRODUCT_URL || "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42";
+
+        ['modal-product-link','modal-product-link-2','support-product-link'].forEach(function(id){
+            var el = document.getElementById(id);
+            if (el) el.href = PRODUCT_URL;
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+        var inputEl = document.getElementById('idea-input');
+        var honeypotEl = document.getElementById('website_url');
+        var waitModal = document.getElementById('wait-modal');
+        var modalTimerEl = document.getElementById('modal-timer');
+
+        var isProcessing = false;
+        var cache = {}; 
+        var currentLang = 'es'; // Idioma por defecto
+
+        // FUNCIÓN PARA CAMBIAR DE IDIOMA
+        function switchLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            
+            // Traducir textos estáticos
+            document.querySelectorAll('[data-es]').forEach(function (el) { 
+                el.innerHTML = el.getAttribute('data-' + lang); 
+            });
+            
+            // Traducir placeholders
+            var pAttr = 'data-' + lang + '-placeholder';
+            if (inputEl.hasAttribute(pAttr)) {
+                inputEl.setAttribute('placeholder', inputEl.getAttribute(pAttr));
+            }
+            
+            // Actualizar botones de idioma
+            document.querySelectorAll('.lang-btn').forEach(function (btn) { 
+                btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false'); 
+            });
+        }
+
+        // Eventos de los botones de idioma
+        document.querySelectorAll('.lang-btn').forEach(function (btn) { 
+            btn.addEventListener('click', function () { switchLang(btn.getAttribute('data-lang')); }); 
+        });
+
+
+        function activarModalEspera() {
+            isProcessing = true;
+            waitModal.classList.add('show');
+            var segundos = MODAL_SECONDS;
+            modalTimerEl.textContent = segundos;
+            modalTimerEl.style.color = 'var(--accent)';
+
+            return new Promise(function(resolve) {
+                var intervalo = setInterval(function() {
+                    segundos--;
+                    modalTimerEl.textContent = segundos > 0 ? segundos : "✓";
+                    if (segundos <= 0) {
+                        clearInterval(intervalo);
+                        modalTimerEl.style.color = 'var(--success)';
+                        setTimeout(function() {
+                            waitModal.classList.remove('show');
+                            isProcessing = false;
+                            resolve();
+                        }, 500);
+                    }
+                }, 1000);
+            });
+        }
+
+        function withTimeout(promise, ms) { 
+            return Promise.race([promise, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]); 
+        }
+
+        function tryFreeAI(sysPrompt, userQuery) {
+            return withTimeout(fetch('https://text.pollinations.ai/', { 
+                method: 'POST', headers: { 'Content-Type': 'application/json' }, 
+                body: JSON.stringify({ messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userQuery }], model: 'openai' }) 
+            }).then(r => { if(!r.ok) throw new Error(); return r.text(); }).then(t => { if(t.length < 20) throw new Error(); return t; }), 8000);
+        }
+
+        function tryPaidAI(sysPrompt, userQuery) {
+            return withTimeout(fetch('/.netlify/functions/chat', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userQuery }] })
+            }).then(r => { if(!r.ok) throw new Error(); return r.json(); }).then(d => { if(d.choices[0].message.content.length < 20) throw new Error(); return d.choices[0].message.content; }), 10000);
+        }
+
+        // Base de datos local en Español e Inglés
+        var dbFallback = {
+            es: {
+                "social_citas": { nombres: ["Vínculo", "Conexión Viva", "Aura Social", "Encuentro", "Chispa"], slogans: ["Conecta de verdad.", "Tu momento, tu elección.", "Encuentros que importan.", "Rompe el hielo.", "Conexiones auténticas."], dominios: ["vinculo.es", "chispasocial.com", "encuentrovivo.es", "lazospremium.com"], logo: "Elegant minimalist logo, two intertwined shapes, soft warm colors, social connection concept, flat vector, white background --ar 1:1", herramientas: "1. **Calendly** (calendly.com)\n2. **Stripe** (stripe.com)\n3. **Canva** (canva.com)" },
+                "comida_bebida": { nombres: ["Raíz", "Sabor Local", "Brasa & Oliva", "El Rincón", "Bocado"], slogans: ["Sabor que se recuerda.", "Hecho con amor.", "El placer de lo simple.", "Tu mesa, nuestras raíces.", "Directo al paladar."], dominios: ["saborlocal.es", "brasaoliva.com", "elrinconvegano.es", "bocadoartesano.com"], logo: "Warm rustic logo, fork and leaf icon, earthy tones, organic shapes, vintage typography, white background --ar 1:1", herramientas: "1. **Glovo** (glovoapp.com)\n2. **TheFork** (thefork.es)\n3. **Square** (squareup.com)" },
+                "tecnologia_app": { nombres: ["Nexo", "CodeCraft", "Byte", "Sintaxis", "Vértice Tech"], slogans: ["El futuro es hoy.", "Código que conecta.", "Simplifica lo complejo.", "Piensa en digital.", "Tu idea, escalada."], dominios: ["nexotech.es", "codecraft.com", "sintaxisapp.es", "nodo.io"], logo: "Modern tech logo, geometric abstract shapes, neon blue accents, minimalist, flat vector, sleek, white background --ar 1:1", herramientas: "1. **Vercel** (vercel.com)\n2. **GitHub** (github.com)\n3. **Figma** (figma.com)" },
+                "moda_ecommerce": { nombres: ["Estilo", "Tela & Arte", "Vanguardia", "Tendencia", "Armario"], slogans: ["Tu estilo, tu regla.", "Viste con actitud.", "Tendencia y calidad.", "Moda para todos.", "Define tu look."], dominios: ["estilopropio.es", "telayarte.com", "vanguardiamoda.es", "hiloboutique.com"], logo: "Chic fashion logo, elegant serif font, minimalist line art of a hanger, black and gold, white background --ar 1:1", herramientas: "1. **Shopify** (shopify.com)\n2. **Instagram** (instagram.com)\n3. **Klaviyo** (klaviyo.com)" },
+                "general": { nombres: ["Nova", "Vértice", "Esenzia", "Onda", "Lumina"], slogans: ["El futuro empieza hoy.", "Hazlo diferente.", "Tu idea, hecha realidad.", "Calidad que se siente.", "Simplifica tu vida."], dominios: ["novaestudio.com", "verticeonline.es", "esenziabrand.com", "ondacreativa.es"], logo: "Minimalist modern logo, abstract shape, professional, flat vector, crisp lines, white background --ar 1:1", herramientas: "1. **Canva** (canva.com)\n2. **Notion** (notion.so)\n3. **Mailchimp** (mailchimp.com)" }
+            },
+            en: {
+                "social_citas": { nombres: ["Link", "Live Connection", "Social Aura", "Encounter", "Spark"], slogans: ["Connect for real.", "Your moment, your choice.", "Encounters that matter.", "Break the ice.", "Authentic connections."], dominios: ["linkup.com", "sparksocial.com", "liveencounter.com", "premiumconnections.com"], logo: "Elegant minimalist logo, two intertwined shapes, soft warm colors, social connection concept, flat vector, white background --ar 1:1", herramientas: "1. **Calendly** (calendly.com)\n2. **Stripe** (stripe.com)\n3. **Canva** (canva.com)" },
+                "comida_bebida": { nombres: ["Root", "Local Flavor", "Ember & Olive", "The Corner", "Bite"], slogans: ["Flavor to remember.", "Made with love.", "The pleasure of simple things.", "Your table, our roots.", "Straight to the palate."], dominios: ["localflavor.com", "emberolive.com", "thevegancorner.com", "artisanbite.com"], logo: "Warm rustic logo, fork and leaf icon, earthy tones, organic shapes, vintage typography, white background --ar 1:1", herramientas: "1. **UberEats** (ubereats.com)\n2. **OpenTable** (opentable.com)\n3. **Square** (squareup.com)" },
+                "tecnologia_app": { nombres: ["Nexus", "CodeCraft", "Byte", "Syntax", "Tech Vertex"], slogans: ["The future is now.", "Code that connects.", "Simplify the complex.", "Think digital.", "Your idea, scaled."], dominios: ["nexustech.com", "codecraft.com", "syntaxapp.com", "node.io"], logo: "Modern tech logo, geometric abstract shapes, neon blue accents, minimalist, flat vector, sleek, white background --ar 1:1", herramientas: "1. **Vercel** (vercel.com)\n2. **GitHub** (github.com)\n3. **Figma** (figma.com)" },
+                "moda_ecommerce": { nombres: ["Style", "Fabric & Art", "Avantgarde", "Trend", "Wardrobe"], slogans: ["Your style, your rules.", "Dress with attitude.", "Trend and quality.", "Fashion for everyone.", "Define your look."], dominios: ["ownstyle.com", "fabricart.com", "avantgardefashion.com", "wardrobeboutique.com"], logo: "Chic fashion logo, elegant serif font, minimalist line art of a hanger, black and gold, white background --ar 1:1", herramientas: "1. **Shopify** (shopify.com)\n2. **Instagram** (instagram.com)\n3. **Klaviyo** (klaviyo.com)" },
+                "general": { nombres: ["Nova", "Vertex", "Essence", "Wave", "Lumina"], slogans: ["The future starts today.", "Do it differently.", "Your idea, made real.", "Quality you can feel.", "Simplify your life."], dominios: ["novastudio.com", "vertexonline.com", "essencebrand.com", "creativewave.com"], logo: "Minimalist modern logo, abstract shape, professional, flat vector, crisp lines, white background --ar 1:1", herramientas: "1. **Canva** (canva.com)\n2. **Notion** (notion.so)\n3. **Mailchimp** (mailchimp.com)" }
+            }
+        };
+
+        // Diccionarios de palabras clave
+        var keywords = {
+            social_citas: ["cita", "ligar", "chica", "chico", "amor", "pareja", "date", "dating", "love", "romance"],
+            comida_bebida: ["cafe", "restaurante", "comida", "vegana", "bar", "pizza", "food", "restaurant", "cafe", "drink"],
+            tecnologia_app: ["app", "web", "software", "saas", "tecnologia", "tech", "startup", "code"],
+            moda_ecommerce: ["ropa", "moda", "tienda", "ecommerce", "clothes", "fashion", "store", "shop"]
+        };
+
+        function getFallbackData(idea, tipo) {
+            var text = idea.toLowerCase();
+            var selectedCategory = "general";
+            for (var cat in keywords) {
+                for (var i = 0; i < keywords[cat].length; i++) {
+                    if (text.includes(keywords[cat][i])) { selectedCategory = cat; break; }
+                }
+                if (selectedCategory !== "general") break;
+            }
+            
+            var data = dbFallback[currentLang][selectedCategory];
+            
+            if (tipo === 'nombres' || tipo === 'slogans') {
+                var arr = data[tipo];
+                var shuffled = arr.slice().sort(() => 0.5 - Math.random());
+                var selected = shuffled.slice(0, 5);
+                return selected.map((item, index) => (index + 1) + ". " + item).join("\n");
+            }
+            if (tipo === 'dominios') return data.dominios.join("\n");
+            if (tipo === 'logo') return data.logo;
+            if (tipo === 'herramientas') return data.herramientas;
+            return "Error.";
+        }
+
+        async function ejecutarPaso(btnId, contentId, textId, sistemaPromptEs, sistemaPromptEn, usuarioPrompt, tipo, rescueId) {
+            
+            if (honeypotEl.value !== "" || isProcessing) return; 
+
+            var idea = inputEl.value.trim();
+            if (!idea) { alert(currentLang === 'en' ? "Write your idea above." : "Escribe tu idea arriba."); inputEl.focus(); return; }
+
+            var btn = document.getElementById(btnId);
+            var content = document.getElementById(contentId);
+            var text = document.getElementById(textId);
+            var rescueBox = document.getElementById(rescueId);
+            var rescueText = document.getElementById('rescue-text-' + tipo);
+            
+            var cacheKey = tipo + "_" + idea.toLowerCase() + "_" + currentLang;
+            if (cache[cacheKey]) {
+                text.textContent = cache[cacheKey];
+                content.classList.add('active');
+                if (tipo === 'dominios') renderDomainButtons(cache[cacheKey]);
+                return;
+            }
+
+            var originalBtnHTML = btn.innerHTML;
+            btn.innerHTML = '⏳...';
+            btn.disabled = true;
+            content.classList.add('active');
+            rescueBox.classList.remove('visible'); 
+            text.innerHTML = '<span style="color:var(--muted)">' + (currentLang === 'en' ? 'Connecting...' : 'Conectando...') + '</span>';
+
+            var sysPromptFinal = currentLang === 'en' ? sistemaPromptEn : sistemaPromptEs;
+            var userPromptFinal = (currentLang === 'en' ? "Business idea: " : "Idea de negocio: ") + idea;
+
+            var modalPromise = activarModalEspera();
+            var fetchPromise = (async function() {
+                try {
+                    return await tryFreeAI(sysPromptFinal, userPromptFinal);
+                } catch(e) {
+                    console.warn("IA gratuita falló. Pasando a DeepSeek...");
+                    return await tryPaidAI(sysPromptFinal, userPromptFinal);
+                }
+            })();
+
+            try {
+                var results = await Promise.all([fetchPromise, modalPromise]);
+                var aiText = results[0];
+                
+                text.textContent = aiText;
+                cache[cacheKey] = aiText; 
+                if (tipo === 'dominios') renderDomainButtons(aiText);
+            } catch (e) {
+                await modalPromise; 
+                
+                var localRes = getFallbackData(idea, tipo);
+                var warningMsg = currentLang === 'en' ? '⚠️ AI servers overloaded. Suggestions based on your niche.' : '⚠️ Servidores de IA saturados. Sugerencias basadas en tu nicho.';
+                text.innerHTML = localRes + '\n\n<span style="font-size:0.75rem; color:var(--gold);">' + warningMsg + '</span>';
+                cache[cacheKey] = text.innerHTML; 
+                
+                if (tipo === 'dominios') renderDomainButtons(localRes);
+
+                var promptRescate = "";
+                if (currentLang === 'en') {
+                    if (tipo === 'nombres') promptRescate = "Act as a branding expert. Create 5 short, professional names for: " + idea + ". Return only the list.";
+                    else if (tipo === 'slogans') promptRescate = "Act as a copywriter. Create 5 magnetic slogans for: " + idea + ". Return only the list.";
+                    else if (tipo === 'dominios') promptRescate = "Generate 5 short, SEO-friendly .com domains for: " + idea + ". Return only the list.";
+                    else if (tipo === 'logo') promptRescate = "Write a detailed English prompt for Midjourney for a minimalist logo for: " + idea + ".";
+                    else if (tipo === 'herramientas') promptRescate = "Recommend 3 digital tools for: " + idea + ".";
+                } else {
+                    if (tipo === 'nombres') promptRescate = "Actúa como experto en branding. Crea 5 nombres para un negocio de: " + idea + ". Devuelve solo la lista.";
+                    else if (tipo === 'slogans') promptRescate = "Actúa como copywriter. Crea 5 slogans magnéticos para: " + idea + ". Devuelve solo la lista.";
+                    else if (tipo === 'dominios') promptRescate = "Genera 5 ideas de dominios .com y .es cortos para: " + idea + ". Devuelve solo la lista.";
+                    else if (tipo === 'logo') promptRescate = "Escribe un prompt en inglés para Midjourney para crear un logo para: " + idea + ".";
+                    else if (tipo === 'herramientas') promptRescate = "Recomienda 3 herramientas digitales para montar este negocio: " + idea + ".";
+                }
+
+                rescueText.textContent = promptRescate;
+                rescueBox.classList.add('visible'); 
+            } finally {
+                btn.innerHTML = originalBtnHTML;
+                btn.disabled = false;
+            }
+        }
+
+        function renderDomainButtons(texto) {
+            var linksDiv = document.getElementById('links-dominios');
+            linksDiv.innerHTML = '';
+            var domains = texto.match(/\b[a-zA-Z0-9.-]+\.(com|es)\b/g);
+            if (domains) {
+                var unique = [...new Set(domains)];
+                unique.forEach(d => {
+                    var a = document.createElement('a');
+                    a.href = "https://www.namecheap.com/domains/registration/results/?domain=" + d;
+                    a.target = "_blank"; a.className = "domain-btn";
+                    a.innerHTML = "🔍 " + d + " ↗";
+                    linksDiv.appendChild(a);
+                });
+            }
+        }
+
+        function copiarTexto(idElemento, btnElemento) {
+            var texto = document.getElementById(idElemento).innerText;
+            if(!texto) return;
+            var original = btnElemento.innerHTML;
+            navigator.clipboard.writeText(texto).then(function() {
+                btnElemento.innerHTML = '✓ ¡Copiado!';
+                setTimeout(function() { btnElemento.innerHTML = original; }, 2000);
+            });
+        }
+
+        // ASIGNACIÓN DE EVENTOS CON PROMPTS EN ES Y EN
+        document.getElementById('btn-nombres').addEventListener('click', function() {
+            ejecutarPaso('btn-nombres', 'content-nombres', 'text-nombres', 
+                "Eres un experto en branding. Crea exactamente 5 nombres elegantes y fáciles de recordar. Devuelve SOLO la lista numerada.", 
+                "You are a branding expert. Create exactly 5 elegant and easy-to-remember names. Return ONLY the numbered list.",
+                "", 'nombres', 'rescue-nombres');
+        });
+
+        document.getElementById('btn-slogans').addEventListener('click', function() {
+            ejecutarPaso('btn-slogans', 'content-slogans', 'text-slogans', 
+                "Eres un copywriter de élite. Crea 5 slogans cortos, magnéticos (máximo 6 palabras). Devuelve SOLO la lista numerada.", 
+                "You are an elite copywriter. Create 5 short, magnetic slogans (max 6 words). Return ONLY the numbered list.",
+                "", 'slogans', 'rescue-slogans');
+        });
+
+        document.getElementById('btn-dominios').addEventListener('click', function() {
+            ejecutarPaso('btn-dominios', 'content-dominios', 'text-dominios', 
+                "Eres experto en SEO. Genera 5 ideas de dominios webs (.com o .es) cortos. Solo escribe la lista, uno por línea.", 
+                "You are an SEO expert. Generate 5 short web domain ideas (.com or .es). Just write the list, one per line.",
+                "", 'dominios', 'rescue-dominios');
+        });
+
+        document.getElementById('btn-logo').addEventListener('click', function() {
+            ejecutarPaso('btn-logo', 'content-logo', 'text-logo', 
+                "Eres experto en prompts para Midjourney. Escribe un único prompt en INGLÉS detallado para un logo profesional. Incluye 'minimalist', 'flat vector', 'white background'.", 
+                "You are an expert in Midjourney prompts. Write a single detailed prompt in ENGLISH for a professional logo. Include 'minimalist', 'flat vector', 'white background'.",
+                "", 'logo', 'rescue-logo');
+        });
+
+        document.getElementById('btn-herramientas').addEventListener('click', function() {
+            ejecutarPaso('btn-herramientas', 'content-herramientas', 'text-herramientas', 
+                "Eres un consultor. Recomienda 3 herramientas digitales (con su web) para montar este tipo de negocio. Formato lista muy breve.", 
+                "You are a consultant. Recommend 3 digital tools (with their website) to set up this type of business. Very brief list format.",
+                "", 'herramientas', 'rescue-herramientas');
+        });
+
+        // Botones de copia
+        ['nombres', 'slogans', 'logo', 'herramientas'].forEach(function(tipo) {
+            document.getElementById('copy-' + tipo).addEventListener('click', function() {
+                var texto = document.getElementById('text-' + tipo).innerText;
+                if(!texto) return;
+                var btn = this; var original = btn.innerHTML;
+                navigator.clipboard.writeText(texto).then(function() {
+                    btn.innerHTML = '✓ ¡Copiado!';
+                    setTimeout(function() { btn.innerHTML = original; }, 2000);
+                });
+            });
+        });
+
+        var slot = document.getElementById('banner-cpm'), inner = document.getElementById('ad-inner');
+        function fitAd() { if (!slot || !inner) return; var s = Math.min(1, slot.clientWidth / 728); inner.style.transform = s < 1 ? 'scale(' + s + ')' : ''; slot.style.height = Math.round(90 * s) + 'px'; }
+        window.addEventListener('resize', fitAd); fitAd();
+
+        // Lógica del carrusel automático en el modal
+        var carouselImages = document.querySelectorAll('.carousel-img');
+        var currentImageIndex = 0;
+        
+        if (carouselImages.length > 0) {
+            setInterval(function() {
+                if(document.getElementById('wait-modal').classList.contains('show')) {
+                    carouselImages[currentImageIndex].classList.remove('active');
+                    currentImageIndex = (currentImageIndex + 1) % carouselImages.length;
+                    carouselImages[currentImageIndex].classList.add('active');
+                }
+            }, 3000); 
+        }
+    </script>
+</body>
+</html>

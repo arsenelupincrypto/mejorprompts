@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090d16">
+    <title>MejorPrompts.es | Generador Inteligente de Prompts IA y Manual Pro</title>
+    <meta name="description" content="Crea prompts perfectos al instante para ChatGPT, DeepSeek, Claude, Gemini, Adobe Firefly, Runway y Midjourney. Descubre el manual definitivo de prompts.">
+    <meta property="og:title" content="MejorPrompts.es | El Prompt Perfecto en 1 Clic">
+    <meta property="og:description" content="Generador inteligente de prompts para cualquier tema, imagen o vídeo y acceso directo al manual profesional.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155;
+            --accent: #38bdf8; --accent-hover: #7dd3fc; --gold: #f59e0b; --success: #10b981;
+            --text: #f8fafc; --muted: #94a3b8;
+            --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+        body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); line-height: 1.45; min-height: 100vh; display: flex; flex-direction: column; }
+        .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+
+        /* BARRA SUPERIOR */
+        .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 12px; }
+        .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+        .brand span { color: var(--accent); }
+        .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.8rem; font-weight: 700; padding: 6px 12px; border-radius: 8px; text-decoration: none; transition: all .15s; border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 4px; }
+        .btn-back:hover { color: var(--text); border-color: var(--accent); background: rgba(56, 189, 248, 0.05); }
+
+        .bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .stats-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: var(--gold); font-size: 0.76rem; font-weight: 800; padding: 5px 10px; border-radius: 999px; transition: transform .2s; }
+        .stats-badge.pulse { animation: pulsePop 0.5s ease-out; }
+        @keyframes pulsePop { 0% { transform: scale(1); } 50% { transform: scale(1.15); } 100% { transform: scale(1); } }
+        .btn-top-courses { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color: #090d16; font-size: 0.82rem; font-weight: 800; padding: 7px 14px; border-radius: 999px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3); transition: transform .15s, filter .15s; }
+        .btn-top-courses:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+        .lang { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+        .lang-btn { font: inherit; font-size: 0.78rem; font-weight: 700; min-width: 38px; min-height: 28px; padding: 0 8px; background: transparent; color: var(--muted); border: 0; border-radius: 6px; cursor: pointer; }
+        .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+        .hero { text-align: center; margin-bottom: 18px; }
+        .hero h1 { font-family: var(--serif); font-size: clamp(1.6rem, 3.8vw, 2.4rem); line-height: 1.15; margin: 0 auto 6px; }
+        .hero p { margin: 0 auto; color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
+
+        .prompt-studio { background: rgba(19, 28, 46, 0.92); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 42px; box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.55); }
+        .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg); padding: 5px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
+        .mode-tab { font: inherit; font-size: 0.9rem; font-weight: 700; padding: 10px 12px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all .15s; }
+        .mode-tab:hover { color: var(--text); }
+        .mode-tab.active { background: var(--surface-2); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); }
+
+        .main-input-box { background: rgba(9, 13, 22, 0.65); border: 1px solid rgba(56, 189, 248, 0.5); border-radius: 12px; padding: 14px; margin-bottom: 12px; transition: border-color .2s; }
+        .main-input-box:focus-within { border-color: var(--accent); }
+        .main-input-box label { display: block; font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+        .main-input-box input { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 8px; font: inherit; font-size: 0.96rem; }
+        .main-input-box input:focus { outline: none; border-color: var(--accent); }
+
+        .auto-cat-badge { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.15)); border: 1px solid rgba(56, 189, 248, 0.5); color: var(--text); padding: 8px 14px; border-radius: 999px; font-size: 0.85rem; margin-top: 10px; animation: fadeIn .3s ease-out; box-shadow: 0 4px 16px rgba(56, 189, 248, 0.15); max-width: 100%; flex-wrap: wrap; }
+        .auto-cat-badge .auto-cat-icon { font-size: 1rem; }
+        .auto-cat-badge .auto-cat-label { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+        .auto-cat-badge .auto-cat-value { color: var(--accent); font-weight: 800; letter-spacing: 0.01em; }
+        .auto-cat-badge.badge-pulse { animation: badgePulse .5s ease-out; }
+        @keyframes badgePulse { 0% { transform: scale(1); box-shadow: 0 4px 16px rgba(56, 189, 248, 0.15); } 50% { transform: scale(1.04); box-shadow: 0 4px 24px rgba(56, 189, 248, 0.45); } 100% { transform: scale(1); box-shadow: 0 4px 16px rgba(56, 189, 248, 0.15); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .strength-meter { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.08); display: none; }
+        .strength-meter.visible { display: block; animation: fadeIn .3s ease-out; }
+        .strength-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 0.78rem; font-weight: 700; }
+        .strength-label { color: var(--muted); }
+        .strength-level { font-weight: 800; }
+        .strength-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+        .strength-fill { height: 100%; width: 0%; border-radius: 999px; transition: width .4s cubic-bezier(.4,0,.2,1), background .3s; background: #64748b; }
+        .strength-fill.lvl-basic { background: linear-gradient(90deg, #64748b, #94a3b8); }
+        .strength-fill.lvl-good { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .strength-fill.lvl-strong { background: linear-gradient(90deg, #10b981, #34d399); }
+        .strength-fill.lvl-elite { background: linear-gradient(90deg, #6366f1, #a855f7, #38bdf8); box-shadow: 0 0 12px rgba(168, 85, 247, 0.6); animation: eliteGlow 1.8s ease-in-out infinite; }
+        @keyframes eliteGlow { 0%, 100% { box-shadow: 0 0 12px rgba(168, 85, 247, 0.4); } 50% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.8); } }
+
+        .quick-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px; }
+        .chips-title { font-size: 0.75rem; color: var(--muted); font-weight: 600; margin-right: 4px; }
+        .chip { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 0.76rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: all .15s; }
+        .chip:hover { border-color: var(--accent); color: var(--text); transform: translateY(-1px); }
+        .chip:active { transform: scale(0.97); }
+
+        .studio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+        @media (min-width: 860px) { .studio-grid.fields-4 { grid-template-columns: repeat(4, 1fr); } .studio-grid.fields-5 { grid-template-columns: repeat(5, 1fr); } }
+        .field { display: flex; flex-direction: column; gap: 4px; }
+        .field label { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+        .field select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 9px 10px; border-radius: 8px; font: inherit; font-size: 0.84rem; cursor: pointer; }
+        .field select:focus { outline: none; border-color: var(--accent); }
+
+        .action-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+        .btn-instant { flex: 1.2; min-width: 190px; background: var(--accent); color: #090d16; border: 0; border-radius: 10px; padding: 13px 18px; font: inherit; font-weight: 800; font-size: 0.94rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: filter .15s, transform .1s; }
+        .btn-instant:hover { filter: brightness(1.08); }
+        .btn-instant:active { transform: scale(0.99); }
+        .btn-generate { flex: 1.4; min-width: 210px; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #ffffff; border: 0; border-radius: 10px; padding: 13px 18px; font: inherit; font-weight: 800; font-size: 0.94rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: filter .15s, transform .1s; position: relative; overflow: hidden; }
+        .btn-generate::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent); transition: left .6s; }
+        .btn-generate:not(:disabled):hover::after { left: 100%; }
+        .btn-generate:hover { filter: brightness(1.1); }
+        .btn-generate:disabled { opacity: 0.7; cursor: wait; }
+
+        .btn-courses-cta { flex: 1; min-width: 180px; background: rgba(245, 158, 11, 0.12); border: 1px solid var(--gold); color: var(--gold); border-radius: 10px; padding: 12px 14px; font: inherit; font-weight: 700; font-size: 0.86rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all .15s; }
+        .btn-courses-cta:hover { background: var(--gold); color: #090d16; }
+
+        .result-drawer { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1); animation: slideDown 0.25s ease-out; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        .output-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+        .output-header span { font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+        .char-badge { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+
+        .output-box { background: #050811; border: 1px solid var(--accent); border-radius: 10px; padding: 16px; font-family: var(--mono); font-size: 0.88rem; color: #f1f5f9; max-height: 300px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; line-height: 1.55; margin-bottom: 12px; }
+
+        .result-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 700px) { .result-actions { grid-template-columns: 1.3fr 1fr; } }
+        .btn-copy { background: var(--success); color: #042f1e; border: 0; padding: 13px 18px; border-radius: 10px; font: inherit; font-weight: 800; font-size: 0.95rem; cursor: pointer; transition: filter .15s, transform .1s; }
+        .btn-copy:hover { filter: brightness(1.1); }
+        .btn-copy:active { transform: scale(0.98); }
+
+        .btn-upsell-inline { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color: #090d16; text-decoration: none; padding: 13px 16px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; text-align: center; gap: 6px; }
+        .btn-upsell-inline:hover { filter: brightness(1.08); }
+
+        .ad-inline { margin: 16px 0 8px; text-align: center; }
+        .ad-inline .ad-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
+        #banner-cpm-inline { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        #ad-inner-inline { width: 728px; height: 90px; transform-origin: top center; }
+        #ad-inner-inline iframe { display: block; margin: 0 auto; }
+
+        .history-section { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.08); display: none; }
+        .history-section.visible { display: block; }
+        .history-title { font-size: 0.75rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+        .history-list { display: flex; flex-wrap: wrap; gap: 6px; }
+        .history-item { background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); font-size: 0.74rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; cursor: pointer; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all .15s; }
+        .history-item:hover { border-color: var(--accent); color: var(--text); }
+
+        .hidden { display: none !important; }
+
+        .toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface-2); color: var(--text); border: 1px solid var(--accent); padding: 12px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.5); transform: translateY(120%); opacity: 0; transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .25s; z-index: 10000; max-width: 90vw; display: flex; align-items: center; gap: 8px; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.toast-success { border-color: var(--success); }
+        .toast.toast-gold { border-color: var(--gold); }
+
+        .confetti-piece { position: fixed; width: 8px; height: 8px; pointer-events: none; z-index: 9999; animation: confettiFly 1.2s ease-out forwards; }
+        @keyframes confettiFly { 0% { transform: translate(0, 0) rotate(0deg); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) rotate(720deg); opacity: 0; } }
+
+        .section-head { text-align: center; margin-bottom: 28px; scroll-margin-top: 20px; }
+        .section-badge { display: inline-block; background: rgba(245, 158, 11, 0.15); color: var(--gold); border: 1px solid rgba(245, 158, 11, 0.4); font-size: 0.75rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; text-transform: uppercase; }
+        .section-head h2 { font-family: var(--serif); font-size: clamp(1.55rem, 3.2vw, 2.2rem); margin: 0 0 6px; }
+        .section-head p { margin: 0 auto; color: var(--muted); font-size: 0.95rem; max-width: 50ch; }
+
+        .plans { display: grid; grid-template-columns: 1fr; gap: 20px; padding-bottom: 32px; max-width: 480px; margin: 0 auto; }
+        .plan { position: relative; display: flex; flex-direction: column; padding: 26px; background: linear-gradient(180deg, #172542 0%, var(--surface) 100%); border: 2px solid var(--accent); border-radius: 14px; box-shadow: 0 16px 35px -10px rgba(56, 189, 248, 0.22); transition: transform .2s, border-color .2s; }
+        .plan:hover { transform: translateY(-3px); }
+        .tag { position: absolute; top: 0; left: 24px; transform: translateY(-50%); background: var(--accent); color: var(--bg); font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; }
+        .plan-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 12px; color: var(--accent); }
+        .price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+        .amount { font-family: var(--serif); font-size: 2.8rem; font-weight: 700; line-height: 1; }
+        .per { font-size: 0.85rem; color: var(--muted); }
+        .desc { margin: 0 0 22px; color: var(--muted); flex-grow: 1; font-size: 0.95rem; line-height: 1.5; }
+
+        .btn-price { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 10px; font-weight: 800; text-decoration: none; transition: all .15s; }
+        .btn-premium { background: var(--success); color: #042f1e; border: 0; font-size: 1rem; }
+        .btn-premium:hover { filter: brightness(1.1); }
+
+        .support-bar { margin: 20px 0 40px; background: rgba(19, 28, 46, 0.6); border: 1px solid var(--border); border-radius: 16px; padding: 26px 20px 20px; text-align: center; }
+        .support-head { margin-bottom: 22px; }
+        .support-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+        .support-title { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; color: var(--text); }
+        .support-desc { margin: 0 auto; color: var(--muted); font-size: 0.92rem; max-width: 60ch; line-height: 1.5; }
+        .support-options { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+        @media (min-width: 780px) { .support-options { grid-template-columns: 1fr 1fr 1fr; } }
+        .support-card { background: rgba(9, 13, 22, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; display: flex; flex-direction: column; text-align: left; transition: border-color .2s, transform .2s; }
+        .support-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .support-card-primary { background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), rgba(9, 13, 22, 0.55)); border-color: rgba(245, 158, 11, 0.5); }
+        .support-card-primary:hover { border-color: var(--gold); }
+        .support-card-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .support-card-title { font-size: 1rem; font-weight: 800; margin: 0 0 8px; color: var(--text); }
+        .support-card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; flex-grow: 1; margin: 0 0 14px; }
+        .support-card-desc strong { color: var(--text); }
+        .support-card-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; background: var(--gold); color: #090d16; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 0.85rem; transition: filter .15s; }
+        .support-card-btn:hover { filter: brightness(1.1); }
+        .support-card-btn-alt { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .support-card-btn-alt:hover { background: var(--gold); color: #090d16; }
+        .support-links { display: flex; flex-direction: column; gap: 8px; }
+        .support-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 0.82rem; transition: all .15s; }
+        .support-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+        .support-thanks { margin: 0; font-size: 0.78rem; color: var(--muted); font-style: italic; opacity: 0.85; }
+
+        /* MODAL Y CARRUSEL */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(9, 13, 22, 0.9); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 99999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+        .modal-overlay.show { opacity: 1; pointer-events: all; }
+        .modal-box { background: var(--surface); border: 2px solid var(--accent); border-radius: 20px; padding: 24px; text-align: center; max-width: 480px; width: 90%; box-shadow: 0 20px 50px rgba(0,0,0,0.6); transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .modal-overlay.show .modal-box { transform: scale(1); }
+        .modal-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 5px; color: var(--text); }
+        .modal-text { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+        .modal-timer { font-size: 3.5rem; font-weight: 800; color: var(--accent); font-family: var(--mono); margin-bottom: 10px; line-height: 1; text-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+        .modal-subtext { color: var(--gold); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        
+        .modal-carousel { position: relative; width: 100%; height: 260px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #050811; box-shadow: 0 10px 20px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
+        .carousel-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.8s ease-in-out; }
+        .carousel-img.active { opacity: 1; }
+
+        footer { margin-top: auto; padding: 30px 0 24px; border-top: 1px solid rgba(255,255,255,0.07); color: var(--muted); font-size: 0.8rem; text-align: center; }
+        footer p { margin: 0 auto 6px; max-width: 68ch; }
+    </style>
+</head>
+<body>
+
+    <div class="wrap">
+        <nav class="bar" aria-label="Principal">
+            <div class="brand-group">
+                <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+                <a href="index.html" class="btn-back">← Volver al inicio</a>
+            </div>
+
+            <div class="bar-actions">
+                <div class="stats-badge" id="stats-badge" title="Prompts creados por ti">
+                    <span>🔥</span> <span id="stats-count">0</span>
+                </div>
+                <a href="#monetizacion" class="btn-top-courses" data-es="⭐ Manual Pro (9€) ↓" data-en="⭐ Pro Manual ($9) ↓">⭐ Manual Pro (9€) ↓</a>
+                <div class="lang" role="group" aria-label="Idioma / Language">
+                    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <div class="hero">
+                <h1 data-es="Crea el Prompt Perfecto en Segundos" data-en="Create the Perfect Prompt in Seconds">Crea el Prompt Perfecto en Segundos</h1>
+                <p data-es="Escribe tu idea libremente. La IA detecta la categoría automáticamente y genera la instrucción perfecta." data-en="Type your idea freely. AI auto-detects the category and generates the perfect instruction.">Escribe tu idea libremente. La IA detecta la categoría automáticamente y genera la instrucción perfecta.</p>
+            </div>
+
+            <section class="prompt-studio" aria-label="Generador de Prompts">
+                <div class="mode-tabs" role="tablist">
+                    <button type="button" class="mode-tab active" id="tab-text" role="tab" aria-selected="true">
+                        <span>💬</span>
+                        <span data-es="Texto y Consultas" data-en="Text & Queries">Texto y Consultas</span>
+                    </button>
+                    <button type="button" class="mode-tab" id="tab-visual" role="tab" aria-selected="false">
+                        <span>🎨</span>
+                        <span data-es="Imágenes y Vídeos" data-en="Images & Video">Imágenes y Vídeos</span>
+                    </button>
+                </div>
+
+                <div id="panel-text">
+                    <div class="main-input-box">
+                        <label for="custom-input" data-es="✍️ ¿Qué quieres conseguir? Escríbelo con tus palabras" data-en="✍️ What do you want to achieve? Write it your way">✍️ ¿Qué quieres conseguir? Escríbelo con tus palabras</label>
+                        <input type="text" id="custom-input" data-es-placeholder="Ej: Saber ligar si soy tímido, ganar dinero con una web, resumir un temario, hacer una dieta..." data-en-placeholder="Ex: How to date if I'm shy, make money online, summarize a book, meal plan..." placeholder="Ej: Saber ligar si soy tímido, ganar dinero con una web, resumir un temario, hacer una dieta...">
+
+                        <div class="auto-cat-badge hidden" id="auto-cat-badge">
+                            <span class="auto-cat-icon">🎯</span>
+                            <span class="auto-cat-label" data-es="Categoría detectada:" data-en="Detected category:">Categoría detectada:</span>
+                            <span class="auto-cat-value" id="auto-cat-value">—</span>
+                        </div>
+
+                        <div class="strength-meter" id="strength-meter">
+                            <div class="strength-head">
+                                <span class="strength-label" data-es="Fuerza del prompt:" data-en="Prompt strength:">Fuerza del prompt:</span>
+                                <span class="strength-level" id="strength-level">—</span>
+                            </div>
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strength-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-chips">
+                        <span class="chips-title" data-es="Ideas rápidas:" data-en="Quick ideas:">Ideas rápidas:</span>
+                        <button type="button" class="chip text-chip" data-preset="social" data-es="💬 Ligar / Perder timidez" data-en="💬 Dating / Social skills">💬 Ligar / Perder timidez</button>
+                        <button type="button" class="chip text-chip" data-preset="money" data-es="💰 Ingresos extra con IA" data-en="💰 AI Side Hustle">💰 Ingresos extra con IA</button>
+                        <button type="button" class="chip text-chip" data-preset="study" data-es="📚 Aprender rápido / Exámenes" data-en="📚 Learn fast / Study">📚 Aprender rápido / Exámenes</button>
+                        <button type="button" class="chip text-chip" data-preset="fitness" data-es="💪 Dieta y Entrenamiento" data-en="💪 Diet & Workout">💪 Dieta y Entrenamiento</button>
+                        <button type="button" class="chip text-chip" data-preset="code" data-es="💻 Crear Web / Código" data-en="💻 Build Web / Code">💻 Crear Web / Código</button>
+                    </div>
+
+                    <div class="studio-grid fields-4">
+                        <div class="field">
+                            <label for="text-model" data-es="2. IA que vas a usar" data-en="2. Target AI">2. IA que vas a usar</label>
+                            <select id="text-model">
+                                <option value="chatgpt">ChatGPT (Todos)</option>
+                                <option value="deepseek">DeepSeek (R1 / V3)</option>
+                                <option value="claude">Claude AI</option>
+                                <option value="gemini">Google Gemini</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="framework-select" data-es="3. Estilo de Respuesta" data-en="3. Answer Style">3. Estilo de Respuesta</label>
+                            <select id="framework-select">
+                                <option value="practical" data-es="🎯 Paso a paso desde cero" data-en="🎯 Step-by-step from scratch">🎯 Paso a paso desde cero</option>
+                                <option value="direct" data-es="⚡ Directo al grano" data-en="⚡ Straight to the point">⚡ Directo al grano</option>
+                                <option value="deep" data-es="🧠 Profundo y detallado" data-en="🧠 Deep & detailed">🧠 Profundo y detallado</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="format-select" data-es="4. Qué debe incluir" data-en="4. What to include">4. Qué debe incluir</label>
+                            <select id="format-select">
+                                <option value="examples" data-es="💡 Ejemplos y frases" data-en="💡 Examples & phrases">💡 Ejemplos y frases</option>
+                                <option value="checklist" data-es="✅ Plan diario / Checklist" data-en="✅ Daily plan / Checklist">✅ Plan diario / Checklist</option>
+                                <option value="template" data-es="📋 Plantilla lista" data-en="📋 Ready-to-use template">📋 Plantilla lista</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="length-select" data-es="5. Nivel / Extensión" data-en="5. Level / Length">5. Nivel / Extensión</label>
+                            <select id="length-select">
+                                <option value="normal" data-es="📖 Completo y fácil" data-en="📖 Complete & easy">📖 Completo y fácil</option>
+                                <option value="short" data-es="⏱️ Corto y resumido" data-en="⏱️ Short & concise">⏱️ Corto y resumido</option>
+                                <option value="master" data-es="🚀 Guía Maestra" data-en="🚀 Master Guide">🚀 Guía Maestra</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-visual" class="hidden">
+                    <div class="main-input-box">
+                        <label for="visual-subject" data-es="🎨 Describe la imagen o el vídeo que quieres crear" data-en="🎨 Describe the image or video you want to create">🎨 Describe la imagen o el vídeo que quieres crear</label>
+                        <input type="text" id="visual-subject" data-es-placeholder="Ej: Miniatura impactante para YouTube, retrato realista, coche deportivo bajo la lluvia..." data-en-placeholder="Ex: High-impact YouTube thumbnail, realistic portrait, sports car in the rain..." placeholder="Ej: Miniatura impactante para YouTube, retrato realista, coche deportivo bajo la lluvia...">
+                    </div>
+
+                    <div class="quick-chips">
+                        <span class="chips-title" data-es="Plantillas:" data-en="Presets:">Plantillas:</span>
+                        <button type="button" class="chip visual-chip" data-vpreset="firefly_thumb" data-es="✨ Firefly: Miniatura Pro" data-en="✨ Firefly: Pro Thumbnail">✨ Firefly: Miniatura Pro</button>
+                        <button type="button" class="chip visual-chip" data-vpreset="runway_cine" data-es="🎥 Runway: Vídeo Cine" data-en="🎥 Runway: Cinematic">🎥 Runway: Vídeo Cine</button>
+                        <button type="button" class="chip visual-chip" data-vpreset="midjourney_portrait" data-es="📸 Midjourney: Retrato 8K" data-en="📸 Midjourney: 8K Portrait">📸 Midjourney: Retrato 8K</button>
+                        <button type="button" class="chip visual-chip" data-vpreset="dalle_logo" data-es="🎯 DALL-E 3: Logo Pro" data-en="🎯 DALL-E 3: Pro Logo">🎯 DALL-E 3: Logo Pro</button>
+                    </div>
+
+                    <div class="studio-grid fields-5">
+                        <div class="field">
+                            <label for="visual-engine" data-es="2. Generador Visual" data-en="2. Visual Engine">2. Generador Visual</label>
+                            <select id="visual-engine">
+                                <option value="firefly">Adobe Firefly</option>
+                                <option value="midjourney">Midjourney v6.1</option>
+                                <option value="runway">Runway Gen-3</option>
+                                <option value="dalle">DALL-E 3</option>
+                                <option value="kling">Kling AI / Sora</option>
+                                <option value="flux">Flux.1 / Ideogram</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="visual-style" data-es="3. Estilo Visual" data-en="3. Visual Style">3. Estilo Visual</label>
+                            <select id="visual-style">
+                                <option value="photo" data-es="📷 Foto Hiperrealista" data-en="📷 Hyperrealistic Photo">📷 Foto Hiperrealista</option>
+                                <option value="cinema" data-es="🎬 Película de Cine" data-en="🎬 Movie Still">🎬 Película de Cine</option>
+                                <option value="render3d" data-es="🧊 3D / Pixar" data-en="🧊 3D / Pixar">🧊 3D / Pixar</option>
+                                <option value="luxury" data-es="✨ Lujo / Comercial" data-en="✨ Luxury / Commercial">✨ Lujo / Comercial</option>
+                                <option value="anime" data-es="🎌 Anime / Ilustración" data-en="🎌 Anime / Illustration">🎌 Anime / Ilustración</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="visual-light" data-es="4. Iluminación" data-en="4. Lighting">4. Iluminación</label>
+                            <select id="visual-light">
+                                <option value="golden" data-es="🌅 Atardecer Dorado" data-en="🌅 Golden Hour">🌅 Atardecer Dorado</option>
+                                <option value="studio" data-es="💡 Estudio 8K" data-en="💡 8K Studio">💡 Estudio 8K</option>
+                                <option value="neon" data-es="🌆 Neón / Contraste" data-en="🌆 Neon / Dramatic">🌆 Neón / Contraste</option>
+                                <option value="natural" data-es="☀️ Luz Natural" data-en="☀️ Natural Daylight">☀️ Luz Natural</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="visual-shot" data-es="5. Plano de Cámara" data-en="5. Camera Angle">5. Plano de Cámara</label>
+                            <select id="visual-shot">
+                                <option value="closeup" data-es="🔍 Primer Plano" data-en="🔍 Close-Up">🔍 Primer Plano</option>
+                                <option value="wide" data-es="🏞️ Gran Angular" data-en="🏞️ Wide Angle">🏞️ Gran Angular</option>
+                                <option value="drone" data-es="🚁 Vista Dron" data-en="🚁 Aerial Drone">🚁 Vista Dron</option>
+                                <option value="eye" data-es="👁️ Nivel Ojos" data-en="👁️ Eye-Level">👁️ Nivel Ojos</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="visual-ratio" data-es="6. Formato" data-en="6. Aspect Ratio">6. Formato</label>
+                            <select id="visual-ratio">
+                                <option value="16:9">16:9 (YouTube)</option>
+                                <option value="9:16">9:16 (TikTok/Reels)</option>
+                                <option value="1:1">1:1 (Cuadrado)</option>
+                                <option value="4:5">4:5 (Retrato)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button type="button" class="btn-instant" id="btn-instant-build">
+                        <span>⚡</span>
+                        <span data-es="Generar Prompt al Instante" data-en="Generate Prompt Instantly">Generar Prompt al Instante</span>
+                    </button>
+                    <button type="button" class="btn-generate" id="btn-ai-generate">
+                        <span>✨</span>
+                        <span data-es="Potenciar con IA de Élite" data-en="Enhance with Elite AI">Potenciar con IA de Élite</span>
+                    </button>
+                    <a href="#monetizacion" class="btn-courses-cta" data-es="⭐ Consigue el Manual Pro ↓" data-en="⭐ Get Pro Manual ↓">⭐ Consigue el Manual Pro ↓</a>
+                </div>
+
+                <div id="result-drawer" class="result-drawer hidden">
+                    <div class="output-header">
+                        <span data-es="✅ ¡Tu Prompt está listo! Cópialo y pégalo en tu IA:" data-en="✅ Your Prompt is ready! Copy and paste it into your AI:">✅ ¡Tu Prompt está listo! Cópialo y pégalo en tu IA:</span>
+                        <span class="char-badge" id="char-count">0 chars</span>
+                    </div>
+
+                    <div class="output-box" id="prompt-output" tabindex="0" aria-live="polite"></div>
+
+                    <div class="result-actions">
+                        <button type="button" class="btn-copy" id="copy-btn" data-es="📋 Copiar Prompt al Portapapeles" data-en="📋 Copy Prompt to Clipboard">📋 Copiar Prompt al Portapapeles</button>
+                        <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="btn-upsell-inline" target="_blank" rel="noopener noreferrer" class="btn-upsell-inline" data-es="⭐ Descarga el Manual Definitivo de Prompts (9€)" data-en="⭐ Download Ultimate Prompts Manual ($9)">⭐ Descarga el Manual Definitivo de Prompts (9€)</a>
+                    </div>
+
+                    <div class="ad-inline">
+                        <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+                        <div id="banner-cpm-inline">
+                            <div id="ad-inner-inline">
+                                <script type="text/javascript">
+                                    atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                                </script>
+                                <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="history-section" id="history-section">
+                        <div class="history-title" data-es="🕘 Tus últimos prompts:" data-en="🕘 Your recent prompts:">🕘 Tus últimos prompts:</div>
+                        <div class="history-list" id="history-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="monetizacion" aria-labelledby="training-heading">
+                <div class="section-head">
+                    <span class="section-badge" data-es="Producto Exclusivo Habiora Store" data-en="Exclusive Habiora Store Product">Producto Exclusivo Habiora Store</span>
+                    <h2 id="training-heading" data-es="El Manual Definitivo de Prompts de IA" data-en="The Ultimate AI Prompts Manual">El Manual Definitivo de Prompts de IA</h2>
+                    <p data-es="Pasa de principiante a experto en 20 minutos con 10 super-prompts universales listos para copiar y pegar." data-en="Go from beginner to expert in 20 minutes with 10 universal super-prompts ready to copy and paste.">Pasa de principiante a experto en 20 minutos con 10 super-prompts universales listos para copiar y pegar.</p>
+                </div>
+
+                <div class="plans">
+                    <article class="plan">
+                        <div class="tag" data-es="Acceso Inmediato" data-en="Instant Access">Acceso Inmediato</div>
+                        <h3 class="plan-title">Guía PDF Ultra-Práctica</h3>
+                        <div class="price"><span class="amount">9€</span><span class="per" data-es="/pago único" data-en="/one-time payment">/pago único</span></div>
+                        <p class="desc" data-es="Aprende la fórmula exacta Rol + Contexto + Tarea + Formato. Incluye plantilla universal y los 10 mejores prompts para marketing, desarrollo web, análisis de datos y creación de contenidos." data-en="Learn the exact formula Role + Context + Task + Format. Includes universal template and top 10 prompts for marketing, web dev, data analysis, and content creation.">Aprende la fórmula exacta Rol + Contexto + Tarea + Formato. Incluye plantilla universal y los 10 mejores prompts para marketing, desarrollo web, análisis de datos y creación de contenidos.</p>
+                        <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="btn-premium" target="_blank" rel="noopener noreferrer" class="btn-price btn-premium" data-es="⭐ Comprar Manual Ahora (9€)" data-en="⭐ Buy Manual Now ($9)">⭐ Comprar Manual Ahora (9€)</a>
+                    </article>
+                </div>
+            </section>
+
+            <div class="support-bar">
+                <div class="support-head">
+                    <span class="support-icon">💙</span>
+                    <h3 class="support-title" data-es="Esta web es gratis gracias a ti" data-en="This site is free thanks to you">Esta web es gratis gracias a ti</h3>
+                    <!-- 3 VÍAS DE INGRESOS -->
+                    <p class="support-desc" data-es="MejorPrompts no tiene muros de pago ni obliga a registrarse. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:" data-en="MejorPrompts has no paywalls or forced sign-ups. It runs on <strong>three income streams</strong> we tell you about with total clarity:">MejorPrompts no tiene muros de pago ni obliga a registrarse. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:</p>
+                </div>
+
+                <div class="support-options">
+                    <div class="support-card support-card-primary">
+                        <div class="support-card-icon">⭐</div>
+                        <h4 class="support-card-title" data-es="1. Manual Pro (9€)" data-en="1. Pro Manual ($9)">1. Manual Pro (9€)</h4>
+                        <p class="support-card-desc" data-es="Nuestro producto principal. 100% relacionado con IA y prompts. Lo compras una vez y es tuyo para siempre." data-en="Our main product. 100% related to AI and prompts. Buy once, yours forever.">Nuestro producto principal. 100% relacionado con IA y prompts. Lo compras una vez y es tuyo para siempre.</p>
+                        <a href="#monetizacion" class="support-card-btn" data-es="Ver el Manual Pro →" data-en="See Pro Manual →">Ver el Manual Pro →</a>
+                    </div>
+
+                    <div class="support-card">
+                        <div class="support-card-icon">🔗</div>
+                        <h4 class="support-card-title" data-es="2. Enlaces Patrocinados" data-en="2. Sponsored Links">2. Enlaces Patrocinados</h4>
+                        <p class="support-card-desc" data-es="Cada clic nos ayuda a pagar el servidor. Son ofertas de nuestros socios publicitarios y, siendo honestos, no están relacionadas con IA. Se abren en una pestaña nueva." data-en="Each click helps us pay for the server. They're offers from our ad partners and, to be honest, they're not related to AI. They open in a new tab.">Cada clic nos ayuda a pagar el servidor. Son ofertas de nuestros socios publicitarios y, siendo honestos, <strong>no están relacionadas con IA</strong>. Se abren en una pestaña nueva.</p>
+                        <div class="support-links">
+                            <a href="https://asiafilm.org/4/a24ca2d2fe2c516e61b737432048b325" target="_blank" rel="noopener noreferrer sponsored" class="support-link">
+                                🌐 <span data-es="Ver enlace patrocinado" data-en="View sponsored link">Ver enlace patrocinado</span>
+                            </a>
+                            <a href="https://asiafilm.org/4/a24ca2d2fe2c516e61b737432048b325" target="_blank" rel="noopener noreferrer sponsored" class="support-link">
+                                🌐 <span data-es="Ver enlace patrocinado" data-en="View sponsored link">Ver enlace patrocinado</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="support-card">
+                        <div class="support-card-icon">☕</div>
+                        <h4 class="support-card-title" data-es="3. Apoya el proyecto" data-en="3. Support the project">3. Apoya el proyecto</h4>
+                        <p class="support-card-desc" data-es="100% opcional. Si la herramienta te ha ahorrado tiempo, puedes apoyar el proyecto con lo que quieras. Cero presión." data-en="100% optional. If the tool saved you time, you can support the project with any amount. Zero pressure.">100% opcional. Si la herramienta te ha ahorrado tiempo, puedes apoyar el proyecto con lo que quieras. Cero presión.</p>
+                        <a href="https://ko-fi.com/mejorprompts" target="_blank" rel="noopener noreferrer" class="support-card-btn support-card-btn-alt" data-es="☕ Apoyar el proyecto →" data-en="☕ Support the project →">☕ Apoyar el proyecto →</a>
+                    </div>
+                </div>
+
+                <p class="support-thanks" data-es="Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos. Nunca." data-en="Thanks for using MejorPrompts. We don't sell your data or spam you. Ever.">Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos. Nunca.</p>
+            </div>
+        </main>
+    </div>
+
+    <footer class="wrap">
+        <p data-es="Esta web utiliza enlaces patrocinados y monetización por tráfico. Todos los derechos reservados." data-en="This site uses sponsored links and traffic monetization. All rights reserved.">Esta web utiliza enlaces patrocinados y monetización por tráfico. Todos los derechos reservados.</p>
+        <p>© <span id="year">2026</span> MejorPrompts.es — Habiora Store</p>
+    </footer>
+
+    <!-- MODAL DE ESPERA CON CARRUSEL -->
+    <div class="modal-overlay" id="wait-modal">
+        <div class="modal-box">
+            <h3 class="modal-title" data-es="Protegiendo tu sesión..." data-en="Protecting your session...">Protegiendo tu sesión...</h3>
+            <p class="modal-text" data-es="Espera unos segundos mientras la IA trabaja." data-en="Wait a few seconds while AI works.">Espera unos segundos mientras la IA trabaja.</p>
+            
+            <div class="modal-timer" id="modal-timer">15</div>
+
+            <!-- CARRUSEL DE IMÁGENES -->
+            <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="modal-product-link-2" target="_blank" rel="noopener" style="display: block; text-decoration: none; margin-bottom: 15px;">
+                <div class="modal-carousel">
+                    <img src="ebook-portada.webp" class="carousel-img active" alt="Portada Manual">
+                    <img src="ebook-interior.webp" class="carousel-img" alt="Interior Manual">
+                    <img src="ebook-antes-despues.webp" class="carousel-img" alt="Antes y Después">
+                    
+                    <!-- Etiqueta de oferta superpuesta -->
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--gold); color: #000; font-weight: 800; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.5);" data-es="⭐ Manual Pro · 9€" data-en="⭐ Pro Manual · €9">
+                        ⭐ Manual Pro · 9€
+                    </div>
+                </div>
+                
+                <div style="background: var(--gold); color: #090d16; font-weight: 800; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; transition: filter 0.2s;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='brightness(1)'" data-es="👉 Click aquí para ver el Manual" data-en="👉 Click here to see the Manual">
+                    👉 Click aquí para ver el Manual
+                </div>
+            </a>
+            
+            <p class="modal-subtext" data-es="Generando tu resultado..." data-en="Generating your result...">Generando tu resultado...</p>
+        </div>
+    </div>
+
+    <!-- CONFIG GLOBAL -->
+    <script src="/config.js"></script>
+    <script>
+        // ==========================================
+        // CONFIG GLOBAL (leída de /config.js)
+        // ==========================================
+        var APP_CONFIG    = window.APP_CONFIG || {};
+        var MODAL_SECONDS = APP_CONFIG.MODAL_SECONDS || 15;
+        // ENLACE A FUEGO POR DEFECTO
+        var PRODUCT_URL   = APP_CONFIG.PRODUCT_URL || "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42";
+
+        // Rellenar TODOS los enlaces de producto con una sola URL
+        ['btn-upsell-inline','btn-premium','modal-product-link','modal-product-link-2'].forEach(function(id){
+            var el = document.getElementById(id);
+            if (el) el.href = PRODUCT_URL;
+        });
+
+        (function () {
+            var currentLang = 'es';
+            var activeMode = 'text';
+
+            // ==========================================
+            // CACHÉ / UI HELPERS
+            // ==========================================
+            function detectCategory(text) {
+                var t = (text || '').toLowerCase();
+                var scores = { personal: 0, health: 0, study: 0, dev: 0, business: 0 };
+                var keywords = {
+                    personal: ['ligar','chica','chico','timid','pareja','amor','cita','amig','social','hablar','miedo','ansiedad','autoestima','psicolog','relacion','conversacion','atraer','sedu','personalidad','confianza','emoci','sentimiento','triste','soledad','verguenza','timidez','gustar','enamor','conquist','comunicar'],
+                    health: ['dieta','adelgazar','ejercicio','gimnasio','entrenar','musculo','receta','salud','dormir','energia','peso','comer','nutricion','proteina','cardio','bajar','grasa','comida','saludable','rutina','fitness','cuerpo','correr','yoga','beber','agua','sueno'],
+                    study: ['estudiar','examen','aprender','ingles','idioma','resumen','libro','universidad','oposicion','clase','historia','matematicas','memorizar','tema','apunte','escuela','colegio','academi','estudio','tarea','profesor','idiomas','memoria','leer','redactar','ensayo'],
+                    dev: ['codigo','programar','web','html','css','javascript','php','wordpress','app','plugin','script','bug','error','sql','python','react','node','api','frontend','backend','programacion','desarrollo','pagina','landing','diseno web','java','typescript'],
+                    business: ['dinero','vender','negocio','marketing','seo','afiliado','curso','cliente','empresa','ingresos','youtube','tiktok','marca','monetiz','emprend','emprender','venta','comprar','producto','servicio','clientes','publicidad','ganar','pasivo','online','ecommerce','tienda','dropshipping','instagram','redes']
+                };
+                for (var cat in keywords) {
+                    keywords[cat].forEach(function (w) { if (t.indexOf(w) !== -1) scores[cat] += 1; });
+                }
+                var best = 'general', bestScore = 0;
+                for (var k in scores) { if (scores[k] > bestScore) { bestScore = scores[k]; best = k; } }
+                return best;
+            }
+
+            var CAT_NAMES = {
+                es: { personal: '❤️ Psicología y Vida', health: '💪 Salud y Fitness', study: '🎓 Estudios e Idiomas', dev: '💻 Programación', business: '💼 Negocios y Dinero', general: '✨ General' },
+                en: { personal: '❤️ Psychology & Life', health: '💪 Health & Fitness', study: '🎓 Study & Languages', dev: '💻 Coding', business: '💼 Business & Money', general: '✨ General' }
+            };
+
+            var TEXT_DATA = {
+                es: {
+                    models: { chatgpt: '[OPTIMIZADO PARA CHATGPT]', deepseek: '[OPTIMIZADO PARA DEEPSEEK R1 / V3 - Razonamiento Paso a Paso]', claude: '[OPTIMIZADO PARA CLAUDE AI]', gemini: '[OPTIMIZADO PARA GOOGLE GEMINI]' },
+                    roles: {
+                        general: 'Actúa como un mentor experto y especialista práctico de primer nivel en el tema que te voy a plantear. Tu prioridad es darme una respuesta aplicable hoy mismo, sin relleno.',
+                        personal: 'Actúa como un Psicólogo experto en Habilidades Sociales, Confianza Personal y Comunicación Carismática, con un trato cercano, empático y 100% realista.',
+                        health: 'Actúa como un Entrenador Personal y Nutricionista Práctico enfocado en hábitos sostenibles, seguros y fáciles de cumplir.',
+                        study: 'Actúa como un Profesor de Élite experto en Aprendizaje Acelerado, capaz de explicar cualquier concepto difícil de forma súper sencilla y memorable.',
+                        business: 'Actúa como un Estratega de Negocios Digitales y Monetización Práctica enfocado en resultados reales sin complicaciones técnicas.',
+                        dev: 'Actúa como un Desarrollador Senior Full-Stack experto en crear código limpio, rápido, bien explicado y libre de errores.'
+                    },
+                    defaultTopics: {
+                        general: 'Aprender a usar la Inteligencia Artificial para ahorrar tiempo y mejorar mis resultados diarios',
+                        personal: 'Saber cómo iniciar conversaciones naturales, perder la timidez y ganar seguridad en mí mismo',
+                        health: 'Crear un plan sencillo de alimentación y ejercicio adaptado a mi rutina diaria',
+                        study: 'Aprender y memorizar cualquier tema en la mitad de tiempo con técnicas prácticas',
+                        business: 'Generar ingresos extra por internet desde cero utilizando herramientas de IA',
+                        dev: 'Crear una página web moderna, rápida y optimizada lista para publicar'
+                    },
+                    frameworks: {
+                        practical: '- Explícamelo paso a paso desde cero con un lenguaje claro, cercano y aplicable hoy mismo.\n- Dime cuáles son los errores más comunes que suele cometer la gente y cómo evitarlos.',
+                        direct: '- Ve directo al grano sin introducciones largas ni teoría de relleno.\n- Dame únicamente consejos prácticos que funcionen en la vida real.',
+                        deep: '- Analiza el tema en profundidad, dividiendo la estrategia desde el nivel inicial hasta el nivel avanzado.'
+                    },
+                    formats: {
+                        examples: '- Incluye ejemplos de situaciones reales y frases exactas palabra por palabra de qué decir o cómo actuar.',
+                        checklist: '- Entrégame un plan de acción ordenado día a día con pequeños pasos fáciles de cumplir.',
+                        template: '- Dámelo estructurado como una plantilla esquemática lista para guardar y aplicar.'
+                    },
+                    lengths: {
+                        normal: '- Extensión equilibrada: bien explicada, amena y fácil de leer con negritas.',
+                        short: '- Extensión breve: resúmelo en los puntos clave esenciales para leer en 1 minuto.',
+                        master: '- Extensión Guía Maestra: desarrolla cada punto al máximo detalle sin dejarte nada en el tintero.'
+                    },
+                    presets: {
+                        social: { topic: 'Saber cómo ligar con una chica o iniciar conversación si soy tímido, con naturalidad y ganando confianza' },
+                        money: { topic: 'Crear un sistema sencillo en mi tiempo libre para generar ingresos pasivos con IA y marketing digital' },
+                        study: { topic: 'Dominar y memorizar un temario difícil rápidamente usando analogías sencillas y reglas mnemotécnicas' },
+                        fitness: { topic: 'Ponerse en forma en casa y mejorar mi energía diaria dedicando solo 30 minutos al día' },
+                        code: { topic: 'Programar una herramienta web ligera en HTML, CSS y JS nativo con diseño oscuro moderno y carga instantánea' }
+                    }
+                },
+                en: {
+                    models: { chatgpt: '[OPTIMIZED FOR CHATGPT]', deepseek: '[OPTIMIZED FOR DEEPSEEK R1 / V3]', claude: '[OPTIMIZED FOR CLAUDE AI]', gemini: '[OPTIMIZED FOR GOOGLE GEMINI]' },
+                    roles: {
+                        general: 'Act as a world-class mentor and practical specialist in the exact topic I am asking about. Your priority is giving me an answer I can apply today, no filler.',
+                        personal: 'Act as an empathetic Psychologist and Social Skills & Confidence Coach who gives realistic, warm, and highly actionable advice.',
+                        health: 'Act as a Certified Personal Trainer and Practical Nutritionist focused on sustainable, easy-to-follow habits.',
+                        study: 'Act as an Elite Teacher and Accelerated Learning Expert capable of making any complex topic simple and memorable.',
+                        business: 'Act as a Practical Digital Business & Monetization Strategist focused on real-world results without complexity.',
+                        dev: 'Act as a Senior Full-Stack Developer focused on clean, fast, bug-free code.'
+                    },
+                    defaultTopics: {
+                        general: 'Use Artificial Intelligence effectively every day to save time and get better results',
+                        personal: 'Overcome shyness, start natural conversations effortlessly, and build genuine self-confidence',
+                        health: 'Create a simple workout and nutrition plan tailored to a busy schedule',
+                        study: 'Learn and memorize any new skill in half the time using practical techniques',
+                        business: 'Build a simple online side hustle from scratch using free AI tools',
+                        dev: 'Build a clean, modern, and blazing-fast website ready for production'
+                    },
+                    frameworks: {
+                        practical: '- Explain everything step-by-step from scratch using clear, relatable language I can apply today.\n- Point out the most common mistakes beginners make and how to avoid them.',
+                        direct: '- Go straight to the point with zero fluff or filler.\n- Give me only realistic tactics that work in real life.',
+                        deep: '- Analyze the topic deeply and break the strategy down from beginner to advanced stages.'
+                    },
+                    formats: {
+                        examples: '- Include real-life scenarios and exact word-for-word phrases of what to say and do.',
+                        checklist: '- Give me a clear day-by-day action plan with small, achievable steps.',
+                        template: '- Format the response as a clean, ready-to-use blueprint.'
+                    },
+                    lengths: {
+                        normal: '- Balanced length: well-explained and easy to scan with bold headings.',
+                        short: '- Short length: summarize into essential bullet points I can read in 1 minute.',
+                        master: '- Master Guide length: go into maximum depth leaving no detail out.'
+                    },
+                    presets: {
+                        social: { topic: 'How to talk to a girl I like and overcome shyness naturally, with exact conversation starters' },
+                        money: { topic: 'Build a simple digital asset in my spare time to generate passive income with AI' },
+                        study: { topic: 'Understand and memorize any complex subject quickly using everyday analogies' },
+                        fitness: { topic: 'Get fit at home and boost daily energy in just 30 minutes a day' },
+                        code: { topic: 'Code a complete single-file web utility in vanilla HTML/CSS/JS with a sleek dark UI' }
+                    }
+                }
+            };
+
+            var VISUAL_DATA = {
+                styles: { photo: 'Ultra-detailed realistic photography, natural textures, shot on Sony A7R V, 8k UHD, sharp focus', cinema: 'Cinematic movie still, anamorphic lens, dramatic film color grading, volumetric atmosphere', render3d: '3D Octane Render, Unreal Engine 5, Pixar and Apple style design, smooth studio finish', luxury: 'Luxury commercial design, brushed gold and silver details, matte dark background, studio macro shot', anime: 'Masterpiece digital illustration, vibrant anime art style, Makoto Shinkai inspired lighting, crisp linework' },
+                lights: { golden: 'warm golden hour sunset light, 85mm f/1.4 lens, soft bokeh background', studio: 'professional softbox studio lighting, crisp commercial highlights, 50mm lens', neon: 'dramatic neon lighting, cyan and warm amber reflections, moody atmosphere', natural: 'bright natural daylight, soft shadows, crystal-clear atmosphere' },
+                shots: { closeup: 'intimate detailed close-up shot, shallow depth of field', wide: 'expansive wide-angle shot, immersive environment', drone: 'sweeping aerial drone perspective, high dynamic horizon', eye: 'balanced eye-level medium shot, rule of thirds composition' },
+                presets: {
+                    firefly_thumb: { engine: 'firefly', style: 'photo', light: 'golden', shot: 'wide', ratio: '16:9', subject: 'Majestic medieval stone tower in northern Spain surrounded by green mountains at sunset, vibrant sky, YouTube thumbnail composition' },
+                    runway_cine: { engine: 'runway', style: 'cinema', light: 'neon', shot: 'drone', ratio: '16:9', subject: 'Smooth slow-motion camera movement toward a futuristic studio with glowing holographic screens' },
+                    midjourney_portrait: { engine: 'midjourney', style: 'photo', light: 'studio', shot: 'closeup', ratio: '4:5', subject: 'Confident creator in a modern dark studio, natural expression, cinematic portrait' },
+                    dalle_logo: { engine: 'dalle', style: 'luxury', light: 'studio', shot: 'closeup', ratio: '1:1', subject: 'Sleek luxury emblem and business card with gold and silver relief on a dark matte surface' }
+                }
+            };
+
+            var tabText = document.getElementById('tab-text');
+            var tabVisual = document.getElementById('tab-visual');
+            var panelText = document.getElementById('panel-text');
+            var panelVisual = document.getElementById('panel-visual');
+            var drawerEl = document.getElementById('result-drawer');
+            var textModelEl = document.getElementById('text-model');
+            var fwEl = document.getElementById('framework-select');
+            var fmtEl = document.getElementById('format-select');
+            var lenEl = document.getElementById('length-select');
+            var inputEl = document.getElementById('custom-input');
+            var vEngineEl = document.getElementById('visual-engine');
+            var vStyleEl = document.getElementById('visual-style');
+            var vLightEl = document.getElementById('visual-light');
+            var vShotEl = document.getElementById('visual-shot');
+            var vRatioEl = document.getElementById('visual-ratio');
+            var vSubjectEl = document.getElementById('visual-subject');
+            var outputEl = document.getElementById('prompt-output');
+            var charEl = document.getElementById('char-count');
+            var copyBtn = document.getElementById('copy-btn');
+            var aiBtn = document.getElementById('btn-ai-generate');
+            var instantBtn = document.getElementById('btn-instant-build');
+            var autoCatBadge = document.getElementById('auto-cat-badge');
+            var autoCatValue = document.getElementById('auto-cat-value');
+            var strengthMeter = document.getElementById('strength-meter');
+            var strengthFill = document.getElementById('strength-fill');
+            var strengthLevel = document.getElementById('strength-level');
+            var statsBadge = document.getElementById('stats-badge');
+            var statsCountEl = document.getElementById('stats-count');
+            var historySection = document.getElementById('history-section');
+            var historyList = document.getElementById('history-list');
+            var waitModal = document.getElementById('wait-modal');
+            var modalTimerEl = document.getElementById('modal-timer');
+
+            var isProcessing = false;
+            var lastDetectedCat = null;
+
+            function getStats() {
+                try { var s = JSON.parse(localStorage.getItem('mp_stats') || '{}'); return { total: s.total || 0, streak: s.streak || 0, lastDate: s.lastDate || null }; } catch (e) { return { total: 0, streak: 0, lastDate: null }; }
+            }
+            function incrementStats() {
+                var s = getStats();
+                var today = new Date().toDateString();
+                if (s.lastDate !== today) { var yesterday = new Date(Date.now() - 86400000).toDateString(); s.streak = s.lastDate === yesterday ? s.streak + 1 : 1; s.lastDate = today; }
+                s.total += 1;
+                try { localStorage.setItem('mp_stats', JSON.stringify(s)); } catch (e) {}
+                renderStats(true);
+            }
+            function renderStats(animate) {
+                var s = getStats();
+                statsCountEl.textContent = s.total;
+                if (animate) { statsBadge.classList.remove('pulse'); void statsBadge.offsetWidth; statsBadge.classList.add('pulse'); }
+            }
+
+            function showToast(msg, type) {
+                var t = document.createElement('div');
+                t.className = 'toast' + (type ? ' toast-' + type : '');
+                t.innerHTML = msg;
+                document.body.appendChild(t);
+                setTimeout(function () { t.classList.add('show'); }, 20);
+                setTimeout(function () { t.classList.remove('show'); setTimeout(function () { t.remove(); }, 350); }, 2400);
+            }
+
+            function confettiBurst(el) {
+                var rect = el.getBoundingClientRect(); var cx = rect.left + rect.width / 2; var cy = rect.top + rect.height / 2;
+                var colors = ['#38bdf8','#f59e0b','#10b981','#a855f7','#f472b6'];
+                for (var i = 0; i < 14; i++) {
+                    (function(i) {
+                        var p = document.createElement('div'); p.className = 'confetti-piece';
+                        p.style.left = cx + 'px'; p.style.top = cy + 'px'; p.style.background = colors[i % colors.length];
+                        p.style.setProperty('--tx', (Math.random() * 240 - 120) + 'px'); p.style.setProperty('--ty', (Math.random() * 220 - 140) + 'px');
+                        p.style.borderRadius = i % 3 === 0 ? '50%' : '2px';
+                        document.body.appendChild(p); setTimeout(function () { p.remove(); }, 1300);
+                    })(i);
+                }
+            }
+
+            function getHistory() { try { return JSON.parse(localStorage.getItem('mp_hist') || '[]'); } catch (e) { return []; } }
+            function addToHistory(topic, mode) {
+                if (!topic || topic.length < 3) return;
+                try {
+                    var h = getHistory(); h = h.filter(function (x) { return x.topic !== topic; });
+                    h.unshift({ topic: topic, mode: mode, time: Date.now() }); h = h.slice(0, 4);
+                    localStorage.setItem('mp_hist', JSON.stringify(h)); renderHistory();
+                } catch (e) {}
+            }
+            function renderHistory() {
+                var h = getHistory();
+                if (!h.length) { historySection.classList.remove('visible'); return; }
+                historySection.classList.add('visible'); historyList.innerHTML = '';
+                h.forEach(function (item) {
+                    var chip = document.createElement('button'); chip.type = 'button'; chip.className = 'history-item'; chip.textContent = item.topic;
+                    chip.addEventListener('click', function () {
+                        if (item.mode === 'text') { setMode('text'); inputEl.value = item.topic; updateDetectionAndStrength(); buildTextPrompt(false); }
+                        else { setMode('visual'); vSubjectEl.value = item.topic; buildVisualPrompt(false); }
+                    });
+                    historyList.appendChild(chip);
+                });
+            }
+
+            function updateDetectionAndStrength() {
+                var text = inputEl.value.trim();
+                if (!text || text.length < 3) { autoCatBadge.classList.add('hidden'); strengthMeter.classList.remove('visible'); lastDetectedCat = null; return; }
+                var detected = detectCategory(text); autoCatBadge.classList.remove('hidden'); autoCatValue.textContent = CAT_NAMES[currentLang][detected];
+                if (lastDetectedCat !== null && lastDetectedCat !== detected) { autoCatBadge.classList.remove('badge-pulse'); void autoCatBadge.offsetWidth; autoCatBadge.classList.add('badge-pulse'); }
+                lastDetectedCat = detected;
+                strengthMeter.classList.add('visible'); var score = 30;
+                if (text.length >= 20) score += 15; if (text.length >= 60) score += 15; if (detected !== 'general') score += 15;
+                if (fwEl.value !== 'practical') score += 8; if (fmtEl.value !== 'examples') score += 7; if (lenEl.value !== 'normal') score += 10;
+                if (score > 100) score = 100;
+                strengthFill.style.width = score + '%'; strengthFill.className = 'strength-fill';
+                var label, lvl;
+                if (score < 30) { lvl = 'Básico'; label = 'lvl-basic'; }
+                else if (score < 55) { lvl = currentLang === 'en' ? '🟡 Good' : '🟡 Bueno'; label = 'lvl-good'; }
+                else if (score < 80) { lvl = currentLang === 'en' ? '🟢 Strong' : '🟢 Fuerte'; label = 'lvl-strong'; }
+                else { lvl = currentLang === 'en' ? '🔥 Elite' : '🔥 Élite'; label = 'lvl-elite'; }
+                strengthFill.classList.add(label); strengthLevel.textContent = lvl + ' · ' + score + '%';
+            }
+
+            function showDrawerAndDisplay(text) {
+                drawerEl.classList.remove('hidden'); outputEl.textContent = text; charEl.textContent = text.length + ' chars';
+                setTimeout(function () { try { drawerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 80);
+            }
+
+            function buildTextPrompt(register) {
+                var d = TEXT_DATA[currentLang]; var userText = inputEl.value.trim(); var detected = userText ? detectCategory(userText) : 'general';
+                var finalTopic = userText || d.defaultTopics[detected] || d.defaultTopics.general; var roleDescription = d.roles[detected] || d.roles.general;
+                var prompt = '';
+                if (currentLang === 'en') {
+                    prompt = d.models[textModelEl.value] + '\n\n### WHO YOU ARE\n' + roleDescription + '\n\n### MY GOAL / QUESTION (priority #1 — respect it exactly)\n' + finalTopic + '\n\n### HOW TO ANSWER ME\n' + d.frameworks[fwEl.value] + '\n' + d.formats[fmtEl.value] + '\n' + d.lengths[lenEl.value] + '\n- At the end, ask me 1 or 2 simple questions to tailor this even better to my situation.';
+                } else {
+                    prompt = d.models[textModelEl.value] + '\n\n### QUIÉN ERES\n' + roleDescription + '\n\n### MI OBJETIVO O CONSULTA (esto es prioridad #1 — respétala al pie de la letra)\n' + finalTopic + '\n\n### CÓMO QUIERO QUE ME RESPONDAS\n' + d.frameworks[fwEl.value] + '\n' + d.formats[fmtEl.value] + '\n' + d.lengths[lenEl.value] + '\n- Al final de tu respuesta, hazme 1 o 2 preguntas sencillas para adaptar el consejo todavía mejor a mi caso personal.';
+                }
+                if (register !== false) { incrementStats(); if (userText) addToHistory(userText, 'text'); }
+                showDrawerAndDisplay(prompt);
+            }
+
+            function buildVisualPrompt(register) {
+                var engine = vEngineEl.value; var styleDesc = VISUAL_DATA.styles[vStyleEl.value]; var lightDesc = VISUAL_DATA.lights[vLightEl.value];
+                var shotDesc = VISUAL_DATA.shots[vShotEl.value]; var ratio = vRatioEl.value;
+                var rawSubject = vSubjectEl.value.trim() || (currentLang === 'en' ? 'High-impact cinematic scene with realistic lighting' : 'Escena cinematográfica de alto impacto con iluminación realista');
+                var finalPrompt = '';
+                if (engine === 'firefly') { finalPrompt = '[ADOBE FIREFLY PROMPT]\nSubject: ' + rawSubject + '.\nCamera & Framing: ' + shotDesc + '.\nStyle: ' + styleDesc + '.\nLighting: ' + lightDesc + ', aspect ratio ' + ratio + ', high dynamic range, clean commercial finish.'; }
+                else if (engine === 'midjourney') { finalPrompt = '/imagine prompt: ' + rawSubject + ', ' + shotDesc + ', ' + styleDesc + ', ' + lightDesc + ', ultra-detailed --ar ' + ratio + ' --v 6.1 --style raw'; }
+                else if (engine === 'runway' || engine === 'kling') { finalPrompt = '[AI VIDEO PROMPT]\nCamera Motion: Smooth gimbal movement, ' + shotDesc + ', fluid slow-motion.\nScene & Action: ' + rawSubject + ', realistic physics and natural motion.\nAesthetics: ' + styleDesc + ', ' + lightDesc + ', aspect ratio ' + ratio + '.'; }
+                else if (engine === 'dalle') { finalPrompt = '[DALL-E 3 PROMPT]\nCreate a detailed image (' + ratio + ' format) showing: ' + rawSubject + '.\nFraming: ' + shotDesc + '. Style: ' + styleDesc + '. Lighting: ' + lightDesc + '.'; }
+                else { finalPrompt = rawSubject + ', ' + shotDesc + ', ' + styleDesc + ', ' + lightDesc + ', masterpiece, 8k resolution, aspect ratio ' + ratio + '.'; }
+                if (register !== false) { incrementStats(); if (vSubjectEl.value.trim()) addToHistory(rawSubject, 'visual'); }
+                showDrawerAndDisplay(finalPrompt);
+            }
+
+            function triggerInstantBuild() {
+                if (activeMode === 'text') { buildTextPrompt(true); } else { buildVisualPrompt(true); }
+                showToast(currentLang === 'en' ? '⚡ Prompt generated!' : '⚡ ¡Prompt generado!');
+            }
+
+            // ==========================================
+            // MODAL DE ESPERA
+            // ==========================================
+            function activarModalEspera() {
+                isProcessing = true;
+                waitModal.classList.add('show');
+                var segundos = MODAL_SECONDS;
+                modalTimerEl.textContent = segundos;
+                modalTimerEl.style.color = 'var(--accent)';
+
+                return new Promise(function(resolve) {
+                    var intervalo = setInterval(function() {
+                        segundos--;
+                        modalTimerEl.textContent = segundos > 0 ? segundos : "✓";
+                        if (segundos <= 0) {
+                            clearInterval(intervalo);
+                            modalTimerEl.style.color = 'var(--success)';
+                            setTimeout(function() {
+                                waitModal.classList.remove('show');
+                                isProcessing = false;
+                                resolve();
+                            }, 500);
+                        }
+                    }, 1000);
+                });
+            }
+
+            // ==========================================
+            // LA CASCADA (GRATIS -> PAGO -> LOCAL)
+            // ==========================================
+            function withTimeout(promise, ms) { return Promise.race([promise, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]); }
+
+            function tryFreeAI(model, sysPrompt, userQuery) {
+                return withTimeout(
+                    fetch('https://text.pollinations.ai/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userQuery }], model: model }) })
+                    .then(function (res) { if (!res.ok) throw new Error('bad status'); return res.text(); })
+                    .then(function (text) { var clean = (text || '').trim(); if (!clean || clean.length < 40) throw new Error('empty'); return clean; }), 8000);
+            }
+
+            function tryPaidAI(sysPrompt, userQuery) {
+                return withTimeout(
+                    fetch('/.netlify/functions/chat', {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userQuery }] })
+                    })
+                    .then(function (res) { if (!res.ok) throw new Error('bad status'); return res.json(); })
+                    .then(function (data) { var clean = data.choices[0].message.content; if (!clean || clean.length < 40) throw new Error('empty'); return clean; }), 10000);
+            }
+
+            // ==========================================
+            // BOTÓN "POTENCIAR CON IA"
+            // ==========================================
+            async function generateWithLiveAI() {
+                if (isProcessing) return;
+
+                drawerEl.classList.remove('hidden');
+                aiBtn.disabled = true;
+                var originalBtnHTML = aiBtn.innerHTML;
+                aiBtn.innerHTML = currentLang === 'en' ? '⏳ Elite AI Working...' : '⏳ IA de Élite Trabajando...';
+                outputEl.textContent = currentLang === 'en' ? '⏳ Crafting the perfect prompt... Trying multiple AI engines.' : '⏳ Creando el prompt perfecto... Probando varios motores IA.';
+
+                var sysPrompt, userQuery;
+                if (activeMode === 'text') {
+                    var topic = inputEl.value.trim() || TEXT_DATA[currentLang].defaultTopics.general;
+                    var detectedCat = detectCategory(topic); var catName = CAT_NAMES[currentLang][detectedCat];
+                    sysPrompt = currentLang === 'en'
+                        ? 'You are a WORLD-CLASS prompt engineer. Turn the user idea into the PERFECT prompt for ChatGPT/DeepSeek/Claude.\n\nSTRICT RULES:\n1. The user idea is priority #1 — never generalize or change it.\n2. Pick the most specific expert role (auto-detected: ' + catName + ').\n3. Include context, constraints, output format.\n4. Do NOT answer — only write the prompt.\n5. Max 200 words. No intro.\n\nOutput ONLY the prompt.'
+                        : 'Eres un INGENIERO DE PROMPTS de clase mundial. Convierte la idea del usuario en el prompt PERFECTO para ChatGPT/DeepSeek/Claude.\n\nREGLAS:\n1. La idea del usuario es prioridad #1 — nunca la generalices.\n2. Elige el rol experto más específico (auto-detectado: ' + catName + ').\n3. Incluye contexto, restricciones, formato.\n4. NO respondas — solo escribe el prompt.\n5. Máx 200 palabras. Sin intro.\n\nDevuelve SOLO el texto del prompt.';
+                    userQuery = (currentLang === 'en' ? 'User idea: ' : 'Idea del usuario: ') + topic;
+                } else {
+                    var vEngineName = vEngineEl.options[vEngineEl.selectedIndex].text;
+                    var vSubj = vSubjectEl.value.trim() || (currentLang === 'en' ? 'High-impact realistic scene' : 'Escena realista de alto impacto');
+                    sysPrompt = currentLang === 'en'
+                        ? 'Write ONLY a detailed visual prompt for ' + vEngineName + ' in English describing subject, camera angle, lighting, style. The user idea is top priority. If Midjourney, end with --ar ' + vRatioEl.value + ' --v 6.1.'
+                        : 'Escribe SOLO un prompt visual detallado en inglés para ' + vEngineName + ' con sujeto, cámara, luz, estilo. La idea del usuario es prioridad. Si Midjourney, termina con --ar ' + vRatioEl.value + ' --v 6.1.';
+                    userQuery = (currentLang === 'en' ? 'Scene: ' : 'Escena: ') + vSubj + ' | Shot: ' + VISUAL_DATA.shots[vShotEl.value] + ' | Style: ' + VISUAL_DATA.styles[vStyleEl.value] + ' | Light: ' + VISUAL_DATA.lights[vLightEl.value];
+                }
+
+                var modalPromise = activarModalEspera();
+                var fetchPromise = (async function () {
+                    try {
+                        try {
+                            var free = await Promise.any([
+                                tryFreeAI('openai', sysPrompt, userQuery),
+                                tryFreeAI('mistral', sysPrompt, userQuery)
+                            ]);
+                            if (free && free.length > 40) return { ok: true, text: free };
+                        } catch (e) {
+                            console.warn("IAs gratuitas fallaron. Pasando a DeepSeek...");
+                        }
+                        var paid = await tryPaidAI(sysPrompt, userQuery);
+                        if (paid && paid.length > 40) return { ok: true, text: paid };
+                        return { ok: false };
+                    } catch (e) {
+                        return { ok: false };
+                    }
+                })();
+
+                try {
+                    var results = await Promise.all([fetchPromise, modalPromise]);
+                    var result = results[0];
+
+                    if (result.ok) {
+                        incrementStats();
+                        var topicForHist = activeMode === 'text' ? inputEl.value.trim() : vSubjectEl.value.trim();
+                        if (topicForHist) addToHistory(topicForHist, activeMode);
+                        showDrawerAndDisplay(result.text);
+                        showToast(currentLang === 'en' ? '✨ Elite AI prompt ready!' : '✨ ¡Prompt de élite listo!');
+                    } else {
+                        triggerInstantBuild();
+                        showToast(currentLang === 'en' ? '🛡️ Elite local mode activated (still high quality)' : '🛡️ Modo élite local activado (igual de alta calidad)', 'gold');
+                    }
+                } finally {
+                    aiBtn.disabled = false;
+                    aiBtn.innerHTML = originalBtnHTML;
+                }
+            }
+
+            function setMode(mode) {
+                activeMode = mode;
+                if (mode === 'text') { tabText.classList.add('active'); tabText.setAttribute('aria-selected', 'true'); tabVisual.classList.remove('active'); tabVisual.setAttribute('aria-selected', 'false'); panelText.classList.remove('hidden'); panelVisual.classList.add('hidden'); updateDetectionAndStrength(); }
+                else { tabVisual.classList.add('active'); tabVisual.setAttribute('aria-selected', 'true'); tabText.classList.remove('active'); tabText.setAttribute('aria-selected', 'false'); panelVisual.classList.remove('hidden'); panelText.classList.add('hidden'); }
+                if (!drawerEl.classList.contains('hidden')) { triggerInstantBuild(); }
+            }
+
+            tabText.addEventListener('click', function () { setMode('text'); });
+            tabVisual.addEventListener('click', function () { setMode('visual'); });
+
+            function copyPrompt() {
+                var text = outputEl.textContent; if (!text) return;
+                function showSuccess() {
+                    copyBtn.textContent = currentLang === 'en' ? '✓ Copied! Paste it into your AI' : '✓ ¡Copiado! Pégalo en tu IA';
+                    confettiBurst(copyBtn); showToast(currentLang === 'en' ? '📋 Copied to clipboard!' : '📋 ¡Copiado al portapapeles!', 'success');
+                    setTimeout(function () { copyBtn.textContent = copyBtn.getAttribute('data-' + currentLang); }, 2500);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(showSuccess).catch(function () { fallbackCopy(text, showSuccess); }); } else { fallbackCopy(text, showSuccess); }
+            }
+            function fallbackCopy(text, cb) { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); cb(); } catch (e) {} document.body.removeChild(ta); }
+
+            function switchLang(lang) {
+                if (lang !== 'en' && lang !== 'es') lang = 'es';
+                currentLang = lang; document.documentElement.lang = lang;
+                document.querySelectorAll('[data-es]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+                var pAttr = 'data-' + lang + '-placeholder';
+                [inputEl, vSubjectEl].forEach(function (inp) { if (inp && inp.hasAttribute(pAttr)) { inp.setAttribute('placeholder', inp.getAttribute(pAttr)); } });
+                document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+                try { localStorage.setItem('mp_lang', lang); } catch (e) {}
+                updateDetectionAndStrength(); if (!drawerEl.classList.contains('hidden')) { triggerInstantBuild(); }
+            }
+
+            [textModelEl, fwEl, fmtEl, lenEl].forEach(function (el) { el.addEventListener('change', function () { updateDetectionAndStrength(); if (!drawerEl.classList.contains('hidden')) buildTextPrompt(false); }); });
+            [vEngineEl, vStyleEl, vLightEl, vShotEl, vRatioEl].forEach(function (el) { el.addEventListener('change', function () { if (!drawerEl.classList.contains('hidden')) buildVisualPrompt(false); }); });
+
+            inputEl.addEventListener('input', updateDetectionAndStrength);
+            inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); buildTextPrompt(true); } });
+            vSubjectEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); buildVisualPrompt(true); } });
+
+            instantBtn.addEventListener('click', triggerInstantBuild);
+            aiBtn.addEventListener('click', generateWithLiveAI);
+            copyBtn.addEventListener('click', copyPrompt);
+
+            document.querySelectorAll('.text-chip').forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    var key = chip.getAttribute('data-preset'); var p = TEXT_DATA[currentLang].presets[key]; if (!p) return;
+                    inputEl.value = p.topic; updateDetectionAndStrength(); buildTextPrompt(true);
+                });
+            });
+
+            document.querySelectorAll('.visual-chip').forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    var key = chip.getAttribute('data-vpreset'); var p = VISUAL_DATA.presets[key]; if (!p) return;
+                    vEngineEl.value = p.engine; vStyleEl.value = p.style; vLightEl.value = p.light; vShotEl.value = p.shot; vRatioEl.value = p.ratio; vSubjectEl.value = p.subject;
+                    buildVisualPrompt(true);
+                });
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.addEventListener('click', function () { switchLang(btn.getAttribute('data-lang')); }); });
+
+            var slotInline = document.getElementById('banner-cpm-inline'); var innerInline = document.getElementById('ad-inner-inline');
+            function fitAdInline() { if (!slotInline || !innerInline) return; var s = Math.min(1, slotInline.clientWidth / 728); innerInline.style.transform = s < 1 ? 'scale(' + s + ')' : ''; slotInline.style.height = Math.round(90 * s) + 'px'; }
+            window.addEventListener('resize', fitAdInline);
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+            var savedLang = null; try { savedLang = localStorage.getItem('mp_lang'); } catch (e) {}
+            switchLang(savedLang || ((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es'));
+            renderStats(false); renderHistory(); fitAdInline();
+
+            // LÓGICA DEL CARRUSEL EN EL MODAL
+            var carouselImages = document.querySelectorAll('.carousel-img');
+            var currentImageIndex = 0;
+            if (carouselImages.length > 0) {
+                setInterval(function() {
+                    if(document.getElementById('wait-modal').classList.contains('show')) {
+                        carouselImages[currentImageIndex].classList.remove('active');
+                        currentImageIndex = (currentImageIndex + 1) % carouselImages.length;
+                        carouselImages[currentImageIndex].classList.add('active');
+                    }
+                }, 3000);
+            }
+        })();
+    </script>
+</body>
+</html>

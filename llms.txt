@@ -1,0 +1,30 @@
+# MejorPrompts.es
+
+> Suite de herramientas gratuitas de Inteligencia Artificial para generar textos, imágenes, resúmenes, currículums y más. Sin necesidad de registro y con respuesta instantánea.
+
+MejorPrompts.es es una plataforma que centraliza micro-utilidades (SaaS) impulsadas por IA. El sitio está diseñado para ser rápido, privado y no requiere que el usuario cree una cuenta. Utiliza una arquitectura híbrida de modelos de lenguaje para garantizar la disponibilidad.
+
+## Herramientas Principales
+
+- [Generador de Prompts Pro](https://mejorprompts.es/generador.html): Genera instrucciones perfectas y optimizadas para ChatGPT, DeepSeek, Midjourney o Claude.
+- [Laboratorio de Imágenes](https://mejorprompts.es/imagen.html): Analiza imágenes para extraer prompts exactos y permite modificarlas o recrearlas con IA.
+- [Redactor de Emails](https://mejorprompts.es/emails.html): Redacta correos profesionales (aumentos, renuncias, reclamaciones) adaptados al tono deseado.
+- [Organizador de Ideas](https://mejorprompts.es/ideas.html): Estructura ideas de negocio vagas en un plan de acción con pasos, público objetivo y monetización.
+- [Posts SEO y Blogs](https://mejorprompts.es/redes.html): Crea contenido optimizado para redes sociales (Instagram, TikTok, LinkedIn, YouTube) y blogs.
+- [Asesor de Negocios](https://mejorprompts.es/negocios.html): Proporciona consejos financieros y estratégicos para validar y escalar ideas de negocio.
+- [Branding y Nombres](https://mejorprompts.es/nombres.html): Genera nombres de marca, slogans, ideas de dominios y prompts para logotipos.
+- [Resumidor de PDFs](https://mejorprompts.es/pdf.html): Extrae el texto de documentos PDF y genera resúmenes estructurados.
+- [Resumidor de Textos](https://mejorprompts.es/resumidor.html): Sintetiza artículos largos o apuntes en párrafos directos, puntos clave o esquemas.
+- [Generador de CV](https://mejorprompts.es/cv.html): Crea el contenido estructurado para currículums vitae profesionales.
+- [Cartas de Presentación](https://mejorprompts.es/cartas.html): Redacta cartas de presentación adaptadas a ofertas de empleo específicas.
+- [Bios para Redes](https://mejorprompts.es/bios.html): Genera biografías magnéticas para perfiles de Instagram o TikTok.
+- [Recomendador de IA](https://mejorprompts.es/recomendador.html): Ayuda a elegir qué modelo de Inteligencia Artificial usar según la tarea y el límite de caracteres.
+
+## Monetización y Productos
+
+- [Manual Pro de Prompts](https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42): Guía en PDF (9€) que enseña la fórmula Rol + Contexto + Tarea + Formato para dominar la IA.
+
+## Optional
+
+- [Sitemap](https://mejorprompts.es/sitemap.xml): Mapa del sitio con todas las URLs indexables.
+- [Robots.txt](https://mejorprompts.es/robots.txt): Instrucciones de rastreo para bots.

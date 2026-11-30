@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090d16">
+    <title>Recomendador de IA y Límites de Texto | MejorPrompts.es</title>
+    <meta name="description" content="Descubre qué Inteligencia Artificial usar y comprueba si tu texto cabe en su límite de caracteres antes de pegarlo.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155;
+            --accent: #38bdf8; --gold: #f59e0b; --success: #10b981; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+            --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+        .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 18px; }
+        
+        .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 20px; }
+        .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+        .brand span { color: var(--accent); }
+        .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; text-decoration: none; transition: all .15s; border: 1px solid var(--border); }
+        .btn-back:hover { color: var(--text); border-color: var(--accent); }
+        
+        .bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .lang { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+        .lang-btn { font: inherit; font-size: 0.78rem; font-weight: 700; min-width: 38px; min-height: 28px; padding: 0 8px; background: transparent; color: var(--muted); border: 0; border-radius: 6px; cursor: pointer; transition: all .15s; }
+        .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+        .hero { text-align: center; margin-bottom: 30px; }
+        .hero h1 { font-family: var(--serif); font-size: 2rem; margin: 0 0 10px; }
+        .hero p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+
+        .tool-container { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label { font-size: 0.95rem; font-weight: 700; color: var(--accent); }
+        .field select, .field textarea { width: 100%; background: #050811; border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 8px; font: inherit; }
+        .field textarea { resize: vertical; min-height: 120px; font-size: 0.9rem; line-height: 1.5; }
+        .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
+
+        .btn-generate { width: 100%; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff; border: 0; border-radius: 10px; padding: 16px; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; transition: filter .15s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-generate:hover { filter: brightness(1.1); }
+
+        .result-box { margin-top: 24px; display: none; animation: fadeIn .4s ease-out; }
+        .result-box.visible { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .ai-card { background: #050811; border: 1px solid var(--success); border-radius: 12px; padding: 24px; text-align: center; margin-bottom: 16px; }
+        .ai-icon { font-size: 3rem; margin-bottom: 10px; }
+        .ai-name { font-size: 1.6rem; font-weight: 800; color: var(--success); margin: 0 0 8px; }
+        .ai-reason { color: var(--muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 12px; }
+        .ai-limit-badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; margin-bottom: 20px; }
+        .btn-visit { display: inline-block; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 12px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; transition: all .15s; }
+        .btn-visit:hover { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+
+        .status-box { padding: 16px; border-radius: 10px; text-align: center; border: 1px solid var(--border); background: var(--surface-2); }
+        .status-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .status-desc { font-size: 0.85rem; color: var(--muted); }
+        .status-box.ok { border-color: var(--success); background: rgba(16, 185, 129, 0.1); }
+        .status-box.ok .status-title { color: var(--success); }
+        .status-box.danger { border-color: var(--danger); background: rgba(239, 68, 68, 0.1); }
+        .status-box.danger .status-title { color: var(--danger); }
+
+        .stats-row { display: flex; justify-content: space-between; margin-top: 8px; padding: 0 10px; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+        .ad-inline { margin: 20px 0; text-align: center; }
+        .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
+        #banner-cpm { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        #ad-inner { width: 728px; height: 90px; transform-origin: top center; }
+
+        .support-bar { margin: 20px 0 40px; background: rgba(19, 28, 46, 0.6); border: 1px solid var(--border); border-radius: 16px; padding: 26px 20px 20px; text-align: center; }
+        .support-head { margin-bottom: 22px; }
+        .support-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+        .support-title { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; color: var(--text); }
+        .support-desc { margin: 0 auto; color: var(--muted); font-size: 0.92rem; max-width: 60ch; line-height: 1.5; }
+        .support-options { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+        @media (min-width: 780px) { .support-options { grid-template-columns: 1fr 1fr 1fr; } }
+        .support-card { background: rgba(9, 13, 22, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; display: flex; flex-direction: column; text-align: left; transition: border-color .2s, transform .2s; }
+        .support-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .support-card-primary { background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), rgba(9, 13, 22, 0.55)); border-color: rgba(245, 158, 11, 0.5); }
+        .support-card-primary:hover { border-color: var(--gold); }
+        .support-card-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .support-card-title { font-size: 1rem; font-weight: 800; margin: 0 0 8px; color: var(--text); }
+        .support-card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; flex-grow: 1; margin: 0 0 14px; }
+        .support-card-desc strong { color: var(--text); }
+        .support-card-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; background: var(--gold); color: #090d16; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 0.85rem; transition: filter .15s; }
+        .support-card-btn:hover { filter: brightness(1.1); }
+        .support-card-btn-alt { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .support-card-btn-alt:hover { background: var(--gold); color: #090d16; }
+        .support-links { display: flex; flex-direction: column; gap: 8px; }
+        .support-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 0.82rem; transition: all .15s; }
+        .support-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+        .support-thanks { margin: 0; font-size: 0.78rem; color: var(--muted); font-style: italic; opacity: 0.85; }
+        
+        footer { margin-top: auto; padding: 20px 0; text-align: center; color: var(--muted); font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.07); }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="bar">
+            <div class="brand-group">
+                <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+                <a href="index.html" class="btn-back" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+            </div>
+            <div class="bar-actions">
+                <div class="lang" role="group" aria-label="Idioma / Language">
+                    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </nav>
+        <main>
+            <div class="hero">
+                <h1 data-es="Recomendador de IA" data-en="AI Recommender">Recomendador de IA</h1>
+                <p data-es="Dinos qué necesitas y pega tu texto. Te diremos qué IA usar y si tu texto cabe en su límite." data-en="Tell us what you need and paste your text. We'll tell you which AI to use and if your text fits its limit.">Dinos qué necesitas y pega tu texto. Te diremos qué IA usar y si tu texto cabe en su límite.</p>
+            </div>
+
+            <div class="tool-container">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="use-case" data-es="¿Para qué necesitas la Inteligencia Artificial?" data-en="What do you need AI for?">¿Para qué necesitas la Inteligencia Artificial?</label>
+                        <select id="use-case">
+                            <option value="" disabled selected data-es="-- Selecciona una opción --" data-en="-- Select an option --">-- Selecciona una opción --</option>
+                            <option value="texto" data-es="Escribir textos, emails o resúmenes" data-en="Write texts, emails or summaries">Escribir textos, emails o resúmenes</option>
+                            <option value="creatividad" data-es="Lluvia de ideas, guiones o creatividad" data-en="Brainstorming, scripts or creativity">Lluvia de ideas, guiones o creatividad</option>
+                            <option value="documentos" data-es="Analizar documentos largos o PDFs" data-en="Analyze long documents or PDFs">Analizar documentos largos o PDFs</option>
+                            <option value="programar" data-es="Programar código o crear una página web" data-en="Program code or build a website">Programar código o crear una página web</option>
+                            <option value="imagenes" data-es="Crear imágenes o ilustraciones" data-en="Create images or illustrations">Crear imágenes o ilustraciones</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="user-text" data-es="Pega aquí tu texto (opcional, para comprobar el límite)" data-en="Paste your text here (optional, to check the limit)">Pega aquí tu texto (opcional, para comprobar el límite)</label>
+                        <textarea id="user-text" data-es-placeholder="Ej: Escribe un email para pedir un aumento de sueldo a mi jefe Carlos..." data-en-placeholder="Ex: Write an email to ask my boss Carlos for a raise..." placeholder="Ej: Escribe un email para pedir un aumento de sueldo a mi jefe Carlos..."></textarea>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-generate" id="btn-analyze">
+                    <span>🔍</span> <span data-es="Analizar y Recomendar" data-en="Analyze & Recommend">Analizar y Recomendar</span>
+                </button>
+
+                <div class="result-box" id="result-box">
+                    <div class="ai-card" id="ai-card">
+                        <div class="ai-icon" id="ai-icon">🤖</div>
+                        <h3 class="ai-name" id="ai-name">Nombre</h3>
+                        <p class="ai-reason" id="ai-reason">Razón</p>
+                        <div class="ai-limit-badge" id="ai-limit-badge">Límite: 0 caracteres</div>
+                        <br>
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-visit" id="btn-visit" data-es="Ir a la IA →" data-en="Go to AI →">Ir a la IA →</a>
+                    </div>
+
+                    <div class="status-box" id="status-box">
+                        <div class="status-title" id="status-title">Estado</div>
+                        <div class="status-desc" id="status-desc">Descripción</div>
+                    </div>
+
+                    <div class="stats-row">
+                        <span id="char-count" data-es="0 caracteres escritos" data-en="0 characters written">0 caracteres escritos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ad-inline">
+                <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+                <div id="banner-cpm">
+                    <div id="ad-inner">
+                        <script type="text/javascript">
+                            atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                        </script>
+                        <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-bar">
+                <div class="support-head">
+                    <span class="support-icon">💙</span>
+                    <h3 class="support-title" data-es="Esta web es gratis gracias a ti" data-en="This website is free thanks to you">Esta web es gratis gracias a ti</h3>
+                    <!-- CORRECCIÓN DE 3 VÍAS -->
+                    <p class="support-desc" data-es="MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:" data-en="MejorPrompts has no paywalls. It is supported by <strong>three income streams</strong> that we explain with total clarity:">MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:</p>
+                </div>
+                <div class="support-options">
+                    <div class="support-card support-card-primary">
+                        <div class="support-card-icon">⭐</div>
+                        <h4 class="support-card-title" data-es="1. Manual Pro (9€)" data-en="1. Pro Manual (€9)">1. Manual Pro (9€)</h4>
+                        <p class="support-card-desc" data-es="Aprende a escribir los mejores prompts. 100% relacionado con IA. Pago único." data-en="Learn to write the best prompts. 100% AI related. One-time payment.">Aprende a escribir los mejores prompts. 100% relacionado con IA. Pago único.</p>
+                        <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="support-product-link" target="_blank" rel="noopener noreferrer" class="support-card-btn" data-es="Ver el Manual Pro →" data-en="See Pro Manual →">Ver el Manual Pro →</a>
+                    </div>
+                    <div class="support-card">
+                        <div class="support-card-icon">🔗</div>
+                        <h4 class="support-card-title" data-es="2. Enlaces Patrocinados" data-en="2. Sponsored Links">2. Enlaces Patrocinados</h4>
+                        <p class="support-card-desc" data-es="Ofertas de nuestros socios. No están relacionadas con IA. Se abren en pestaña nueva." data-en="Offers from our partners. Not AI related. They open in a new tab.">Ofertas de nuestros socios. No están relacionadas con IA. Se abren en pestaña nueva.</p>
+                        <div class="support-links">
+                            <a href="https://asiafilm.org/4/a24ca2d2fe2c516e61b737432048b325" target="_blank" rel="noopener noreferrer sponsored" class="support-link" data-es="🌐 Enlace patrocinado" data-en="🌐 Sponsored link">🌐 Enlace patrocinado</a>
+                        </div>
+                    </div>
+                    <div class="support-card">
+                        <div class="support-card-icon">☕</div>
+                        <h4 class="support-card-title" data-es="3. Apoya el proyecto" data-en="3. Support the project">3. Apoya el proyecto</h4>
+                        <p class="support-card-desc" data-es="Donaciones voluntarias. Si esta herramienta te ha ahorrado tiempo, puedes apoyar con lo que quieras. Cero presión." data-en="Voluntary donations. If this tool saved you time, you can support with whatever you want. Zero pressure.">Donaciones voluntarias. Si esta herramienta te ha ahorrado tiempo, puedes apoyar con lo que quieras. Cero presión.</p>
+                        <a href="https://ko-fi.com/mejorprompts" target="_blank" rel="noopener noreferrer" class="support-card-btn support-card-btn-alt" data-es="☕ Apoyar →" data-en="☕ Support →">☕ Apoyar →</a>
+                    </div>
+                </div>
+                <p class="support-thanks" data-es="Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos." data-en="Thanks for using MejorPrompts. We don't sell your data or spam you.">Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos.</p>
+            </div>
+        </main>
+    </div>
+    <footer class="wrap">
+        <p>© <span id="year"></span> MejorPrompts.es</p>
+    </footer>
+
+    <!-- CONFIG GLOBAL -->
+    <script src="/config.js"></script>
+    <script>
+        var APP_CONFIG  = window.APP_CONFIG || {};
+        var PRODUCT_URL = APP_CONFIG.PRODUCT_URL || "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42";
+
+        // Rellenar el enlace de producto del soporte por defecto
+        var supportLink = document.getElementById('support-product-link');
+        if (supportLink) supportLink.href = PRODUCT_URL;
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        var useCaseEl = document.getElementById('use-case');
+        var userTextEl = document.getElementById('user-text');
+        var btnAnalyze = document.getElementById('btn-analyze');
+        var resultBox = document.getElementById('result-box');
+
+        var aiIcon = document.getElementById('ai-icon');
+        var aiName = document.getElementById('ai-name');
+        var aiReason = document.getElementById('ai-reason');
+        var aiLimitBadge = document.getElementById('ai-limit-badge');
+        var btnVisit = document.getElementById('btn-visit');
+
+        var statusBox = document.getElementById('status-box');
+        var statusTitle = document.getElementById('status-title');
+        var statusDesc = document.getElementById('status-desc');
+        var charCountEl = document.getElementById('char-count');
+        
+        var currentLang = 'es';
+
+        // FUNCIÓN CAMBIAR IDIOMA
+        function switchLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            
+            document.querySelectorAll('[data-es]').forEach(function (el) { 
+                el.innerHTML = el.getAttribute('data-' + lang); 
+            });
+            
+            var pAttr = 'data-' + lang + '-placeholder';
+            if (userTextEl.hasAttribute(pAttr)) {
+                userTextEl.setAttribute('placeholder', userTextEl.getAttribute(pAttr));
+            }
+            
+            document.querySelectorAll('.lang-btn').forEach(function (btn) { 
+                btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false'); 
+            });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) { 
+            btn.addEventListener('click', function () { switchLang(btn.getAttribute('data-lang')); }); 
+        });
+
+        // Base de datos con recomendaciones en ES y EN
+        var recommendations = {
+            es: {
+                'texto': { icon: '💬', name: 'ChatGPT', reason: 'Es el estándar para escribir. Redacta emails, corrige textos y resume mejor que nadie.', limit: 4000, url: 'https://chatgpt.com' },
+                'creatividad': { icon: '🎭', name: 'Claude AI', reason: 'Claude es increíblemente creativo y tiene un tono muy humano. Ideal para guiones e historias.', limit: 8000, url: 'https://claude.ai' },
+                'documentos': { icon: '📚', name: 'Google Gemini', reason: 'Su capacidad de memoria es gigante. Puedes subirle PDFs enteros o libros para analizarlos.', limit: 30000, url: 'https://gemini.google.com' },
+                'programar': { icon: '💻', name: 'DeepSeek', reason: 'Actualmente es el rey de la programación. Nivel de ChatGPT-4 pero completamente gratis.', limit: 6000, url: 'https://chat.deepseek.com' },
+                'imagenes': { icon: '🎨', name: 'DALL-E 3 / Midjourney', reason: 'Para imágenes, DALL-E (dentro de ChatGPT) es el más fácil. Midjourney es para nivel pro.', limit: 1000, url: 'https://www.bing.com/images/create' }
+            },
+            en: {
+                'texto': { icon: '💬', name: 'ChatGPT', reason: 'It is the standard for writing. It writes emails, corrects texts, and summarizes better than anyone.', limit: 4000, url: 'https://chatgpt.com' },
+                'creatividad': { icon: '🎭', name: 'Claude AI', reason: 'Claude is incredibly creative and has a very human tone. Ideal for scripts and stories.', limit: 8000, url: 'https://claude.ai' },
+                'documentos': { icon: '📚', name: 'Google Gemini', reason: 'Its memory capacity is gigantic. You can upload entire PDFs or books to analyze them.', limit: 30000, url: 'https://gemini.google.com' },
+                'programar': { icon: '💻', name: 'DeepSeek', reason: 'It is currently the king of programming. ChatGPT-4 level but completely free.', limit: 6000, url: 'https://chat.deepseek.com' },
+                'imagenes': { icon: '🎨', name: 'DALL-E 3 / Midjourney', reason: 'For images, DALL-E (inside ChatGPT) is the easiest. Midjourney is for pro level.', limit: 1000, url: 'https://www.bing.com/images/create' }
+            }
+        };
+
+        btnAnalyze.addEventListener('click', function() {
+            var selected = useCaseEl.value;
+            var text = userTextEl.value;
+            var chars = text.length;
+
+            if (!selected) {
+                alert(currentLang === 'en' ? 'Please select what you need AI for first.' : 'Por favor, selecciona primero para qué quieres usar la IA.');
+                return;
+            }
+
+            var rec = recommendations[currentLang][selected];
+
+            // Actualizar tarjeta de IA
+            aiIcon.textContent = rec.icon;
+            aiName.textContent = rec.name;
+            aiReason.textContent = rec.reason;
+            
+            var limitText = currentLang === 'en' ? 'Approx limit: ' : 'Límite aprox: ';
+            var charText = currentLang === 'en' ? ' characters' : ' caracteres';
+            aiLimitBadge.textContent = limitText + rec.limit.toLocaleString(currentLang === 'en' ? 'en-US' : 'es-ES') + charText;
+            btnVisit.href = rec.url;
+
+            // Actualizar contador
+            var charCountText = currentLang === 'en' ? ' characters written' : ' caracteres escritos';
+            charCountEl.textContent = chars.toLocaleString(currentLang === 'en' ? 'en-US' : 'es-ES') + charCountText;
+
+            // Lógica del semáforo
+            statusBox.className = 'status-box'; // Reset
+            if (chars === 0) {
+                statusBox.style.display = 'none'; // Si no escribió texto, ocultar el semáforo
+            } else {
+                statusBox.style.display = 'block';
+                if (chars <= rec.limit) {
+                    statusBox.classList.add('ok');
+                    statusTitle.textContent = currentLang === 'en' ? '✅ Your text fits perfectly' : '✅ Tu texto cabe perfectamente';
+                    statusDesc.textContent = currentLang === 'en' 
+                        ? 'You can copy and paste it into ' + rec.name + ' without fear of errors.'
+                        : 'Puedes copiarlo y pegarlo en ' + rec.name + ' sin miedo a que te dé error.';
+                } else {
+                    statusBox.classList.add('danger');
+                    statusTitle.textContent = currentLang === 'en' ? '❌ Text is too long' : '❌ Texto demasiado largo';
+                    statusDesc.textContent = currentLang === 'en'
+                        ? 'You exceed the limit of ' + rec.name + '. You will have to split the text into 2 parts or use Gemini.'
+                        : 'Te pasas del límite de ' + rec.name + '. Tendrás que dividir el texto en 2 partes o usar Gemini.';
+                }
+            }
+
+            resultBox.classList.add('visible');
+        });
+
+        var slot = document.getElementById('banner-cpm'), inner = document.getElementById('ad-inner');
+        function fitAd() { if (!slot || !inner) return; var s = Math.min(1, slot.clientWidth / 728); inner.style.transform = s < 1 ? 'scale(' + s + ')' : ''; slot.style.height = Math.round(90 * s) + 'px'; }
+        window.addEventListener('resize', fitAd); fitAd();
+    </script>
+</body>
+</html>

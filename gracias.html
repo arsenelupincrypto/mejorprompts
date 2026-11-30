@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090d16">
+    <meta name="robots" content="noindex, nofollow">
+    <title>¡Gracias por tu compra! | MejorPrompts.es</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155;
+            --accent: #38bdf8; --accent-hover: #7dd3fc; --gold: #f59e0b; --success: #10b981;
+            --text: #f8fafc; --muted: #94a3b8;
+            --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: var(--sans);
+            background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 60%);
+            color: var(--text); line-height: 1.55; min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+        .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+        /* BARRA SUPERIOR */
+        .bar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+            margin-bottom: 32px;
+        }
+        .brand {
+            font-family: var(--serif); font-size: 1.3rem; font-weight: 700;
+            color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px;
+        }
+        .brand span { color: var(--accent); }
+        .badge-verified {
+            background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4);
+            color: var(--success); font-size: 0.78rem; font-weight: 800;
+            padding: 5px 12px; border-radius: 999px;
+        }
+
+        /* TARJETA PRINCIPAL */
+        .thank-card {
+            background: rgba(19, 28, 46, 0.92); border: 1px solid var(--border);
+            border-radius: 20px; padding: 36px 28px; text-align: center;
+            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.6);
+            margin-bottom: 32px; position: relative; overflow: hidden;
+        }
+        .thank-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--success), var(--accent), var(--gold));
+        }
+        .check-circle {
+            width: 68px; height: 68px; margin: 0 auto 18px;
+            background: rgba(16, 185, 129, 0.15); border: 2px solid var(--success);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: var(--success);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+        }
+        h1 {
+            font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin: 0 0 12px; line-height: 1.15;
+        }
+        .subtitle {
+            color: var(--muted); font-size: 1.02rem; max-width: 56ch; margin: 0 auto 28px;
+        }
+        .subtitle strong { color: var(--text); }
+
+        .email-highlight {
+            display: inline-block; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent); padding: 4px 10px; border-radius: 6px; font-family: var(--mono); font-weight: 700;
+        }
+
+        /* PASOS DE ACCESO */
+        .steps-grid {
+            display: grid; grid-template-columns: 1fr; gap: 14px;
+            text-align: left; margin-bottom: 30px;
+        }
+        @media (min-width: 680px) {
+            .steps-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .step-box {
+            background: rgba(9, 13, 22, 0.65); border: 1px solid var(--border);
+            border-radius: 12px; padding: 18px;
+        }
+        .step-num {
+            display: inline-block; background: var(--surface-2); color: var(--accent);
+            font-family: var(--mono); font-size: 0.78rem; font-weight: 800;
+            padding: 3px 9px; border-radius: 6px; margin-bottom: 8px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+        .step-box h3 { font-size: 0.96rem; margin: 0 0 6px; color: var(--text); }
+        .step-box p { font-size: 0.84rem; color: var(--muted); margin: 0; line-height: 1.45; }
+
+        /* BOTONERA */
+        .cta-group {
+            display: flex; flex-direction: column; gap: 12px;
+            max-width: 440px; margin: 0 auto 24px;
+        }
+        .btn-primary {
+            background: var(--success); color: #042f1e; text-decoration: none;
+            padding: 15px 22px; border-radius: 12px; font-weight: 800; font-size: 1rem;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: filter .15s, transform .1s;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+        }
+        .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+        .btn-secondary {
+            background: var(--surface-2); color: var(--text); text-decoration: none;
+            padding: 13px 20px; border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+            border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: all .15s;
+        }
+        .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* SOPORTE ANTI-BOTS */
+        .support-note {
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            padding-top: 20px; font-size: 0.85rem; color: var(--muted); text-align: left;
+        }
+        .protected-email-box {
+            background: rgba(9, 13, 22, 0.65);
+            border: 1px dashed rgba(245, 158, 11, 0.4); padding: 14px;
+            border-radius: 10px; margin-top: 10px;
+        }
+        .author-sign {
+            margin-top: 16px; font-family: var(--serif); font-style: italic;
+            color: var(--gold); font-size: 0.95rem; text-align: center;
+        }
+
+        footer {
+            margin-top: auto; padding: 24px 0;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            color: var(--muted); font-size: 0.8rem; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrap">
+        <nav class="bar">
+            <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+            <span class="badge-verified">✓ Compra Confirmada</span>
+        </nav>
+
+        <main>
+            <div class="thank-card">
+                <div class="check-circle">✓</div>
+                <h1>¡Gracias por confiar en MejorPrompts!</h1>
+                <p class="subtitle">
+                    Tu copia de <strong>El Manual Definitivo de Prompts de IA</strong> ya está en camino. Hemos enviado los enlaces de descarga al correo <span class="email-highlight" id="buyer-email">con el que has realizado el pago</span>.
+                </p>
+
+                <div class="steps-grid">
+                    <div class="step-box">
+                        <span class="step-num">PASO 01</span>
+                        <h3>Descarga tu PDF</h3>
+                        <p>Revisa tu bandeja de entrada: Lemon Squeezy te ha enviado el enlace directo de descarga y tu factura oficial.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-num">PASO 02</span>
+                        <h3>Aplica los 4 Pilares</h3>
+                        <p>Abre el Capítulo 2 y guarda la <strong>Plantilla Universal</strong> (Rol + Contexto + Tarea + Formato) en tus notas.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-num">PASO 03</span>
+                        <h3>Combínalo con la Web</h3>
+                        <p>Usa los 10 super-prompts del manual junto con nuestro generador online para multiplicar tu velocidad de trabajo.</p>
+                    </div>
+                </div>
+
+                <div class="cta-group">
+                    <a href="generador.html" class="btn-primary">
+                        <span>⚡</span> Probar mis nuevos prompts en el Generador
+                    </a>
+                    <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                        <span>📥</span> Ir a mis pedidos en Lemon Squeezy
+                    </a>
+                </div>
+
+                <div class="support-note">
+                    ¿No lo encuentras en tu bandeja de entrada? Revisa la carpeta de Spam. Si necesitas asistencia directa con el autor, resuelve la siguiente operación para ver el correo de contacto:
+                    
+                    <!-- CAPTCHA MATEMÁTICO ANTI-BOT -->
+                    <div class="protected-email-box" id="captcha-box">
+                        <div id="captcha-question" style="margin-bottom: 8px; font-weight: 700; color: var(--gold); font-size: 0.88rem;">
+                            🔢 Verificación anti-bots: ¿Cuánto es <span id="num1">4</span> + <span id="num2">5</span>?
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <input type="number" id="captcha-input" placeholder="Tu respuesta" style="background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 6px; width: 120px; font: inherit; font-size: 0.85rem;">
+                            <button type="button" id="captcha-btn" style="background: var(--gold); color: #090d16; border: 0; padding: 7px 14px; border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer;">Desbloquear Email</button>
+                        </div>
+                        <div id="captcha-error" style="color: #f87171; font-size: 0.78rem; margin-top: 6px; display: none;">Respuesta incorrecta, prueba otra vez.</div>
+                    </div>
+
+                    <!-- CORREO REVELADO AL RESOLVER -->
+                    <div id="revealed-email-box" style="display: none; margin-top: 10px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.4); padding: 10px 14px; border-radius: 8px; color: var(--success); font-weight: 700; text-align: center;">
+                        ✓ ¡Correcto! Escríbeme a: <a href="mailto:jesusvipze@gmail.com" style="color: var(--accent); text-decoration: underline;">jesusvipze@gmail.com</a> (te responderé en menos de 24h).
+                    </div>
+                </div>
+
+                <div class="author-sign">— Jesús Domínguez García, creador de MejorPrompts.es</div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="wrap">
+        <p>© <span id="year">2026</span> MejorPrompts.es — Habiora Store. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Capturar email de Lemon Squeezy en la URL
+        try {
+            var urlParams = new URLSearchParams(window.location.search);
+            var emailParam = urlParams.get('email') || urlParams.get('checkout[email]') || urlParams.get('user_email');
+            if (emailParam) {
+                document.getElementById('buyer-email').textContent = emailParam;
+            }
+        } catch (e) {}
+
+        // Lógica del CAPTCHA matemático anti-bot
+        var n1 = Math.floor(Math.random() * 6) + 2; 
+        var n2 = Math.floor(Math.random() * 5) + 1; 
+        var expectedSum = n1 + n2;
+
+        document.getElementById('num1').textContent = n1;
+        document.getElementById('num2').textContent = n2;
+
+        document.getElementById('captcha-btn').addEventListener('click', function() {
+            var userVal = parseInt(document.getElementById('captcha-input').value, 10);
+            if (userVal === expectedSum) {
+                document.getElementById('captcha-box').style.display = 'none';
+                document.getElementById('revealed-email-box').style.display = 'block';
+            } else {
+                var err = document.getElementById('captcha-error');
+                err.style.display = 'block';
+                n1 = Math.floor(Math.random() * 5) + 1;
+                n2 = Math.floor(Math.random() * 5) + 1;
+                expectedSum = n1 + n2;
+                document.getElementById('num1').textContent = n1;
+                document.getElementById('num2').textContent = n2;
+                document.getElementById('captcha-input').value = '';
+            }
+        });
+
+        document.getElementById('captcha-input').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('captcha-btn').click();
+            }
+        });
+    </script>
+</body>
+</html>

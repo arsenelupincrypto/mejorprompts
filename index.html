@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090d16">
+    <title>MejorPrompts.es | Tu Caja de Herramientas IA</title>
+    <meta name="description" content="La plataforma gratuita con las mejores micro-herramientas de Inteligencia Artificial. Genera prompts, resúmenes, CVs, nombres de marca y más.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155;
+            --accent: #38bdf8; --gold: #f59e0b; --success: #10b981; --text: #f8fafc; --muted: #94a3b8;
+            --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%);
+            color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+            overflow-x: hidden;
+        }
+        .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+        
+        .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .brand { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+        .brand span { color: var(--accent); }
+        
+        .bar-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .lang { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+        .lang-btn { font: inherit; font-size: 0.78rem; font-weight: 700; min-width: 38px; min-height: 28px; padding: 0 8px; background: transparent; color: var(--muted); border: 0; border-radius: 6px; cursor: pointer; transition: all .15s; }
+        .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+        
+        .btn-manual { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color: #090d16; font-size: 0.85rem; font-weight: 800; padding: 8px 16px; border-radius: 999px; text-decoration: none; transition: all .2s; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3); }
+        .btn-manual:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5); }
+        
+        .hero { text-align: center; padding: 50px 0 30px; animation: fadeInDown 0.8s ease-out; }
+        .hero h1 { 
+            font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 16px; line-height: 1.1; 
+            background: linear-gradient(to right, #ffffff, #38bdf8, #a855f7);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p { color: var(--muted); font-size: 1.1rem; max-width: 65ch; margin: 0 auto 24px; }
+        .hero-badges { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 0.85rem; font-weight: 700; color: var(--success); }
+        .hero-badges span { background: rgba(16, 185, 129, 0.1); padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(16, 185, 129, 0.2); animation: pulseGlow 3s infinite; }
+        
+        /* BANNER DEL RECOMENDADOR */
+        .recommender-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.1) 0%, rgba(19, 28, 46, 0.8) 50%, rgba(168, 85, 247, 0.1) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 16px;
+            padding: 20px 30px;
+            margin-bottom: 40px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out forwards;
+            box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.15);
+            position: relative;
+            overflow: hidden;
+            gap: 20px;
+        }
+        .recommender-banner::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: left 0.6s ease;
+        }
+        .recommender-banner:hover::before { left: 100%; }
+        .recommender-banner:hover {
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px -10px rgba(56, 189, 248, 0.3);
+            transform: translateY(-3px);
+        }
+        
+        .rec-left { display: flex; align-items: center; gap: 20px; }
+        .rec-icon { font-size: 2.5rem; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.5)); }
+        .rec-text h3 { margin: 0 0 6px; font-size: 1.3rem; font-weight: 800; color: var(--text); }
+        .rec-text p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+        
+        .rec-btn { 
+            background: var(--accent); color: #090d16; padding: 12px 24px; border-radius: 8px; 
+            font-weight: 800; font-size: 1rem; white-space: nowrap; transition: all 0.2s;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+        }
+        .recommender-banner:hover .rec-btn {
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .recommender-banner { flex-direction: column; text-align: center; padding: 24px 20px; }
+            .rec-left { flex-direction: column; gap: 10px; }
+            .rec-btn { width: 100%; margin-top: 10px; }
+        }
+
+        .section-title { text-align: center; font-family: var(--serif); font-size: 1.8rem; margin: 0 0 30px; }
+        
+        /* GRID DE HERRAMIENTAS */
+        .tool-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 20px; margin-bottom: 60px; }
+        @media (min-width: 768px) { .tool-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .tool-grid { grid-template-columns: repeat(3, 1fr); } }
+        
+        .tool-card { 
+            background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; 
+            text-decoration: none; color: var(--text); display: flex; flex-direction: column; position: relative; overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            animation: fadeInUp 0.6s ease-out forwards; opacity: 0;
+            will-change: transform, box-shadow;
+        }
+        
+        /* Animación en cascada */
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.15s; }
+        .tool-card:nth-child(3) { animation-delay: 0.2s; }
+        .tool-card:nth-child(4) { animation-delay: 0.25s; }
+        .tool-card:nth-child(5) { animation-delay: 0.3s; }
+        .tool-card:nth-child(6) { animation-delay: 0.35s; }
+        .tool-card:nth-child(7) { animation-delay: 0.4s; }
+        .tool-card:nth-child(8) { animation-delay: 0.45s; }
+        .tool-card:nth-child(9) { animation-delay: 0.5s; }
+        .tool-card:nth-child(10) { animation-delay: 0.55s; }
+        .tool-card:nth-child(11) { animation-delay: 0.6s; }
+        .tool-card:nth-child(12) { animation-delay: 0.65s; }
+
+        .tool-card:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            border-color: rgba(56, 189, 248, 0.6); 
+            box-shadow: 0 20px 40px -10px rgba(56, 189, 248, 0.25), 0 0 20px rgba(56, 189, 248, 0.1); 
+            z-index: 2;
+        }
+        
+        .tool-icon { font-size: 2.2rem; margin-bottom: 16px; transition: transform 0.3s ease; }
+        .tool-card:hover .tool-icon { transform: scale(1.15) rotate(-5deg); }
+        
+        .tool-title { font-size: 1.25rem; font-weight: 800; margin: 0 0 10px; color: var(--accent); }
+        .tool-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.5; margin-bottom: 24px; flex-grow: 1; }
+        .tool-btn { display: inline-flex; align-items: center; justify-content: center; background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 12px 16px; border-radius: 8px; font-weight: 800; font-size: 0.95rem; transition: all .2s; }
+        .tool-card:hover .tool-btn { background: var(--accent); color: #090d16; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4); }
+        
+        .features-section { background: rgba(19, 28, 46, 0.4); border: 1px solid var(--border); border-radius: 16px; padding: 40px 30px; margin-bottom: 60px; text-align: center; }
+        .features-grid { display: grid; grid-template-columns: 1fr; gap: 30px; margin-top: 30px; }
+        @media (min-width: 768px) { .features-grid { grid-template-columns: repeat(3, 1fr); } }
+        .feature-item h3 { font-size: 1.1rem; margin: 10px 0; color: var(--text); }
+        .feature-item p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+        .feature-icon { font-size: 2rem; }
+        
+        .promo-manual { background: linear-gradient(180deg, rgba(245, 158, 11, 0.1), var(--surface)); border: 2px solid var(--gold); border-radius: 16px; padding: 40px 30px; text-align: center; margin-bottom: 60px; max-width: 900px; margin-left: auto; margin-right: auto; box-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.15); }
+        .promo-manual h2 { font-family: var(--serif); font-size: 2rem; margin: 0 0 12px; }
+        .promo-manual p { color: var(--muted); margin: 0 0 24px; font-size: 1rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .btn-comprar { display: inline-block; background: var(--success); color: #042f1e; padding: 16px 32px; border-radius: 10px; font-weight: 800; font-size: 1.1rem; text-decoration: none; transition: all .15s; }
+        .btn-comprar:hover { filter: brightness(1.1); transform: scale(1.02); }
+        
+        footer { margin-top: auto; padding: 30px 0; border-top: 1px solid rgba(255,255,255,0.07); color: var(--muted); font-size: 0.85rem; text-align: center; }
+        footer p { margin: 0; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="bar">
+            <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+            
+            <div class="bar-actions">
+                <a href="#herramientas" class="btn-manual" data-es="🚀 Ver Herramientas" data-en="🚀 See Tools">🚀 Ver Herramientas</a>
+                <div class="lang" role="group" aria-label="Idioma / Language">
+                    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </nav>
+        <main>
+            <div class="hero">
+                <h1 data-es="Tu Caja de Herramientas de IA" data-en="Your AI Toolbox">Tu Caja de Herramientas de IA</h1>
+                <p data-es="La plataforma definitiva con micro-utilidades gratuitas para que la Inteligencia Artificial trabaje para ti. Sin registros, sin pagos y sin complicaciones." data-en="The ultimate platform with free micro-utilities so Artificial Intelligence works for you. No sign-ups, no payments, no complications.">La plataforma definitiva con micro-utilidades gratuitas para que la Inteligencia Artificial trabaje para ti. Sin registros, sin pagos y sin complicaciones.</p>
+                <div class="hero-badges">
+                    <span data-es="✅ 100% Gratis" data-en="✅ 100% Free">✅ 100% Gratis</span>
+                    <span data-es="✅ Sin Registro" data-en="✅ No Sign-up">✅ Sin Registro</span>
+                    <span data-es="✅ Respuesta Instantánea" data-en="✅ Instant Response">✅ Respuesta Instantánea</span>
+                </div>
+            </div>
+            
+            <!-- BANNER RECOMENDADOR DE IA -->
+            <a href="recomendador.html" class="recommender-banner">
+                <div class="rec-left">
+                    <div class="rec-icon">🤖</div>
+                    <div class="rec-text">
+                        <h3 data-es="¿No sabes qué IA usar?" data-en="Don't know which AI to use?">¿No sabes qué IA usar?</h3>
+                        <p data-es="Dinos qué necesitas y te recomendamos la mejor herramienta al instante." data-en="Tell us what you need and we'll recommend the best tool instantly.">Dinos qué necesitas y te recomendamos la mejor herramienta al instante.</p>
+                    </div>
+                </div>
+                <div class="rec-btn" data-es="Recomendar mi IA →" data-en="Recommend my AI →">Recomendar mi IA →</div>
+            </a>
+            
+            <div id="herramientas">
+                <h2 class="section-title" data-es="Elige tu herramienta" data-en="Choose your tool">Elige tu herramienta</h2>
+                <div class="tool-grid">
+                    <!-- FILA 1 -->
+                    <a href="generador.html" class="tool-card">
+                        <div class="tool-icon">⚡</div>
+                        <h3 class="tool-title" data-es="Generador de Prompts Pro" data-en="Pro Prompt Generator">Generador de Prompts Pro</h3>
+                        <p class="tool-desc" data-es="Crea instrucciones perfectas para ChatGPT, DeepSeek o Midjourney en segundos. Detecta la categoría automáticamente." data-en="Create perfect instructions for ChatGPT, DeepSeek or Midjourney in seconds. Auto-detects the category.">Crea instrucciones perfectas para ChatGPT, DeepSeek o Midjourney en segundos. Detecta la categoría automáticamente.</p>
+                        <span class="tool-btn" data-es="Abrir Generador →" data-en="Open Generator →">Abrir Generador →</span>
+                    </a>
+                    
+                    <a href="imagen.html" class="tool-card">
+                        <div class="tool-icon">🪄</div>
+                        <h3 class="tool-title" data-es="Laboratorio de Imágenes" data-en="Image Lab">Laboratorio de Imágenes</h3>
+                        <p class="tool-desc" data-es="Sube una foto y transfórmala. La IA extrae el prompt exacto para que puedas recrearla o modificarla a tu gusto." data-en="Upload a photo and transform it. AI extracts the exact prompt so you can recreate or modify it to your liking.">Sube una foto y transfórmala. La IA extrae el prompt exacto para que puedas recrearla o modificarla a tu gusto.</p>
+                        <span class="tool-btn" data-es="Editar Imagen →" data-en="Edit Image →">Editar Imagen →</span>
+                    </a>
+
+                    <a href="emails.html" class="tool-card">
+                        <div class="tool-icon">✉️</div>
+                        <h3 class="tool-title" data-es="Redactor de Emails" data-en="Email Writer">Redactor de Emails</h3>
+                        <p class="tool-desc" data-es="Pide un aumento, renuncia o haz una reclamación. La IA escribe el email de trabajo perfecto por ti." data-en="Ask for a raise, resign or file a complaint. AI writes the perfect work email for you.">Pide un aumento, renuncia o haz una reclamación. La IA escribe el email de trabajo perfecto por ti.</p>
+                        <span class="tool-btn" data-es="Redactar Email →" data-en="Write Email →">Redactar Email →</span>
+                    </a>
+
+                    <!-- FILA 2 -->
+                    <a href="ideas.html" class="tool-card">
+                        <div class="tool-icon">💡</div>
+                        <h3 class="tool-title" data-es="Organizador de Ideas" data-en="Idea Organizer">Organizador de Ideas</h3>
+                        <p class="tool-desc" data-es="¿Tienes una idea vaga? Escríbela y la IA la estructurará en un plan de acción real con pasos y monetización." data-en="Have a vague idea? Write it down and AI will structure it into a real action plan with steps and monetization.">¿Tienes una idea vaga? Escríbela y la IA la estructurará en un plan de acción real con pasos y monetización.</p>
+                        <span class="tool-btn" data-es="Estructurar Idea →" data-en="Structure Idea →">Estructurar Idea →</span>
+                    </a>
+
+                    <a href="redes.html" class="tool-card">
+                        <div class="tool-icon">📱</div>
+                        <h3 class="tool-title" data-es="Posts SEO y Blogs" data-en="SEO Posts & Blogs">Posts SEO y Blogs</h3>
+                        <p class="tool-desc" data-es="Genera textos para Instagram, LinkedIn o tu blog. Con hashtags, llamadas a la acción y prompt para generar imagen." data-en="Generate texts for Instagram, LinkedIn or your blog. With hashtags, CTAs and image generation prompt.">Genera textos para Instagram, LinkedIn o tu blog. Con hashtags, llamadas a la acción y prompt para generar imagen.</p>
+                        <span class="tool-btn" data-es="Crear Contenido →" data-en="Create Content →">Crear Contenido →</span>
+                    </a>
+
+                    <a href="negocios.html" class="tool-card">
+                        <div class="tool-icon">📈</div>
+                        <h3 class="tool-title" data-es="Asesor de Negocios" data-en="Business Advisor">Asesor de Negocios</h3>
+                        <p class="tool-desc" data-es="¿Tienes una idea pero no sabes por dónde empezar? Recibe consejos financieros y de negocio de la IA." data-en="Have an idea but don't know where to start? Get financial and business advice from AI.">¿Tienes una idea pero no sabes por dónde empezar? Recibe consejos financieros y de negocio de la IA.</p>
+                        <span class="tool-btn" data-es="Pedir Consejo →" data-en="Get Advice →">Pedir Consejo →</span>
+                    </a>
+
+                    <!-- FILA 3 -->
+                    <a href="nombres.html" class="tool-card">
+                        <div class="tool-icon">🏷️</div>
+                        <h3 class="tool-title" data-es="Branding y Nombres" data-en="Branding & Names">Branding y Nombres</h3>
+                        <p class="tool-desc" data-es="Genera nombres, slogans, ideas de dominios SEO, prompts para tu logo y herramientas recomendadas para tu negocio." data-en="Generate names, slogans, SEO domain ideas, logo prompts and recommended tools for your business.">Genera nombres, slogans, ideas de dominios SEO, prompts para tu logo y herramientas recomendadas para tu negocio.</p>
+                        <span class="tool-btn" data-es="Crear mi Marca →" data-en="Create my Brand →">Crear mi Marca →</span>
+                    </a>
+
+                    <a href="pdf.html" class="tool-card">
+                        <div class="tool-icon">📄</div>
+                        <h3 class="tool-title" data-es="Resumidor de PDFs" data-en="PDF Summarizer">Resumidor de PDFs</h3>
+                        <p class="tool-desc" data-es="Sube un documento PDF y obtén un resumen estructurado. Ideal para estudiar o trabajar rápido sin leerlo entero." data-en="Upload a PDF document and get a structured summary. Ideal for studying or working fast without reading it all.">Sube un documento PDF y obtén un resumen estructurado. Ideal para estudiar o trabajar rápido sin leerlo entero.</p>
+                        <span class="tool-btn" data-es="Resumir PDF →" data-en="Summarize PDF →">Resumir PDF →</span>
+                    </a>
+
+                    <a href="resumidor.html" class="tool-card">
+                        <div class="tool-icon">✂️</div>
+                        <h3 class="tool-title" data-es="Resumidor de Textos" data-en="Text Summarizer">Resumidor de Textos</h3>
+                        <p class="tool-desc" data-es="Pega artículos largos o apuntes y la IA extraerá las ideas principales al instante en el formato que elijas." data-en="Paste long articles or notes and AI will extract the main ideas instantly in the format you choose.">Pega artículos largos o apuntes y la IA extraerá las ideas principales al instante en el formato que elijas.</p>
+                        <span class="tool-btn" data-es="Resumir Texto →" data-en="Summarize Text →">Resumir Texto →</span>
+                    </a>
+
+                    <!-- FILA 4 -->
+                    <a href="cv.html" class="tool-card">
+                        <div class="tool-icon">📋</div>
+                        <h3 class="tool-title" data-es="Generador de CV" data-en="Resume Generator">Generador de CV</h3>
+                        <p class="tool-desc" data-es="Crea el contenido perfecto para tu currículum. Estructurado y listo para copiar en Word o Canva." data-en="Create the perfect content for your resume. Structured and ready to copy into Word or Canva.">Crea el contenido perfecto para tu currículum. Estructurado y listo para copiar en Word o Canva.</p>
+                        <span class="tool-btn" data-es="Crear mi CV →" data-en="Create my Resume →">Crear mi CV →</span>
+                    </a>
+
+                    <a href="cartas.html" class="tool-card">
+                        <div class="tool-icon">💼</div>
+                        <h3 class="tool-title" data-es="Cartas de Presentación" data-en="Cover Letters">Cartas de Presentación</h3>
+                        <p class="tool-desc" data-es="Genera cartas adaptadas al puesto de trabajo o mensajes directos y profesionales para LinkedIn." data-en="Generate letters tailored to the job or direct, professional messages for LinkedIn.">Genera cartas adaptadas al puesto de trabajo o mensajes directos y profesionales para LinkedIn.</p>
+                        <span class="tool-btn" data-es="Crear Carta →" data-en="Create Letter →">Crear Carta →</span>
+                    </a>
+
+                    <a href="bios.html" class="tool-card">
+                        <div class="tool-icon">📸</div>
+                        <h3 class="tool-title" data-es="Bios para Redes" data-en="Social Media Bios">Bios para Redes</h3>
+                        <p class="tool-desc" data-es="Crea biografías magnéticas para tu perfil de Instagram o TikTok con solo un clic. Destaca tu esencia." data-en="Create magnetic bios for your Instagram or TikTok profile with just one click. Highlight your essence.">Crea biografías magnéticas para tu perfil de Instagram o TikTok con solo un clic. Destaca tu esencia.</p>
+                        <span class="tool-btn" data-es="Crear mi Bio →" data-en="Create my Bio →">Crear mi Bio →</span>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h2 class="section-title" style="margin-bottom: 10px;" data-es="¿Por qué usar MejorPrompts?" data-en="Why use MejorPrompts?">¿Por qué usar MejorPrompts?</h2>
+                <p style="color: var(--muted); margin: 0;" data-es="Diseñado para ser rápido, útil y transparente." data-en="Designed to be fast, useful and transparent.">Diseñado para ser rápido, útil y transparente.</p>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <h3 data-es="Ultra Rápido" data-en="Ultra Fast">Ultra Rápido</h3>
+                        <p data-es="No hay registros aburridos ni esperas. Entras, usas la herramienta y te vas con tu resultado." data-en="No boring sign-ups or waiting. You enter, use the tool, and leave with your result.">No hay registros aburridos ni esperas. Entras, usas la herramienta y te vas con tu resultado.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🧠</div>
+                        <h3 data-es="IA de Élite" data-en="Elite AI">IA de Élite</h3>
+                        <p data-es="Usamos modelos de lenguaje avanzados para darte los mejores textos y prompts del mercado." data-en="We use advanced language models to give you the best texts and prompts on the market.">Usamos modelos de lenguaje avanzados para darte los mejores textos y prompts del mercado.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <h3 data-es="Privacidad Total" data-en="Total Privacy">Privacidad Total</h3>
+                        <p data-es="No guardamos tus textos ni te pedimos datos personales. Tu privacidad es lo primero." data-en="We don't store your texts or ask for personal data. Your privacy comes first.">No guardamos tus textos ni te pedimos datos personales. Tu privacidad es lo primero.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="promo-manual">
+                <h2 data-es="Domina la IA de una vez por todas" data-en="Master AI once and for all">Domina la IA de una vez por todas</h2>
+                <p data-es="Si quieres dejar de improvisar y aprender la fórmula exacta que usan los profesionales para hablar con la IA, échale un ojo a nuestro Manual Pro." data-en="If you want to stop improvising and learn the exact formula professionals use to talk to AI, take a look at our Pro Manual.">Si quieres dejar de improvisar y aprender la fórmula exacta que usan los profesionales para hablar con la IA, échale un ojo a nuestro Manual Pro.</p>
+                <a href="#" id="btn-comprar" target="_blank" rel="noopener noreferrer" class="btn-comprar" data-es="⭐ Descargar Manual Pro (9€)" data-en="⭐ Download Pro Manual (€9)">⭐ Descargar Manual Pro (9€)</a>
+            </div>
+        </main>
+    </div>
+    <footer class="wrap">
+        <p>© <span id="year"></span> MejorPrompts.es — Habiora Store | <a href="https://ko-fi.com/mejorprompts" target="_blank" style="color: var(--gold); text-decoration: none;" data-es="☕ Apoyar el proyecto" data-en="☕ Support the project">☕ Apoyar el proyecto</a></p>
+    </footer>
+
+    <!-- CONFIG GLOBAL -->
+    <script src="/config.js"></script>
+    <script>
+        var APP_CONFIG  = window.APP_CONFIG || {};
+        var PRODUCT_URL = APP_CONFIG.PRODUCT_URL || "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42";
+
+        var btnComprar = document.getElementById('btn-comprar');
+        if (btnComprar) btnComprar.href = PRODUCT_URL;
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // SISTEMA DE IDIOMAS
+        function switchLang(lang) {
+            document.documentElement.lang = lang;
+            
+            document.querySelectorAll('[data-es]').forEach(function (el) { 
+                el.innerHTML = el.getAttribute('data-' + lang); 
+            });
+            
+            document.querySelectorAll('.lang-btn').forEach(function (btn) { 
+                btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false'); 
+            });
+            
+            try { localStorage.setItem('mp_lang', lang); } catch (e) {}
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) { 
+            btn.addEventListener('click', function () { switchLang(btn.getAttribute('data-lang')); }); 
+        });
+
+        // Cargar idioma guardado
+        var savedLang = null; try { savedLang = localStorage.getItem('mp_lang'); } catch (e) {}
+        switchLang(savedLang || ((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es'));
+    </script>
+</body>
+</html>

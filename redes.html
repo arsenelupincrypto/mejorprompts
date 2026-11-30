@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090d16">
+    <title>Generador de Posts SEO para Redes | MejorPrompts.es</title>
+    <meta name="description" content="Crea posts virales para Instagram, LinkedIn, TikTok y YouTube. Con ganchos de SEO, llamadas a la acción y hashtags optimizados.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155;
+            --accent: #38bdf8; --gold: #f59e0b; --success: #10b981; --danger: #ef4444; --text: #f8fafc; --muted: #94a3b8;
+            --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+        .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 18px; }
+        
+        .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 20px; }
+        .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+        .brand span { color: var(--accent); }
+        .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; text-decoration: none; transition: all .15s; border: 1px solid var(--border); }
+        .btn-back:hover { color: var(--text); border-color: var(--accent); }
+
+        .bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .lang { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+        .lang-btn { font: inherit; font-size: 0.78rem; font-weight: 700; min-width: 38px; min-height: 28px; padding: 0 8px; background: transparent; color: var(--muted); border: 0; border-radius: 6px; cursor: pointer; transition: all .15s; }
+        .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+        
+        .hero { text-align: center; margin-bottom: 30px; }
+        .hero h1 { font-family: var(--serif); font-size: 2rem; margin: 0 0 10px; }
+        .hero p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+        
+        .tool-container { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 30px; box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+        
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+        
+        .field { display: flex; flex-direction: column; gap: 6px; }
+        .field label { font-size: 0.95rem; font-weight: 700; color: var(--accent); }
+        .field select, .field input { width: 100%; background: #050811; border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 8px; font: inherit; }
+        .field select:focus, .field input:focus { outline: none; border-color: var(--accent); }
+
+        .btn-generate { width: 100%; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff; border: 0; border-radius: 10px; padding: 16px; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; transition: filter .15s; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 10px; }
+        .btn-generate:hover { filter: brightness(1.1); }
+        .btn-generate:disabled { opacity: 0.7; cursor: wait; }
+
+        .result-box { margin-top: 20px; display: none; animation: fadeIn .3s ease-out; }
+        .result-box.visible { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .output-header span { font-size: 0.85rem; font-weight: 700; color: var(--success); }
+        
+        .output-text { background: #050811; border: 1px solid var(--success); border-radius: 10px; padding: 20px; font-family: var(--mono); font-size: 0.9rem; color: #f1f5f9; white-space: pre-wrap; line-height: 1.7; max-height: 500px; overflow-y: auto; margin-bottom: 12px; }
+
+        .btn-copy { width: 100%; background: var(--success); color: #042f1e; border: 0; padding: 14px; border-radius: 8px; font-weight: 800; font-size: 1rem; cursor: pointer; transition: filter .15s; }
+        .btn-copy:hover { filter: brightness(1.1); }
+
+        .ad-inline { margin: 20px 0; text-align: center; }
+        .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
+        #banner-cpm { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        #ad-inner { width: 728px; height: 90px; transform-origin: top center; }
+
+        .support-bar { margin: 20px 0 40px; background: rgba(19, 28, 46, 0.6); border: 1px solid var(--border); border-radius: 16px; padding: 26px 20px 20px; text-align: center; }
+        .support-head { margin-bottom: 22px; }
+        .support-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+        .support-title { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; color: var(--text); }
+        .support-desc { margin: 0 auto; color: var(--muted); font-size: 0.92rem; max-width: 60ch; line-height: 1.5; }
+        .support-options { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+        @media (min-width: 780px) { .support-options { grid-template-columns: 1fr 1fr 1fr; } }
+        .support-card { background: rgba(9, 13, 22, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; display: flex; flex-direction: column; text-align: left; transition: border-color .2s, transform .2s; }
+        .support-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .support-card-primary { background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), rgba(9, 13, 22, 0.55)); border-color: rgba(245, 158, 11, 0.5); }
+        .support-card-primary:hover { border-color: var(--gold); }
+        .support-card-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .support-card-title { font-size: 1rem; font-weight: 800; margin: 0 0 8px; color: var(--text); }
+        .support-card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; flex-grow: 1; margin: 0 0 14px; }
+        .support-card-desc strong { color: var(--text); }
+        .support-card-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; background: var(--gold); color: #090d16; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 0.85rem; transition: filter .15s; }
+        .support-card-btn:hover { filter: brightness(1.1); }
+        .support-card-btn-alt { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .support-card-btn-alt:hover { background: var(--gold); color: #090d16; }
+        .support-links { display: flex; flex-direction: column; gap: 8px; }
+        .support-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 0.82rem; transition: all .15s; }
+        .support-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+        .support-thanks { margin: 0; font-size: 0.78rem; color: var(--muted); font-style: italic; opacity: 0.85; }
+
+        /* MODAL Y CARRUSEL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(9, 13, 22, 0.9); backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 99999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.show { opacity: 1; pointer-events: all; }
+        .modal-box {
+            background: var(--surface); border: 2px solid var(--accent);
+            border-radius: 20px; padding: 24px; text-align: center;
+            max-width: 480px; width: 90%; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-overlay.show .modal-box { transform: scale(1); }
+        .modal-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 5px; color: var(--text); }
+        .modal-text { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+        .modal-timer {
+            font-size: 3.5rem; font-weight: 800; color: var(--accent);
+            font-family: var(--mono); margin-bottom: 10px; line-height: 1;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+        .modal-subtext { color: var(--gold); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        
+        .modal-carousel {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #050811;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        .carousel-img.active {
+            opacity: 1;
+        }
+
+        footer { margin-top: auto; padding: 20px 0; text-align: center; color: var(--muted); font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.07); }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="bar">
+            <div class="brand-group">
+                <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+                <a href="index.html" class="btn-back" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+            </div>
+            <div class="bar-actions">
+                <div class="lang" role="group" aria-label="Idioma / Language">
+                    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </nav>
+        <main>
+            <div class="hero">
+                <h1 data-es="Generador de Posts SEO" data-en="SEO Post Generator">Generador de Posts SEO</h1>
+                <p data-es="Crea textos virales para redes sociales o tu blog en segundos." data-en="Create viral texts for social media or your blog in seconds.">Crea textos virales para redes sociales o tu blog en segundos.</p>
+            </div>
+
+            <div class="tool-container">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="post-platform" data-es="¿Dónde vas a publicar?" data-en="Where are you going to publish?">¿Dónde vas a publicar?</label>
+                        <select id="post-platform">
+                            <option value="Instagram" data-es="Instagram (Caption + Gancho + Hashtags)" data-en="Instagram (Caption + Hook + Hashtags)">Instagram (Caption + Gancho + Hashtags)</option>
+                            <option value="TikTok" data-es="TikTok (Guion corto + Texto en pantalla)" data-en="TikTok (Short script + On-screen text)">TikTok (Guion corto + Texto en pantalla)</option>
+                            <option value="LinkedIn" data-es="LinkedIn (Post profesional + Debate)" data-en="LinkedIn (Professional post + Debate)">LinkedIn (Post profesional + Debate)</option>
+                            <option value="YouTube" data-es="YouTube (Título + Descripción + Tags + Prompt Miniatura)" data-en="YouTube (Title + Description + Tags + Thumbnail Prompt)">YouTube (Título + Descripción + Tags + Prompt Miniatura)</option>
+                            <option value="Blog SEO" data-es="Blog / Artículo SEO (Largo)" data-en="Blog / SEO Article (Long)">Blog / Artículo SEO (Largo)</option>
+                            <option value="Twitter/X" data-es="Twitter / X (Post corto)" data-en="Twitter / X (Short post)">Twitter / X (Post corto)</option>
+                            <option value="Facebook" data-es="Facebook (Cercano y Comunitario)" data-en="Facebook (Close and Community)">Facebook (Cercano y Comunitario)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="post-tone" data-es="Tono del mensaje" data-en="Message tone">Tono del mensaje</label>
+                        <select id="post-tone">
+                            <option value="Inspirador" data-es="Inspirador y Motivacional" data-en="Inspiring and Motivational">Inspirador y Motivacional</option>
+                            <option value="Educativo" data-es="Educativo y Práctico" data-en="Educational and Practical">Educativo y Práctico</option>
+                            <option value="Directo" data-es="Directo y Sin rodeos" data-en="Direct and Straight to the point">Directo y Sin rodeos</option>
+                            <option value="Cercano" data-es="Cercano y Personal" data-en="Close and Personal">Cercano y Personal</option>
+                            <option value="Vendedor" data-es="Vendedor (Soft Sell)" data-en="Seller (Soft Sell)">Vendedor (Soft Sell)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="field" style="margin-bottom: 20px;">
+                    <label for="post-topic" data-es="¿De qué trata tu publicación?" data-en="What is your post about?">¿De qué trata tu publicación?</label>
+                    <input type="text" id="post-topic" data-es-placeholder="Ej: Los 3 errores que debes evitar al emprender, una rutina de mañana..." data-en-placeholder="Ex: The 3 mistakes to avoid when starting a business, a morning routine..." placeholder="Ej: Los 3 errores que debes evitar al emprender, una rutina de mañana...">
+                </div>
+
+                <button type="button" class="btn-generate" id="btn-generate">
+                    <span>✍️</span> <span data-es="Redactar Post de Élite" data-en="Write Elite Post">Redactar Post de Élite</span>
+                </button>
+
+                <div class="result-box" id="result-box">
+                    <div class="output-header">
+                        <span data-es="✅ Tu contenido está listo" data-en="✅ Your content is ready">✅ Tu contenido está listo</span>
+                    </div>
+                    <div class="output-text" id="output-text"></div>
+                    <button type="button" class="btn-copy" id="btn-copy" data-es="📋 Copiar Texto" data-en="📋 Copy Text">📋 Copiar Texto</button>
+                </div>
+            </div>
+
+            <div class="ad-inline">
+                <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+                <div id="banner-cpm">
+                    <div id="ad-inner">
+                        <script type="text/javascript">
+                            atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                        </script>
+                        <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                    </div>
+                </div>
+            </div>
+
+            <div class="support-bar">
+                <div class="support-head">
+                    <span class="support-icon">💙</span>
+                    <h3 class="support-title" data-es="Esta web es gratis gracias a ti" data-en="This website is free thanks to you">Esta web es gratis gracias a ti</h3>
+                    <!-- CORRECCIÓN DE 3 VÍAS -->
+                    <p class="support-desc" data-es="MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:" data-en="MejorPrompts has no paywalls. It is supported by <strong>three income streams</strong> that we explain with total clarity:">MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:</p>
+                </div>
+                <div class="support-options">
+                    <div class="support-card support-card-primary">
+                        <div class="support-card-icon">⭐</div>
+                        <h4 class="support-card-title" data-es="1. Manual Pro (9€)" data-en="1. Pro Manual (€9)">1. Manual Pro (9€)</h4>
+                        <p class="support-card-desc" data-es="Aprende a escribir los mejores prompts. 100% relacionado con IA. Pago único." data-en="Learn to write the best prompts. 100% AI related. One-time payment.">Aprende a escribir los mejores prompts. 100% relacionado con IA. Pago único.</p>
+                        <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="support-product-link" target="_blank" rel="noopener noreferrer" class="support-card-btn" data-es="Ver el Manual Pro →" data-en="See Pro Manual →">Ver el Manual Pro →</a>
+                    </div>
+                    <div class="support-card">
+                        <div class="support-card-icon">🔗</div>
+                        <h4 class="support-card-title" data-es="2. Enlaces Patrocinados" data-en="2. Sponsored Links">2. Enlaces Patrocinados</h4>
+                        <p class="support-card-desc" data-es="Ofertas de nuestros socios. No están relacionadas con IA. Se abren en pestaña nueva." data-en="Offers from our partners. Not AI related. They open in a new tab.">Ofertas de nuestros socios. No están relacionadas con IA. Se abren en pestaña nueva.</p>
+                        <div class="support-links">
+                            <a href="https://asiafilm.org/4/a24ca2d2fe2c516e61b737432048b325" target="_blank" rel="noopener noreferrer sponsored" class="support-link" data-es="🌐 Enlace patrocinado" data-en="🌐 Sponsored link">🌐 Enlace patrocinado</a>
+                        </div>
+                    </div>
+                    <div class="support-card">
+                        <div class="support-card-icon">☕</div>
+                        <h4 class="support-card-title" data-es="3. Apoya el proyecto" data-en="3. Support the project">3. Apoya el proyecto</h4>
+                        <p class="support-card-desc" data-es="Donaciones voluntarias. Si esta herramienta te ha ahorrado tiempo, puedes apoyar con lo que quieras. Cero presión." data-en="Voluntary donations. If this tool saved you time, you can support with whatever you want. Zero pressure.">Donaciones voluntarias. Si esta herramienta te ha ahorrado tiempo, puedes apoyar con lo que quieras. Cero presión.</p>
+                        <a href="https://ko-fi.com/mejorprompts" target="_blank" rel="noopener noreferrer" class="support-card-btn support-card-btn-alt" data-es="☕ Apoyar →" data-en="☕ Support →">☕ Apoyar →</a>
+                    </div>
+                </div>
+                <p class="support-thanks" data-es="Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos." data-en="Thanks for using MejorPrompts. We don't sell your data or spam you.">Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos.</p>
+            </div>
+        </main>
+    </div>
+    <footer class="wrap">
+        <p>© <span id="year"></span> MejorPrompts.es</p>
+    </footer>
+
+    <!-- MODAL DE ESPERA CON CARRUSEL -->
+    <div class="modal-overlay" id="wait-modal">
+        <div class="modal-box">
+            <h3 class="modal-title" data-es="Protegiendo tu sesión..." data-en="Protecting your session...">Protegiendo tu sesión...</h3>
+            <p class="modal-text" data-es="Espera unos segundos mientras la IA trabaja." data-en="Wait a few seconds while AI works.">Espera unos segundos mientras la IA trabaja.</p>
+            
+            <div class="modal-timer" id="modal-timer">15</div>
+
+            <!-- CARRUSEL DE IMÁGENES -->
+            <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="modal-product-link-2" target="_blank" rel="noopener" style="display: block; text-decoration: none; margin-bottom: 15px;">
+                <div class="modal-carousel">
+                    <img src="ebook-portada.webp" class="carousel-img active" alt="Portada Manual">
+                    <img src="ebook-interior.webp" class="carousel-img" alt="Interior Manual">
+                    <img src="ebook-antes-despues.webp" class="carousel-img" alt="Antes y Después">
+                    
+                    <!-- Etiqueta de oferta superpuesta -->
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--gold); color: #000; font-weight: 800; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.5);" data-es="⭐ Manual Pro · 9€" data-en="⭐ Pro Manual · €9">
+                        ⭐ Manual Pro · 9€
+                    </div>
+                </div>
+                
+                <div style="background: var(--gold); color: #090d16; font-weight: 800; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; transition: filter 0.2s;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='brightness(1)'" data-es="👉 Click aquí para ver el Manual" data-en="👉 Click here to see the Manual">
+                    👉 Click aquí para ver el Manual
+                </div>
+            </a>
+            
+            <p class="modal-subtext" data-es="Creando tu resultado..." data-en="Creating your result...">Creando tu resultado...</p>
+        </div>
+    </div>
+
+    <!-- CONFIG GLOBAL -->
+    <script src="/config.js"></script>
+    <script>
+        var APP_CONFIG    = window.APP_CONFIG || {};
+        var MODAL_SECONDS = APP_CONFIG.MODAL_SECONDS || 15;
+        var PRODUCT_URL   = APP_CONFIG.PRODUCT_URL || "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42";
+
+        ['modal-product-link','modal-product-link-2','support-product-link'].forEach(function(id){
+            var el = document.getElementById(id);
+            if (el) el.href = PRODUCT_URL;
+        });
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+        var platformEl = document.getElementById('post-platform');
+        var toneEl = document.getElementById('post-tone');
+        var topicEl = document.getElementById('post-topic');
+        var btnGenerate = document.getElementById('btn-generate');
+        var resultBox = document.getElementById('result-box');
+        var outputText = document.getElementById('output-text');
+        var btnCopy = document.getElementById('btn-copy');
+        var waitModal = document.getElementById('wait-modal');
+        var modalTimerEl = document.getElementById('modal-timer');
+        var isProcessing = false;
+        var currentLang = 'es';
+
+        // FUNCIÓN CAMBIAR IDIOMA
+        function switchLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            
+            document.querySelectorAll('[data-es]').forEach(function (el) { 
+                el.innerHTML = el.getAttribute('data-' + lang); 
+            });
+            
+            var pAttr = 'data-' + lang + '-placeholder';
+            if (topicEl.hasAttribute(pAttr)) {
+                topicEl.setAttribute('placeholder', topicEl.getAttribute(pAttr));
+            }
+            
+            document.querySelectorAll('.lang-btn').forEach(function (btn) { 
+                btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false'); 
+            });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) { 
+            btn.addEventListener('click', function () { switchLang(btn.getAttribute('data-lang')); }); 
+        });
+
+        // MOTOR LOCAL (Fallback a prueba de balas)
+        function generarPostLocal(topic, platform, tone) {
+            var hashtags = ["#SEO", "#Marketing", "#Emprendimiento", "#Exito", "#Productividad"];
+            var words = topic.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(' ');
+            words.forEach(function(w) { 
+                if (w.length > 4 && hashtags.indexOf("#" + w) === -1) hashtags.push("#" + w.charAt(0).toUpperCase() + w.slice(1)); 
+            });
+            var selectedTags = hashtags.slice(0, 6).join(" ");
+
+            if (platform === 'YouTube') {
+                if (currentLang === 'en') return "🎥 SEO TITLE: How to master " + topic + " (Guide " + new Date().getFullYear() + ")\n\n📝 DESCRIPTION:\nIn this video I explain everything you need to know about " + topic + ". You will learn the key concepts and how to apply them step by step.\n\n⏱️ TIMESTAMPS:\n00:00 - Introduction\n01:00 - What is " + topic + "\n03:00 - Step by step\n\n🏷️ TAGS: " + topic + ", " + topic + " guide, tutorial, " + new Date().getFullYear() + "\n\n🖼️ THUMBNAIL PROMPT (English): A highly engaging YouTube thumbnail about " + topic + ", vibrant colors, bold 3D text saying 'SECRETS', cinematic lighting, 8k resolution.";
+                return "🎥 TÍTULO SEO: Cómo dominar " + topic + " (Guía " + new Date().getFullYear() + ")\n\n📝 DESCRIPCIÓN:\nEn este vídeo te explico todo lo que necesitas saber sobre " + topic + ". Aprenderás los conceptos clave y cómo aplicarlos paso a paso.\n\n⏱️ TIMESTAMPS:\n00:00 - Introducción\n01:00 - Qué es " + topic + "\n03:00 - Paso a paso\n\n🏷️ TAGS: " + topic + ", guía " + topic + ", tutorial, " + new Date().getFullYear() + "\n\n🖼️ PROMPT MINIATURA (Inglés): A highly engaging YouTube thumbnail about " + topic + ", vibrant colors, bold 3D text saying 'SECRETS', cinematic lighting, 8k resolution.";
+            }
+            if (platform === 'TikTok') {
+                if (currentLang === 'en') return "📱 [ON-SCREEN TEXT / HOOK]: Still don't know how to master " + topic + "? Watch this 👇\n\n🗣️ [SCRIPT]: Hi everyone. Today I'm going to talk about " + topic + ". The first thing you should know is...\n\n💬 [POST DESCRIPTION]: I'll tell you the secret of " + topic + " that nobody tells you.\n\n" + selectedTags + " #fyp #parati #learnontiktok";
+                return "📱 [TEXTO EN PANTALLA / HOOK]: ¿Aún no sabes cómo dominar " + topic + "? Mira esto 👇\n\n🗣️ [GUION]: Hola a todos. Hoy vengo a hablaros de " + topic + ". Lo primero que tienes que saber es...\n\n💬 [DESCRIPCIÓN DEL POST]: Te cuento el secreto de " + topic + " que nadie te dice.\n\n" + selectedTags + " #fyp #parati #aprendeentiktok";
+            }
+            if (platform === 'Twitter/X') {
+                if (currentLang === 'en') return "🧵 If " + topic + " is hard for you, this will change your life.\n\nA quick thread with what I've learned (1/3):\n\n" + selectedTags;
+                return "🧵 Si te cuesta " + topic + ", esto te va a cambiar la vida.\n\nUn hilo rápido con lo que he aprendido (1/3):\n\n" + selectedTags;
+            }
+            if (platform === 'Instagram') {
+                if (currentLang === 'en') return "✨ Did you know that " + topic + " can change the rules of the game?\n\nNowadays standing out is complicated, but focusing on this gives us a brutal advantage:\n\n1️⃣ Define your goal.\n2️⃣ Execute with consistency.\n3️⃣ Learn fast from mistakes.\n\n👇 Save this post so you don't forget it!\n\n" + selectedTags;
+                return "✨ ¿Sabías que " + topic + " puede cambiar las reglas del juego?\n\nHoy en día destacar es complicado, pero enfocarnos en esto nos da una ventaja brutal:\n\n1️⃣ Define tu objetivo.\n2️⃣ Ejecuta con constancia.\n3️⃣ Aprende rápido de los errores.\n\n👇 ¡Guarda este post para no olvidarlo!\n\n" + selectedTags;
+            }
+            if (platform === 'LinkedIn') {
+                if (currentLang === 'en') return "🚀 Reflection on " + topic + ".\n\nIn the professional world, applying strategies about " + topic + " shows that you are at the forefront. Throughout my experience, I have learned 3 fundamental things:\n\n1. Consistency.\n2. Adaptation.\n3. Strategy.\n\nWhat do you think? Would you add any more? I read you in the comments.\n\n" + selectedTags;
+                return "🚀 Reflexión sobre " + topic + ".\n\nEn el mundo profesional, aplicar estrategias sobre " + topic + " demuestra que estás a la vanguardia. A lo largo de mi experiencia, he aprendido 3 cosas fundamentales:\n\n1. La constancia.\n2. La adaptación.\n3. La estrategia.\n\n¿Qué opinas tú? ¿Añadirías alguna más? Te leo en comentarios.\n\n" + selectedTags;
+            }
+            // Blog / Facebook
+            if (currentLang === 'en') return "🚀 Did you know that " + topic + " can change the rules of the game?\n\nToday we will explore this topic in depth. To understand " + topic + ", we must divide it into several key points. Consistency and strategy are vital.\n\n👉 Tell me in the comments what you thought!\n\n" + selectedTags;
+            return "🚀 ¿Sabías que " + topic + " puede cambiar las reglas del juego?\n\nHoy exploraremos a fondo este tema. Para entender " + topic + ", debemos dividirlo en varios puntos clave. La constancia y la estrategia son vitales.\n\n👉 ¡Cuéntame en los comentarios qué te ha parecido!\n\n" + selectedTags;
+        }
+
+        function withTimeout(promise, ms) {
+            return Promise.race([promise, new Promise(function (_, rej) { setTimeout(function () { rej(new Error('timeout')); }, ms); })]);
+        }
+
+        function tryFreeAI(sysPrompt, userQuery) {
+            return withTimeout(fetch('https://text.pollinations.ai/', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userQuery }], model: 'openai' })
+            }).then(r => { if(!r.ok) throw new Error(); return r.text(); }).then(t => { if(t.length < 30) throw new Error(); return t; }), 8000);
+        }
+
+        function tryPaidAI(sysPrompt, userQuery) {
+            return withTimeout(fetch('/.netlify/functions/chat', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userQuery }] })
+            }).then(r => { if(!r.ok) throw new Error(); return r.json(); }).then(d => { if(d.choices[0].message.content.length < 30) throw new Error(); return d.choices[0].message.content; }), 10000);
+        }
+
+        function activarModalEspera() {
+            isProcessing = true;
+            waitModal.classList.add('show');
+            var segundos = MODAL_SECONDS;
+            modalTimerEl.textContent = segundos;
+            modalTimerEl.style.color = 'var(--accent)';
+
+            return new Promise(function(resolve) {
+                var intervalo = setInterval(function() {
+                    segundos--;
+                    modalTimerEl.textContent = segundos > 0 ? segundos : "✓";
+                    if (segundos <= 0) {
+                        clearInterval(intervalo);
+                        modalTimerEl.style.color = 'var(--success)';
+                        setTimeout(function() {
+                            waitModal.classList.remove('show');
+                            isProcessing = false;
+                            resolve();
+                        }, 500);
+                    }
+                }, 1000);
+            });
+        }
+
+        btnGenerate.addEventListener('click', async function () {
+            if (isProcessing) return;
+
+            var topic = topicEl.value.trim();
+            var platform = platformEl.value;
+            var tone = toneEl.value;
+
+            if (!topic) { 
+                alert(currentLang === 'en' ? 'Write what your post is about.' : 'Escribe de qué trata tu post.'); 
+                topicEl.focus(); 
+                return; 
+            }
+
+            btnGenerate.disabled = true;
+            var originalHTML = btnGenerate.innerHTML;
+            btnGenerate.innerHTML = currentLang === 'en' ? '⏳ Writing...' : '⏳ Redactando...';
+            resultBox.classList.remove('visible');
+
+            var sysPrompt = currentLang === 'en'
+                ? "Act as an elite Social Media Manager and SEO Copywriter. "
+                : "Actúa como un Social Media Manager y SEO Copywriter de élite. ";
+            
+            if (platform === 'TikTok') {
+                sysPrompt += currentLang === 'en' 
+                    ? "Write a short script for a TikTok video about: " + topic + ". Start with a visual hook (what the creator should do on camera). Use a " + tone + " tone. At the end add viral hashtags like #fyp #parati."
+                    : "Escribe un guion corto para un vídeo de TikTok sobre: " + topic + ". Empieza con un gancho visual (qué debe hacer el creador en cámara). Usa un tono " + tone + ". Al final añade hashtags virales como #fyp #parati.";
+            } else if (platform === 'YouTube') {
+                sysPrompt += currentLang === 'en'
+                    ? "Write everything needed to upload a YouTube video about: " + topic + ". Include: 1. Catchy SEO Title, 2. Structured description with keywords, 3. Timestamps section (00:00, etc), 4. Tags, 5. A detailed ENGLISH prompt to generate a spectacular thumbnail with Midjourney or DALL-E. Use a " + tone + " tone."
+                    : "Escribe todo lo necesario para subir un vídeo de YouTube sobre: " + topic + ". Incluye: 1. Título SEO llamativo, 2. Descripción estructurada con palabras clave, 3. Sección de Timestamps (00:00, etc), 4. Etiquetas (tags), 5. Un prompt en INGLÉS detallado para generar una miniatura (thumbnail) espectacular con Midjourney o DALL-E. Usa un tono " + tone + ".";
+            } else if (platform === 'Twitter/X') {
+                sysPrompt += currentLang === 'en'
+                    ? "Write a short post for Twitter/X about: " + topic + ". It must be under 280 characters. Use a " + tone + " tone and add 1 or 2 hashtags."
+                    : "Escribe un post corto para Twitter/X sobre: " + topic + ". Debe tener menos de 280 caracteres. Usa un tono " + tone + " y añade 1 o 2 hashtags.";
+            } else {
+                sysPrompt += currentLang === 'en'
+                    ? "Write a post for " + platform + " with a " + tone + " tone. Include a powerful hook, clear structure, emojis (don't overdo it), and a call to action (CTA). At the end, add 5 to 8 relevant hashtags. Return ONLY the post text, without markdown code blocks."
+                    : "Escribe un post para " + platform + " con un tono " + tone + ". Incluye un gancho potente, estructura clara, emojis (no abuses) y una llamada a la acción (CTA). Al final, añade de 5 a 8 hashtags relevantes. Devuelve SOLO el texto del post, sin markdown de bloques de código.";
+            }
+            
+            var userQuery = (currentLang === 'en' ? "Main topic: " : "Tema principal: ") + topic;
+
+            var modalPromise = activarModalEspera();
+            var fetchPromise = (async function () {
+                try {
+                    return await tryFreeAI(sysPrompt, userQuery);
+                } catch (e) {
+                    console.warn("IA gratuita falló. Pasando a DeepSeek...");
+                    return await tryPaidAI(sysPrompt, userQuery);
+                }
+            })();
+
+            try {
+                var results = await Promise.all([fetchPromise, modalPromise]);
+                outputText.textContent = results[0];
+            } catch (e) {
+                await modalPromise;
+                outputText.textContent = generarPostLocal(topic, platform, tone) + (currentLang === 'en' ? "\n\n(Local suggestion generated by the system)" : "\n\n(Sugerencia local generada por el sistema)");
+            } finally {
+                btnGenerate.disabled = false;
+                btnGenerate.innerHTML = originalHTML;
+                resultBox.classList.add('visible');
+            }
+        });
+
+        btnCopy.addEventListener('click', function () {
+            var text = outputText.textContent; if (!text) return;
+            function showSuccess() { 
+                btnCopy.textContent = currentLang === 'en' ? '✓ Copied!' : '✓ ¡Copiado!'; 
+                setTimeout(function () { btnCopy.innerHTML = currentLang === 'en' ? '📋 Copy Text' : '📋 Copiar Texto'; }, 2500); 
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(showSuccess).catch(function () { fallbackCopy(text, showSuccess); }); } else { fallbackCopy(text, showSuccess); }
+        });
+        function fallbackCopy(text, cb) { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); cb(); } catch (e) {} document.body.removeChild(ta); }
+
+        var slot = document.getElementById('banner-cpm'), inner = document.getElementById('ad-inner');
+        function fitAd() { if (!slot || !inner) return; var s = Math.min(1, slot.clientWidth / 728); inner.style.transform = s < 1 ? 'scale(' + s + ')' : ''; slot.style.height = Math.round(90 * s) + 'px'; }
+        window.addEventListener('resize', fitAd); fitAd();
+
+        // Lógica del carrusel automático en el modal
+        var carouselImages = document.querySelectorAll('.carousel-img');
+        var currentImageIndex = 0;
+        
+        if (carouselImages.length > 0) {
+            setInterval(function() {
+                if(document.getElementById('wait-modal').classList.contains('show')) {
+                    carouselImages[currentImageIndex].classList.remove('active');
+                    currentImageIndex = (currentImageIndex + 1) % carouselImages.length;
+                    carouselImages[currentImageIndex].classList.add('active');
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

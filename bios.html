@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>Generador de Bios para Redes | MejorPrompts.es</title>
+    <style>
+        :root { --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155; --accent: #38bdf8; --gold: #f59e0b; --success: #10b981; --text: #f8fafc; --muted: #94a3b8; --serif: ui-serif, Georgia, serif; --sans: system-ui, sans-serif; --mono: monospace; }
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+        .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 18px; }
+        
+        .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 20px; }
+        .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px; }
+        .brand span { color: var(--accent); }
+        .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; text-decoration: none; transition: all .15s; border: 1px solid var(--border); }
+        .btn-back:hover { color: var(--text); border-color: var(--accent); }
+
+        .bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .lang { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+        .lang-btn { font: inherit; font-size: 0.78rem; font-weight: 700; min-width: 38px; min-height: 28px; padding: 0 8px; background: transparent; color: var(--muted); border: 0; border-radius: 6px; cursor: pointer; transition: all .15s; }
+        .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+        .hero { text-align: center; margin-bottom: 30px; }
+        .hero h1 { font-family: var(--serif); font-size: 2rem; margin: 0 0 10px; }
+        .hero p { color: var(--muted); margin: 0; font-size: 0.95rem; }
+        
+        .tool-container { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 30px; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+        .field label { font-size: 0.95rem; font-weight: 700; color: var(--accent); }
+        .field input, .field select { width: 100%; background: #050811; border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 8px; font: inherit; }
+        
+        .btn-generate { width: 100%; background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); color: #fff; border: 0; border-radius: 10px; padding: 16px; font: inherit; font-weight: 800; cursor: pointer; transition: opacity 0.2s; }
+        .btn-generate:disabled { opacity: 0.5; cursor: wait; }
+        
+        .result-box { margin-top: 20px; display: none; }
+        .result-box.visible { display: block; }
+        .output-text { background: #050811; border: 1px solid var(--success); border-radius: 10px; padding: 16px; font-family: var(--mono); font-size: 0.9rem; white-space: pre-wrap; margin-bottom: 12px; max-height: 450px; overflow-y: auto; }
+        .btn-copy { width: 100%; background: var(--success); color: #042f1e; border: 0; padding: 14px; border-radius: 8px; font-weight: 800; cursor: pointer; transition: filter .15s; }
+        .btn-copy:hover { filter: brightness(1.1); }
+        
+        .ad-inline { margin: 20px 0; text-align: center; }
+        .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
+        #banner-cpm { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+
+        .support-bar { margin: 20px 0 40px; background: rgba(19, 28, 46, 0.6); border: 1px solid var(--border); border-radius: 16px; padding: 26px 20px 20px; text-align: center; }
+        .support-head { margin-bottom: 22px; }
+        .support-icon { font-size: 1.6rem; display: block; margin-bottom: 6px; }
+        .support-title { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; color: var(--text); }
+        .support-desc { margin: 0 auto; color: var(--muted); font-size: 0.92rem; max-width: 60ch; line-height: 1.5; }
+        .support-options { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+        @media (min-width: 780px) { .support-options { grid-template-columns: 1fr 1fr 1fr; } }
+        .support-card { background: rgba(9, 13, 22, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 18px 16px; display: flex; flex-direction: column; text-align: left; transition: border-color .2s, transform .2s; }
+        .support-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .support-card-primary { background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), rgba(9, 13, 22, 0.55)); border-color: rgba(245, 158, 11, 0.5); }
+        .support-card-primary:hover { border-color: var(--gold); }
+        .support-card-icon { font-size: 1.5rem; margin-bottom: 6px; }
+        .support-card-title { font-size: 1rem; font-weight: 800; margin: 0 0 8px; color: var(--text); }
+        .support-card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.5; flex-grow: 1; margin: 0 0 14px; }
+        .support-card-desc strong { color: var(--text); }
+        .support-card-btn { display: inline-flex; align-items: center; justify-content: center; padding: 9px 14px; background: var(--gold); color: #090d16; text-decoration: none; border-radius: 8px; font-weight: 800; font-size: 0.85rem; transition: filter .15s; }
+        .support-card-btn:hover { filter: brightness(1.1); }
+        .support-card-btn-alt { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+        .support-card-btn-alt:hover { background: var(--gold); color: #090d16; }
+        .support-links { display: flex; flex-direction: column; gap: 8px; }
+        .support-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); text-decoration: none; border-radius: 8px; font-weight: 700; font-size: 0.82rem; transition: all .15s; }
+        .support-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+        .support-thanks { margin: 0; font-size: 0.78rem; color: var(--muted); font-style: italic; opacity: 0.85; }
+
+        .modal-overlay { position: fixed; inset: 0; background: rgba(9,13,22,0.9); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+        .modal-overlay.show { opacity: 1; pointer-events: all; }
+        .modal-box { background: var(--surface); border: 2px solid var(--accent); border-radius: 20px; padding: 24px; text-align: center; max-width: 480px; width: 90%; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+        .modal-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 5px; color: var(--text); }
+        .modal-text { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+        .modal-timer { font-size: 3.5rem; font-weight: 800; color: var(--accent); font-family: var(--mono); margin-bottom: 10px; line-height: 1; text-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+        .modal-subtext { color: var(--gold); font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        
+        .modal-carousel { position: relative; width: 100%; height: 260px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #050811; box-shadow: 0 10px 20px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; }
+        .carousel-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.8s ease-in-out; }
+        .carousel-img.active { opacity: 1; }
+
+        footer { margin-top: auto; padding: 20px; text-align: center; color: var(--muted); font-size: 0.8rem; }
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <nav class="bar">
+            <div class="brand-group">
+                <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+                <a href="index.html" class="btn-back" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+            </div>
+            <div class="bar-actions">
+                <div class="lang" role="group" aria-label="Idioma / Language">
+                    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </nav>
+        <main>
+            <div class="hero">
+                <h1 data-es="Generador de Bios" data-en="Bio Generator">Generador de Bios</h1>
+                <p data-es="Crea la biografía perfecta para tu perfil de Instagram o TikTok." data-en="Create the perfect bio for your Instagram or TikTok profile.">Crea la biografía perfecta para tu perfil de Instagram o TikTok.</p>
+            </div>
+            
+            <div class="tool-container">
+                <div class="grid">
+                    <div class="field">
+                        <label for="niche-input" data-es="¿De qué trata tu perfil?" data-en="What is your profile about?">¿De qué trata tu perfil?</label>
+                        <input type="text" id="niche-input" data-es-placeholder="Ej: Fitness, Viajes, Marketing, Fotografía..." data-en-placeholder="Ex: Fitness, Travel, Marketing, Photography..." placeholder="Ej: Fitness, Viajes, Marketing, Fotografía...">
+                    </div>
+                    <div class="field">
+                        <label for="vibe-select" data-es="Estilo / Vibra:" data-en="Style / Vibe:">Estilo / Vibra:</label>
+                        <select id="vibe-select">
+                            <option value="Profesional y limpio" data-es="Profesional y limpio" data-en="Professional and clean">Profesional y limpio</option>
+                            <option value="Divertido y con emojis" data-es="Divertido y con emojis" data-en="Fun and with emojis">Divertido y con emojis</option>
+                            <option value="Minimalista (pocas palabras)" data-es="Minimalista (pocas palabras)" data-en="Minimalist (few words)">Minimalista (pocas palabras)</option>
+                            <option value="Inspirador y motivacional" data-es="Inspirador y motivacional" data-en="Inspiring and motivational">Inspirador y motivacional</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="extra-input" data-es="Algo extra que quieras incluir (opcional):" data-en="Anything extra you want to include (optional):">Algo extra que quieras incluir (opcional):</label>
+                    <input type="text" id="extra-input" data-es-placeholder="Ej: Mi nombre es Laura, enlace a mi web, 'DM para colaboraciones'..." data-en-placeholder="Ex: My name is Laura, link to my website, 'DM for collabs'..." placeholder="Ej: Mi nombre es Laura, enlace a mi web, 'DM para colaboraciones'...">
+                </div>
+                <button class="btn-generate" id="btn-generate">
+                    <span>✨</span> <span data-es="Crear 3 Opciones de Bio" data-en="Create 3 Bio Options">Crear 3 Opciones de Bio</span>
+                </button>
+                
+                <div class="result-box" id="result-box">
+                    <div class="output-text" id="output-text"></div>
+                    <button class="btn-copy" id="btn-copy" data-es="📋 Copiar Bios" data-en="📋 Copy Bios">📋 Copiar Bios</button>
+                </div>
+            </div>
+
+            <div class="ad-inline">
+                <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+                <div id="banner-cpm">
+                    <script type="text/javascript">atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+                    <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                </div>
+            </div>
+
+            <div class="support-bar">
+                <div class="support-head">
+                    <span class="support-icon">💙</span>
+                    <h3 class="support-title" data-es="Esta web es gratis gracias a ti" data-en="This website is free thanks to you">Esta web es gratis gracias a ti</h3>
+                    <p class="support-desc" data-es="MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:" data-en="MejorPrompts has no paywalls. It is supported by <strong>three income streams</strong> that we explain with total clarity:">MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:</p>
+                </div>
+                <div class="support-options">
+                    <div class="support-card support-card-primary">
+                        <div class="support-card-icon">⭐</div>
+                        <h4 class="support-card-title" data-es="1. Manual Pro (9€)" data-en="1. Pro Manual (€9)">1. Manual Pro (9€)</h4>
+                        <p class="support-card-desc" data-es="Aprende a escribir los mejores prompts. 100% relacionado con IA. Pago único." data-en="Learn to write the best prompts. 100% AI related. One-time payment.">Aprende a escribir los mejores prompts. 100% relacionado con IA. Pago único.</p>
+                        <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="support-product-link" target="_blank" rel="noopener noreferrer" class="support-card-btn" data-es="Ver el Manual Pro →" data-en="See Pro Manual →">Ver el Manual Pro →</a>
+                    </div>
+                    <div class="support-card">
+                        <div class="support-card-icon">🔗</div>
+                        <h4 class="support-card-title" data-es="2. Enlaces Patrocinados" data-en="2. Sponsored Links">2. Enlaces Patrocinados</h4>
+                        <p class="support-card-desc" data-es="Ofertas de nuestros socios. No están relacionadas con IA. Se abren en pestaña nueva." data-en="Offers from our partners. Not AI related. They open in a new tab.">Ofertas de nuestros socios. No están relacionadas con IA. Se abren en pestaña nueva.</p>
+                        <div class="support-links">
+                            <a href="https://asiafilm.org/4/a24ca2d2fe2c516e61b737432048b325" target="_blank" rel="noopener noreferrer sponsored" class="support-link" data-es="🌐 Enlace patrocinado" data-en="🌐 Sponsored link">🌐 Enlace patrocinado</a>
+                        </div>
+                    </div>
+                    <div class="support-card">
+                        <div class="support-card-icon">☕</div>
+                        <h4 class="support-card-title" data-es="3. Apoya el proyecto" data-en="3. Support the project">3. Apoya el proyecto</h4>
+                        <p class="support-card-desc" data-es="Donaciones voluntarias. Si esta herramienta te ha ahorrado tiempo, puedes apoyar con lo que quieras. Cero presión." data-en="Voluntary donations. If this tool saved you time, you can support with whatever you want. Zero pressure.">Donaciones voluntarias. Si esta herramienta te ha ahorrado tiempo, puedes apoyar con lo que quieras. Cero presión.</p>
+                        <a href="https://ko-fi.com/mejorprompts" target="_blank" rel="noopener noreferrer" class="support-card-btn support-card-btn-alt" data-es="☕ Apoyar →" data-en="☕ Support →">☕ Apoyar →</a>
+                    </div>
+                </div>
+                <p class="support-thanks" data-es="Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos." data-en="Thanks for using MejorPrompts. We don't sell your data or spam you.">Gracias por usar MejorPrompts. No vendemos tus datos ni te spameamos.</p>
+            </div>
+        </main>
+    </div>
+    <footer class="wrap"><p>© <span id="year"></span> MejorPrompts.es</p></footer>
+
+    <div class="modal-overlay" id="wait-modal">
+        <div class="modal-box">
+            <h3 class="modal-title" data-es="Protegiendo tu sesión..." data-en="Protecting your session...">Protegiendo tu sesión...</h3>
+            <p class="modal-text" data-es="Espera unos segundos mientras la IA trabaja." data-en="Wait a few seconds while AI works.">Espera unos segundos mientras la IA trabaja.</p>
+            
+            <div class="modal-timer" id="modal-timer">15</div>
+
+            <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="modal-product-link-2" target="_blank" rel="noopener" style="display: block; text-decoration: none; margin-bottom: 15px;">
+                <div class="modal-carousel">
+                    <img src="ebook-portada.webp" class="carousel-img active" alt="Portada Manual">
+                    <img src="ebook-interior.webp" class="carousel-img" alt="Interior Manual">
+                    <img src="ebook-antes-despues.webp" class="carousel-img" alt="Antes y Después">
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--gold); color: #000; font-weight: 800; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.5);" data-es="⭐ Manual Pro · 9€" data-en="⭐ Pro Manual · €9">⭐ Manual Pro · 9€</div>
+                </div>
+                <div style="background: var(--gold); color: #090d16; font-weight: 800; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; transition: filter 0.2s;" onmouseover="this.style.filter='brightness(1.1)'" onmouseout="this.style.filter='brightness(1)'" data-es="👉 Click aquí para ver el Manual" data-en="👉 Click here to see the Manual">👉 Click aquí para ver el Manual</div>
+            </a>
+            
+            <p class="modal-subtext" data-es="Creando tu resultado..." data-en="Creating your result...">Creando tu resultado...</p>
+        </div>
+    </div>
+
+    <script src="/config.js"></script>
+    <script>
+        var APP_CONFIG = window.APP_CONFIG || {}; var MODAL_SECONDS = APP_CONFIG.MODAL_SECONDS || 15; 
+        var PRODUCT_URL = APP_CONFIG.PRODUCT_URL || "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42";
+        
+        ['modal-product-link','modal-product-link-2','support-product-link'].forEach(id => { var el = document.getElementById(id); if(el) el.href = PRODUCT_URL; });
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        var nicheEl = document.getElementById('niche-input'), vibeEl = document.getElementById('vibe-select'), extraEl = document.getElementById('extra-input'), btn = document.getElementById('btn-generate'), resBox = document.getElementById('result-box'), outText = document.getElementById('output-text'), btnCopy = document.getElementById('btn-copy'), waitModal = document.getElementById('wait-modal'), modalTimer = document.getElementById('modal-timer');
+        
+        var isProc = false;
+        var currentLang = 'es';
+
+        function switchLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-es]').forEach(function (el) { el.innerHTML = el.getAttribute('data-' + lang); });
+            var pAttr = 'data-' + lang + '-placeholder';
+            [nicheEl, extraEl].forEach(function (inp) { if (inp && inp.hasAttribute(pAttr)) { inp.setAttribute('placeholder', inp.getAttribute(pAttr)); } });
+            document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false'); });
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.addEventListener('click', function () { switchLang(btn.getAttribute('data-lang')); }); });
+
+        function withTimeout(pr, ms) { return Promise.race([pr, new Promise((_, r) => setTimeout(() => r(new Error('timeout')), ms))]); }
+        function tryFree(sys, usr) { return withTimeout(fetch('https://text.pollinations.ai/', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({messages:[{role:'system', content:sys},{role:'user',content:usr}], model:'openai'}) }).then(r=>r.text()).then(t=>{if(t.length<20)throw new Error(); return t;}), 8000); }
+        function tryPaid(sys, usr) { return withTimeout(fetch('/.netlify/functions/chat', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({messages:[{role:'system', content:sys},{role:'user',content:usr}]}) }).then(r=>r.json()).then(d=>d.choices[0].message.content), 10000); }
+        
+        function activarModal() { isProc = true; waitModal.classList.add('show'); var s = MODAL_SECONDS; modalTimer.textContent = s; return new Promise(res => { var i = setInterval(() => { s--; modalTimer.textContent = s>0?s:"✓"; if(s<=0){ clearInterval(i); setTimeout(()=>{waitModal.classList.remove('show'); isProc=false; res();}, 500); } }, 1000); }); }
+
+        btn.addEventListener('click', async () => {
+            if(isProc) return;
+            var niche = nicheEl.value.trim(), vibe = vibeEl.options[vibeEl.selectedIndex].text, extra = extraEl.value.trim();
+            
+            if(!niche) { 
+                alert(currentLang === 'en' ? 'Tell me what your profile is about.' : 'Dime de qué trata tu perfil.'); 
+                return; 
+            }
+            
+            btn.disabled = true; 
+            btn.innerHTML = currentLang === 'en' ? '⏳ Creating...' : '⏳ Creando...'; 
+            resBox.classList.remove('visible');
+            
+            var sys = currentLang === 'en'
+                ? "Act as an expert in personal branding for social media. Create exactly 3 different bio options for a " + niche + " profile. The style should be " + vibe + ". Use emojis if it fits. Include line breaks to make it look neat. Separate each option with '---'."
+                : "Actúa como un experto en branding personal para redes sociales. Crea exactamente 3 opciones distintas de biografía (bio) para un perfil de " + niche + ". El estilo debe ser " + vibe + ". Usa emojis si encaja. Incluye saltos de línea para que se vea ordenado. Separa cada opción con '---'.";
+                
+            var usr = (currentLang === 'en' ? "Extra details to include: " : "Detalles extra a incluir: ") + (extra || (currentLang === 'en' ? "None in particular." : "Ninguno en especial."));
+
+            var modPr = activarModal();
+            var fetchPr = (async () => { try { return await tryFree(sys, usr); } catch(e) { return await tryPaid(sys, usr); } })();
+
+            try {
+                var r = await Promise.all([fetchPr, modPr]);
+                outText.textContent = r[0];
+            } catch(e) {
+                await modPr;
+                var defaultExtra = extra ? "\n" + extra : "";
+                if (currentLang === 'en') {
+                    outText.textContent = "Option 1:\n" + niche + " | " + vibe + "\n" + defaultExtra + "\n👇 Link below\n\n---\n\nOption 2:\n✨ Passionate about " + niche + "\n📍 Creating valuable content\n" + defaultExtra + "\n\n---\n\nOption 3:\nHere to inspire you about " + niche + ".\n" + defaultExtra;
+                } else {
+                    outText.textContent = "Opción 1:\n" + niche + " | " + vibe + "\n" + defaultExtra + "\n👇 Link abajo\n\n---\n\nOpción 2:\n✨ Apasionado/a del " + niche + "\n📍 Creando contenido de valor\n" + defaultExtra + "\n\n---\n\nOpción 3:\nAquí para inspirarte sobre " + niche + ".\n" + defaultExtra;
+                }
+            } finally {
+                btn.disabled = false; 
+                btn.innerHTML = currentLang === 'en' ? '✨ Create 3 Bio Options' : '✨ Crear 3 Opciones de Bio'; 
+                resBox.classList.add('visible');
+            }
+        });
+
+        btnCopy.addEventListener('click', () => { 
+            navigator.clipboard.writeText(outText.textContent); 
+            btnCopy.textContent = currentLang === 'en' ? '✓ Copied!' : '✓ ¡Copiado!'; 
+            setTimeout(()=>btnCopy.innerHTML = currentLang === 'en' ? '📋 Copy Bios' : '📋 Copiar Bios', 2500); 
+        });
+
+        var carouselImages = document.querySelectorAll('.carousel-img');
+        var currentImageIndex = 0;
+        if (carouselImages.length > 0) {
+            setInterval(function() {
+                if(document.getElementById('wait-modal').classList.contains('show')) {
+                    carouselImages[currentImageIndex].classList.remove('active');
+                    currentImageIndex = (currentImageIndex + 1) % carouselImages.length;
+                    carouselImages[currentImageIndex].classList.add('active');
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

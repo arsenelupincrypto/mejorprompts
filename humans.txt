@@ -1,0 +1,17 @@
+/* TEAM */
+    Developer: Jesús Domínguez
+    Role: Full-Stack Web Developer & AI Enthusiast
+    Portfolio: https://jesusdominguezweb.com
+    Location: España
+
+/* THANKS */
+    To everyone using and testing these AI tools. Your feedback makes this better.
+
+/* SITE */
+    Last update: 2026/11/16
+    Language: Español, English
+    Doctype: HTML5
+    IDE: Visual Studio Code
+    Standards: HTML5, CSS3, JavaScript (ES6+)
+    Components: Netlify, DeepSeek API, Pollinations AI
+    Agency: WebFuria (Coming soon)
