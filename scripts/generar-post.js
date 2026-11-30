@@ -694,6 +694,7 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
       <div class="brand-group">
         <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
         <a href="/blog/index.html" class="btn-back">← Todos los artículos</a>
+        <a href="/index.html#herramientas" class="btn-back">🛠️ Herramientas</a>
         <a href="/generador.html" class="btn-back">✨ Generador IA</a>
       </div>
       <a href="/generador.html#monetizacion" class="btn-top-courses">⭐ Manual Pro (9€)</a>
@@ -783,6 +784,7 @@ function actualizarIndiceBlog(posts) {
       <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
       <div class="bar-actions">
         <a href="/index.html" class="btn-back">← Inicio</a>
+        <a href="/index.html#herramientas" class="btn-back">🛠️ Herramientas</a>
         <a href="/generador.html" class="btn-back">✨ Generador IA</a>
       </div>
     </nav>
