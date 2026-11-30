@@ -8,12 +8,22 @@ window.APP_CONFIG = {
   function applyGlobalFixes() {
     const productUrl = (window.APP_CONFIG && window.APP_CONFIG.PRODUCT_URL) || "https://payhip.com/b/S0cUN";
 
-    // 1. Sustituir cualquier enlace antiguo de Lemon Squeezy por Payhip
+    // 1. Sustituir enlaces antiguos de Lemon Squeezy por Payhip
     document.querySelectorAll('a[href*="lemonsqueezy.com"]').forEach((link) => {
       link.href = productUrl;
     });
 
-    // 2. Evitar duplicar o mostrar dentro de /blog/
+    // 2. Asegurar que la marca / logo quede siempre a la izquierda
+    const bar = document.querySelector("header, nav.bar, nav");
+    const brand = document.querySelector("header a.brand, nav.bar a.brand, header > a:first-child, .brand-group");
+    if (bar && brand) {
+      bar.style.display = "flex";
+      bar.style.alignItems = "center";
+      bar.style.justifyContent = "space-between";
+      brand.style.marginRight = "auto";
+    }
+
+    // 3. Evitar duplicar o mostrar dentro de /blog/
     if (window.location.pathname.startsWith("/blog") || document.querySelector('a[href="/blog/"], a[href="/blog"]')) {
       return;
     }
@@ -49,14 +59,23 @@ window.APP_CONFIG = {
       blogBtn.style.color = "#e2e8f0";
     });
 
-    const headerTarget = document.querySelector(
-      ".bar-actions, .brand-group, header .header-actions, header nav, nav.bar, header > div:last-child, header"
+    // Buscar el contenedor de botones del menú a la derecha
+    const menuGroup = document.querySelector(
+      "header .nav-actions, header .header-actions, header .actions, .bar-actions, header nav:last-of-type"
     );
 
-    if (headerTarget) {
-      headerTarget.prepend(blogBtn);
+    if (menuGroup) {
+      menuGroup.prepend(blogBtn);
+    } else if (bar) {
+      let rightBox = bar.querySelector(".mp-right-menu");
+      if (!rightBox) {
+        rightBox = document.createElement("div");
+        rightBox.className = "mp-right-menu";
+        rightBox.style.cssText = "display:inline-flex;align-items:center;gap:10px;margin-left:auto;";
+        bar.appendChild(rightBox);
+      }
+      rightBox.prepend(blogBtn);
     } else {
-      // Respaldo si la página no tiene <header> ni .bar
       blogBtn.style.position = "fixed";
       blogBtn.style.top = "12px";
       blogBtn.style.right = "14px";
