@@ -16,7 +16,9 @@ const TEMAS = [
   "Prompts prácticos para organizar ideas de negocio y validar proyectos digitales desde cero",
   "Diferencias reales entre ChatGPT, Claude, Gemini y DeepSeek: qué prompt usar en cada IA",
   "Cómo evitar alucinaciones de la IA aplicando restricciones y verificación paso a paso en tus prompts",
-  "Prompts maestros para análisis de datos, hojas de cálculo y productividad diaria en la oficina"
+  "Prompts maestros para análisis de datos, hojas de cálculo y productividad diaria en la oficina",
+  "Cómo crear prompts de investigación y síntesis de fuentes sin perder matices ni contexto",
+  "Flujos rápidos con IA para guiones, títulos y descripciones de contenido digital"
 ];
 
 // ============================================================
@@ -49,7 +51,7 @@ async function llamarCascadaIA(systemPrompt, userPrompt) {
   ];
 
   for (const capa of capas) {
-    if ('key' in capa && !capa.key) continue; // Salta capas sin API key configurada
+    if ('key' in capa && !capa.key) continue;
     try {
       console.log(`Intentando ${capa.nombre}...`);
       const raw = await capa.fn();
@@ -154,15 +156,15 @@ function generarSlug(titulo) {
     .slice(0, 65);
 }
 
-function cortarTituloSVG(texto, maxLen = 42) {
-  if (!texto) return '';
-  if (texto.length <= maxLen) return texto;
-  const trozo = texto.slice(0, maxLen);
+function cortarTextoLimpio(texto, maxLen = 42) {
+  const limpio = String(texto || '').trim().replace(/\s+/g, ' ');
+  if (limpio.length <= maxLen) return limpio;
+  const trozo = limpio.slice(0, maxLen);
   const ultimoEspacio = trozo.lastIndexOf(' ');
   return (ultimoEspacio > 15 ? trozo.slice(0, ultimoEspacio) : trozo).trim() + '…';
 }
 
-function escaparXML(texto) {
+function escaparHTML(texto) {
   return String(texto || '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -170,41 +172,51 @@ function escaparXML(texto) {
     .replace(/"/g, '&quot;');
 }
 
-// Portada SVG única y ligera para cada artículo
-function generarSVGPortada(categoria, tituloCorto) {
-  const catSegura = escaparXML((categoria || 'Ingeniería de Prompts').toUpperCase());
-  const tituloSVG = escaparXML(cortarTituloSVG(tituloCorto, 42));
+function limpiarHTMLArticulo(html) {
+  return String(html || '')
+    .replace(/^```html\s*/i, '')
+    .replace(/```$/i, '')
+    .replace(/(<br\s*\/?>\s*){3,}/gi, '<br><br>')
+    .trim();
+}
 
-  return `<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;border-radius:12px;border:1px solid #334155;margin-bottom:24px;display:block;">
+// Portada SVG única y ligera para cada artículo
+function generarSVGPortada(categoria, titulo) {
+  const catSegura = escaparHTML((categoria || 'Ingeniería de Prompts').toUpperCase());
+  const tituloSVG = escaparHTML(cortarTextoLimpio(titulo, 40));
+
+  return `<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;border-radius:12px;border:1px solid #2a3a52;margin-bottom:26px;display:block;">
     <defs>
       <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#0f172a"/>
-        <stop offset="50%" stop-color="#172554"/>
-        <stop offset="100%" stop-color="#090d16"/>
+        <stop offset="0%" stop-color="#111827"/>
+        <stop offset="55%" stop-color="#18263d"/>
+        <stop offset="100%" stop-color="#0d1320"/>
       </linearGradient>
       <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
         <stop offset="0%" stop-color="#38bdf8"/>
         <stop offset="100%" stop-color="#f59e0b"/>
       </linearGradient>
     </defs>
-    <rect width="800" height="320" fill="url(#bgGrad)"/>
-    <circle cx="700" cy="60" r="140" fill="#38bdf8" fill-opacity="0.07"/>
-    <circle cx="110" cy="270" r="110" fill="#f59e0b" fill-opacity="0.06"/>
-    <rect x="44" y="42" width="190" height="30" rx="15" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
-    <text x="139" y="62" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">${catSegura}</text>
-    <text x="44" y="130" fill="#f8fafc" font-family="Georgia,serif" font-size="30" font-weight="700">${tituloSVG}</text>
-    <text x="44" y="170" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18">Guía práctica paso a paso · MejorPrompts.es</text>
-    <rect x="44" y="215" width="220" height="4" rx="2" fill="url(#accentGrad)"/>
-    <text x="44" y="268" fill="#f59e0b" font-family="monospace" font-size="14" font-weight="700">⚡ ROL + CONTEXTO + TAREA + FORMATO</text>
+    <rect width="800" height="300" fill="url(#bgGrad)"/>
+    <circle cx="710" cy="58" r="130" fill="#38bdf8" fill-opacity="0.06"/>
+    <circle cx="105" cy="255" r="105" fill="#f59e0b" fill-opacity="0.05"/>
+    <rect x="44" y="38" width="210" height="28" rx="14" fill="#1b283d" stroke="#38bdf8" stroke-width="1"/>
+    <text x="149" y="57" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="12" font-weight="700" text-anchor="middle">${catSegura}</text>
+    <text x="44" y="122" fill="#f1f5f9" font-family="Georgia,serif" font-size="29" font-weight="700">${tituloSVG}</text>
+    <text x="44" y="162" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="17">Guía práctica paso a paso · MejorPrompts.es</text>
+    <rect x="44" y="202" width="210" height="4" rx="2" fill="url(#accentGrad)"/>
+    <text x="44" y="252" fill="#fbbf24" font-family="monospace" font-size="13.5" font-weight="700">⚡ ROL + CONTEXTO + TAREA + FORMATO</text>
   </svg>`;
 }
 
 // ============================================================
-// PLANTILLA HTML DEL ARTÍCULO (IDÉNTICA AL DISEÑO DE LA WEB)
+// PLANTILLA HTML DEL ARTÍCULO (LECTURA CÓMODA EN PANTALLA)
 // ============================================================
 function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
-  const tituloSeguro = post.titulo.replace(/"/g, '&quot;');
-  const descSegura = post.meta_description.replace(/"/g, '&quot;');
+  const tituloSeguro = escaparHTML(post.titulo);
+  const descSegura = escaparHTML(post.meta_description);
+  const categoriaSegura = escaparHTML(post.categoria || 'Guía de Prompts');
+  const cuerpoLimpio = limpiarHTMLArticulo(post.contenido_html);
   const svgPortada = generarSVGPortada(post.categoria || 'Ingeniería de Prompts', post.titulo);
 
   return `<!DOCTYPE html>
@@ -213,7 +225,7 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#090d16">
+  <meta name="theme-color" content="#111827">
   <title>${tituloSeguro} | MejorPrompts.es</title>
   <meta name="description" content="${descSegura}">
   <link rel="canonical" href="https://mejorprompts.es/blog/${post.slug}.html">
@@ -222,49 +234,51 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
   <meta property="og:type" content="article">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
   <style>
-    :root { --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155; --accent: #38bdf8; --gold: #f59e0b; --success: #10b981; --text: #f8fafc; --muted: #94a3b8; --serif: ui-serif, Georgia, serif; --sans: system-ui, -apple-system, sans-serif; --mono: ui-monospace, monospace; }
+    :root { --bg: #101724; --surface: #182234; --surface-2: #223047; --border: #2e3f5b; --accent: #38bdf8; --gold: #fbbf24; --success: #10b981; --text: #f1f5f9; --ink: #e2e8f0; --muted: #9aa8bd; --serif: ui-serif, Georgia, serif; --sans: system-ui, -apple-system, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, monospace; }
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); line-height: 1.75; min-height: 100vh; display: flex; flex-direction: column; }
-    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 18px; }
-    .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 26px; }
+    body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #1d2e4a 0%, var(--bg) 58%); color: var(--text); line-height: 1.75; min-height: 100vh; display: flex; flex-direction: column; }
+    .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 18px; }
+    .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 26px; }
     .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; }
     .brand span { color: var(--accent); }
-    .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.84rem; font-weight: 700; padding: 7px 13px; border-radius: 8px; text-decoration: none; border: 1px solid var(--border); }
-    .btn-back:hover { color: var(--text); border-color: var(--accent); }
-    .btn-top-courses { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color: #090d16; font-size: 0.82rem; font-weight: 800; padding: 7px 14px; border-radius: 999px; text-decoration: none; }
+    .btn-back { background: var(--surface-2); color: var(--ink); font-size: 0.84rem; font-weight: 700; padding: 7px 13px; border-radius: 8px; text-decoration: none; border: 1px solid var(--border); }
+    .btn-back:hover { color: #ffffff; border-color: var(--accent); }
+    .btn-top-courses { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color: #111827; font-size: 0.82rem; font-weight: 800; padding: 7px 14px; border-radius: 999px; text-decoration: none; }
 
-    article.post-card { background: rgba(19, 28, 46, 0.92); border: 1px solid var(--border); border-radius: 18px; padding: 32px 28px; margin-bottom: 28px; box-shadow: 0 18px 36px -12px rgba(0,0,0,0.55); }
+    article.post-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 34px 30px; margin-bottom: 28px; box-shadow: 0 16px 32px -14px rgba(0,0,0,0.45); }
     .meta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
-    .cat-pill { background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); padding: 3px 10px; border-radius: 999px; font-weight: 700; }
-    h1 { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.2; margin: 0 0 20px; color: var(--text); }
-    .post-body h2 { font-family: var(--serif); font-size: 1.45rem; color: var(--accent); margin: 36px 0 14px; }
-    .post-body h3 { font-size: 1.15rem; color: var(--text); margin: 26px 0 10px; }
-    .post-body p { margin: 0 0 18px; color: #e2e8f0; font-size: 1.02rem; }
-    .post-body ul, .post-body ol { margin: 0 0 20px; padding-left: 22px; color: #e2e8f0; }
-    .post-body li { margin-bottom: 10px; }
+    .cat-pill { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+    h1 { font-family: var(--serif); font-size: clamp(1.7rem, 3.5vw, 2.3rem); line-height: 1.22; margin: 0 0 22px; color: var(--text); }
+    .post-body { max-width: 68ch; margin: 0 auto; }
+    .post-body h2 { font-family: var(--serif); font-size: 1.45rem; color: #7dd3fc; margin: 38px 0 14px; line-height: 1.3; }
+    .post-body h3 { font-size: 1.14rem; color: var(--text); margin: 28px 0 10px; line-height: 1.35; }
+    .post-body p { margin: 0 0 18px; color: var(--ink); font-size: 1.03rem; line-height: 1.78; }
+    .post-body ul, .post-body ol { margin: 0 0 22px; padding-left: 22px; color: var(--ink); }
+    .post-body li { margin-bottom: 10px; line-height: 1.7; }
     .post-body strong { color: #ffffff; }
-    .post-body a { color: var(--accent); text-decoration: underline; }
-    .post-body pre { background: #050811; border: 1px solid var(--accent); border-radius: 10px; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 0.88rem; color: #f8fafc; line-height: 1.6; margin: 20px 0; }
-    .post-body blockquote { border-left: 3px solid var(--gold); background: rgba(245, 158, 11, 0.08); margin: 22px 0; padding: 14px 18px; border-radius: 0 10px 10px 0; color: #fef3c7; }
+    .post-body a { color: #7dd3fc; text-decoration: underline; text-underline-offset: 3px; }
+    .post-body pre { background: #101724; border: 1px solid #385073; border-radius: 12px; padding: 16px 18px; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: hidden; font-family: var(--mono); font-size: 0.9rem; color: #f8fafc; line-height: 1.62; margin: 22px 0; }
+    .post-body code { font-family: var(--mono); font-size: 0.92em; }
+    .post-body blockquote { border-left: 3px solid var(--gold); background: rgba(251, 191, 36, 0.08); margin: 24px 0; padding: 14px 18px; border-radius: 0 10px 10px 0; color: #fef3c7; }
 
-    .cta-box { background: linear-gradient(135deg, #172542 0%, #0f172a 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 24px; margin: 30px 0; text-align: center; }
+    .cta-box { background: linear-gradient(135deg, #1e2f4a 0%, #131c2c 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 24px; margin: 32px 0 8px; text-align: center; }
     .cta-box h3 { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; color: var(--gold); }
     .cta-box p { margin: 0 auto 16px; color: var(--muted); max-width: 55ch; font-size: 0.95rem; }
     .cta-btn { display: inline-block; background: var(--success); color: #042f1e; font-weight: 800; padding: 14px 24px; border-radius: 10px; text-decoration: none; font-size: 1rem; }
 
     .ad-inline { margin: 22px 0; text-align: center; }
-    .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
-    #banner-cpm { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.6; margin-bottom: 4px; }
+    #banner-cpm { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(24, 34, 52, 0.65); border: 1px dashed rgba(255,255,255,0.1); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 
     .related-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
-    .related-box h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
+    .related-box h3 { margin: 0 0 12px; font-size: 1.05rem; color: #7dd3fc; }
     .related-box ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
     .related-box a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
-    .related-box a:hover { color: var(--accent); }
+    .related-box a:hover { color: #7dd3fc; }
 
-    footer { margin-top: auto; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.07); color: var(--muted); font-size: 0.8rem; text-align: center; }
-    @media (max-width: 600px) { article.post-card { padding: 22px 18px; } }
+    footer { margin-top: auto; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 0.8rem; text-align: center; }
+    @media (max-width: 600px) { article.post-card { padding: 22px 16px; } }
   </style>
 </head>
 <body>
@@ -281,14 +295,14 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
     <main>
       <article class="post-card">
         <div class="meta-row">
-          <span class="cat-pill">${post.categoria || 'Guía de Prompts'}</span>
+          <span class="cat-pill">${categoriaSegura}</span>
           <span>📅 ${fecha}</span>
           <span>⏱️ Lectura: 5 min</span>
         </div>
-        <h1>${post.titulo}</h1>
+        <h1>${tituloSeguro}</h1>
         ${svgPortada}
         <div class="post-body">
-          ${post.contenido_html}
+          ${cuerpoLimpio}
         </div>
 
         <div class="cta-box">
@@ -323,10 +337,10 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
 function actualizarIndiceBlog(posts) {
   const tarjetasHTML = posts.map(p => `
     <article class="post-item">
-      <div class="post-meta"><span>${p.categoria}</span> · <span>${p.fecha}</span></div>
-      <h2><a href="/blog/${p.slug}.html">${p.titulo}</a></h2>
-      <p>${p.meta_description}</p>
-      <a href="/blog/${p.slug}.html" class="read-more">Leer guía completa →</a>
+      <div class="post-meta"><span>${escaparHTML(p.categoria)}</span> · <span>${escaparHTML(p.fecha)}</span></div>
+      <h2><a href="/blog/${escaparHTML(p.slug)}.html">${escaparHTML(p.titulo)}</a></h2>
+      <p>${escaparHTML(p.meta_description)}</p>
+      <a href="/blog/${escaparHTML(p.slug)}.html" class="read-more">Leer guía completa →</a>
     </article>`).join('\n');
 
   const htmlIndex = `<!DOCTYPE html>
@@ -339,25 +353,25 @@ function actualizarIndiceBlog(posts) {
   <meta name="description" content="Guías prácticas, plantillas y trucos reales para escribir mejores prompts en ChatGPT, DeepSeek, Claude y Gemini.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
   <style>
-    :root { --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155; --accent: #38bdf8; --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; --serif: ui-serif, Georgia, serif; --sans: system-ui, sans-serif; }
-    body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    :root { --bg: #101724; --surface: #182234; --surface-2: #223047; --border: #2e3f5b; --accent: #38bdf8; --gold: #fbbf24; --text: #f1f5f9; --muted: #9aa8bd; --serif: ui-serif, Georgia, serif; --sans: system-ui, sans-serif; }
+    body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #1d2e4a 0%, var(--bg) 58%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
     .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 18px; }
-    .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 28px; }
+    .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 28px; }
     .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; }
     .brand span { color: var(--accent); }
-    .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; text-decoration: none; border: 1px solid var(--border); }
+    .btn-back { background: var(--surface-2); color: var(--text); font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; text-decoration: none; border: 1px solid var(--border); }
     .hero { text-align: center; margin-bottom: 34px; }
     .hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 10px; }
     .hero p { color: var(--muted); max-width: 60ch; margin: 0 auto; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 40px; }
     .post-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
     .post-item:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .post-meta { font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+    .post-meta { font-size: 0.78rem; color: #7dd3fc; font-weight: 700; margin-bottom: 8px; }
     .post-item h2 { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 10px; line-height: 1.3; }
     .post-item h2 a { color: var(--text); text-decoration: none; }
-    .post-item p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; flex-grow: 1; margin: 0 0 16px; }
+    .post-item p { color: var(--muted); font-size: 0.9rem; line-height: 1.55; flex-grow: 1; margin: 0 0 16px; }
     .read-more { color: var(--gold); font-weight: 800; text-decoration: none; font-size: 0.88rem; }
-    footer { margin-top: auto; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.07); color: var(--muted); font-size: 0.8rem; text-align: center; }
+    footer { margin-top: auto; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); font-size: 0.8rem; text-align: center; }
   </style>
 </head>
 <body>
@@ -429,7 +443,7 @@ Requisitos obligatorios del contenido_html:
   // Bloque de enlaces internos a artículos anteriores
   const relacionados = postsExistentes.slice(0, 4);
   const enlacesHTML = relacionados.length > 0
-    ? `<aside class="related-box"><h3>📚 Sigue aprendiendo en MejorPrompts.es</h3><ul>${relacionados.map(r => `<li><a href="/blog/${r.slug}.html">→ ${r.titulo}</a></li>`).join('')}</ul></aside>`
+    ? `<aside class="related-box"><h3>📚 Sigue aprendiendo en MejorPrompts.es</h3><ul>${relacionados.map(r => `<li><a href="/blog/${escaparHTML(r.slug)}.html">→ ${escaparHTML(r.titulo)}</a></li>`).join('')}</ul></aside>`
     : '';
 
   const htmlFinal = construirHTMLArticulo(resultado, fecha, enlacesHTML);
