@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090d16">
+  <title>Fórmula Rol + Contexto + Tarea + Formato: guía de prompts profesionales | MejorPrompts.es</title>
+  <meta name="description" content="Aprende a estructurar prompts profesionales con la fórmula Rol + Contexto + Tarea + Formato. Ejemplos listos para copiar y errores que debes evitar.">
+  <link rel="canonical" href="https://mejorprompts.es/blog/formula-rol-contexto-tarea-formato-guia-de-prompts-profesionales.html">
+  <meta property="og:title" content="Fórmula Rol + Contexto + Tarea + Formato: guía de prompts profesionales">
+  <meta property="og:description" content="Aprende a estructurar prompts profesionales con la fórmula Rol + Contexto + Tarea + Formato. Ejemplos listos para copiar y errores que debes evitar.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155; --accent: #38bdf8; --gold: #f59e0b; --success: #10b981; --text: #f8fafc; --muted: #94a3b8; --serif: ui-serif, Georgia, serif; --sans: system-ui, -apple-system, sans-serif; --mono: ui-monospace, monospace; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); line-height: 1.75; min-height: 100vh; display: flex; flex-direction: column; }
+    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 18px; }
+    .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 26px; }
+    .brand-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; }
+    .brand span { color: var(--accent); }
+    .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.84rem; font-weight: 700; padding: 7px 13px; border-radius: 8px; text-decoration: none; border: 1px solid var(--border); }
+    .btn-back:hover { color: var(--text); border-color: var(--accent); }
+    .btn-top-courses { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color: #090d16; font-size: 0.82rem; font-weight: 800; padding: 7px 14px; border-radius: 999px; text-decoration: none; }
+
+    article.post-card { background: rgba(19, 28, 46, 0.92); border: 1px solid var(--border); border-radius: 18px; padding: 32px 28px; margin-bottom: 28px; box-shadow: 0 18px 36px -12px rgba(0,0,0,0.55); }
+    .meta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .cat-pill { background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); padding: 3px 10px; border-radius: 999px; font-weight: 700; }
+    h1 { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.2; margin: 0 0 20px; color: var(--text); }
+    .post-body h2 { font-family: var(--serif); font-size: 1.45rem; color: var(--accent); margin: 32px 0 12px; }
+    .post-body h3 { font-size: 1.15rem; color: var(--text); margin: 24px 0 8px; }
+    .post-body p { margin: 0 0 16px; color: #e2e8f0; font-size: 1.02rem; }
+    .post-body ul, .post-body ol { margin: 0 0 18px; padding-left: 22px; color: #e2e8f0; }
+    .post-body li { margin-bottom: 8px; }
+    .post-body strong { color: #ffffff; }
+    .post-body a { color: var(--accent); text-decoration: underline; }
+    .post-body pre { background: #050811; border: 1px solid var(--accent); border-radius: 10px; padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.88rem; color: #f8fafc; line-height: 1.55; margin: 18px 0; }
+    .post-body blockquote { border-left: 3px solid var(--gold); background: rgba(245, 158, 11, 0.08); margin: 20px 0; padding: 14px 18px; border-radius: 0 10px 10px 0; color: #fef3c7; }
+
+    .cta-box { background: linear-gradient(135deg, #172542 0%, #0f172a 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 24px; margin: 30px 0; text-align: center; }
+    .cta-box h3 { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; color: var(--gold); }
+    .cta-box p { margin: 0 auto 16px; color: var(--muted); max-width: 55ch; font-size: 0.95rem; }
+    .cta-btn { display: inline-block; background: var(--success); color: #042f1e; font-weight: 800; padding: 14px 24px; border-radius: 10px; text-decoration: none; font-size: 1rem; }
+
+    .ad-inline { margin: 22px 0; text-align: center; }
+    .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
+    #banner-cpm { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+
+    .related-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+    .related-box h3 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
+    .related-box ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .related-box a { color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .related-box a:hover { color: var(--accent); }
+
+    footer { margin-top: auto; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.07); color: var(--muted); font-size: 0.8rem; text-align: center; }
+    @media (max-width: 600px) { article.post-card { padding: 22px 18px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="bar">
+      <div class="brand-group">
+        <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+        <a href="/blog/index.html" class="btn-back">← Todos los artículos</a>
+        <a href="/generador.html" class="btn-back">✨ Generador IA</a>
+      </div>
+      <a href="/generador.html#monetizacion" class="btn-top-courses">⭐ Manual Pro (9€)</a>
+    </nav>
+
+    <main>
+      <article class="post-card">
+        <div class="meta-row">
+          <span class="cat-pill">Prompts Avanzados</span>
+          <span>📅 2026-11-30</span>
+          <span>⏱️ Lectura: 5 min</span>
+        </div>
+        <h1>Fórmula Rol + Contexto + Tarea + Formato: guía de prompts profesionales</h1>
+        <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;border-radius:12px;border:1px solid #334155;margin-bottom:24px;display:block;">
+    <defs>
+      <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="50%" stop-color="#172554"/>
+        <stop offset="100%" stop-color="#090d16"/>
+      </linearGradient>
+      <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="320" fill="url(#bgGrad)"/>
+    <circle cx="700" cy="60" r="140" fill="#38bdf8" fill-opacity="0.07"/>
+    <circle cx="110" cy="270" r="110" fill="#f59e0b" fill-opacity="0.06"/>
+    <rect x="44" y="42" width="190" height="30" rx="15" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="139" y="62" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">PROMPTS AVANZADOS</text>
+    <text x="44" y="130" fill="#f8fafc" font-family="Georgia,serif" font-size="30" font-weight="700">Fórmula Rol + Contexto + Tarea + Formato: </text>
+    <text x="44" y="170" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18">Guía práctica paso a paso · MejorPrompts.es</text>
+    <rect x="44" y="215" width="220" height="4" rx="2" fill="url(#accentGrad)"/>
+    <text x="44" y="268" fill="#f59e0b" font-family="monospace" font-size="14" font-weight="700">⚡ ROL + CONTEXTO + TAREA + FORMATO</text>
+  </svg>
+        <div class="post-body">
+          <p>Escribir un prompt no es lanzar una pregunta al aire y cruzar los dedos. Es dar instrucciones precisas a un colaborador nuevo: cuanto mejor expliques quién eres, qué necesitas y cómo lo quieres, mejor será el resultado. La fórmula <strong>Rol + Contexto + Tarea + Formato</strong> no es un truco de gurús; es la diferencia entre recibir un texto genérico y obtener un borrador que puedes usar casi tal cual. Si llevas tiempo peleándote con respuestas vagas o demasiado largas, este artículo te va a ahorrar muchas iteraciones.</p>
+
+<h2>Qué es la fórmula Rol + Contexto + Tarea + Formato y por qué funciona</h2>
+<p>La fórmula divide un prompt en cuatro bloques. Cada uno responde a una pregunta distinta que el modelo necesita resolver antes de escribir una sola palabra:</p>
+<ul>
+  <li><strong>Rol:</strong> ¿Quién debe ser el modelo mientras responde? Un editor senior, un analista financiero, un profesor de secundaria. El rol activa un registro, un vocabulario y un nivel de exigencia concretos.</li>
+  <li><strong>Contexto:</strong> ¿Para quién es el texto, en qué situación se va a usar, qué información de fondo es imprescindible? Sin contexto, el modelo rellena huecos con generalidades.</li>
+  <li><strong>Tarea:</strong> ¿Qué acción exacta quieres que ejecute? Redactar, resumir, comparar, reescribir, clasificar. Un verbo claro y un alcance delimitado.</li>
+  <li><strong>Formato:</strong> ¿Cómo debe entregar el resultado? Número de palabras, estructura, tono, tabla, lista, código. Aquí es donde evitas la respuesta-muralla.</li>
+</ul>
+<p>Cuando los cuatro bloques están presentes, el modelo no tiene que adivinar. Y cuando no tiene que adivinar, deja de rellenar con paja. La fórmula funciona porque reduce la ambigüedad a cero y convierte una conversación difusa en un encargo profesional.</p>
+
+<h2>Cómo construir cada bloque paso a paso</h2>
+
+<h3>1. Rol: elige un perfil concreto, no uno genérico</h3>
+<p>«Actúa como un experto» no dice nada. «Actúa como una editora jefa de una revista de tecnología con diez años de experiencia corrigiendo textos para lectores no técnicos» sí. Cuanto más específico sea el rol, más fino será el criterio que aplique el modelo. Si dudas, pregúntate: ¿a quién le pagaría por hacer esto en la vida real?</p>
+
+<h3>2. Contexto: da los datos que un humano pediría antes de empezar</h3>
+<p>Incluye el público, el objetivo del texto, el canal, la longitud deseada y cualquier restricción de marca o legales. Un buen contexto ocupa dos o tres frases y responde a: ¿quién lee esto?, ¿qué quiero que haga después de leerlo?, ¿qué no puede aparecer?</p>
+
+<h3>3. Tarea: un verbo, un alcance, un entregable</h3>
+<p>Evita instrucciones compuestas del tipo «redacta y resume y además sugiere». Si necesitas varias cosas, pídelas en pasos separados. La tarea debe ser medible: «escribe una introducción de 80 palabras», «compara estas dos opciones en una tabla de tres filas», «reescribe este párrafo para un lector de 15 años».</p>
+
+<h3>4. Formato: define la salida antes de que el modelo la invente</h3>
+<p>Indica estructura (párrafos, listas, tabla, JSON), longitud (número de palabras o caracteres), tono (directo, cercano, formal) y cualquier elemento obligatorio (CTA, palabras clave, ejemplos). Si quieres un formato reutilizable, pide HTML limpio o Markdown.</p>
+
+<h2>Ejemplos reales de prompts con la fórmula completa</h2>
+<p>Estos tres prompts están listos para copiar y pegar. Cambia los datos entre corchetes y tendrás un encargo profesional en menos de un minuto. Si prefieres montarlos desde cero con ayuda, puedes usar nuestro <a href="/generador.html">generador inteligente de prompts</a> y ajustar los bloques a tu caso.</p>
+
+<h3>Ejemplo 1: email comercial para una pyme</h3>
+<pre><code>Rol: Actúa como un copywriter senior especializado en email marketing B2B, con experiencia escribiendo para pymes de servicios profesionales.
+
+Contexto: Somos una asesoría fiscal en Valencia. Queremos escribir un email de seguimiento a clientes que descargaron una guía gratuita sobre impuestos para autónomos hace dos semanas, pero no han contratado nada. El objetivo es conseguir una llamada de 15 minutos. Tono cercano, sin presión, en español de España.
+
+Tarea: Escribe el email completo: asunto, cuerpo y cierre con llamada a la acción. Máximo 150 palabras en el cuerpo.
+
+Formato: Devuélvelo en texto plano, con el asunto en la primera línea precedido de "Asunto:". Usa párrafos cortos de dos o tres frases. No incluyas imágenes ni enlaces de baja.</code></pre>
+
+<h3>Ejemplo 2: resumen ejecutivo de un informe largo</h3>
+<pre><code>Rol: Actúa como analista de negocio senior acostumbrado a presentar conclusiones a comités de dirección.
+
+Contexto: Te voy a pegar el texto de un informe trimestral de ventas de una empresa de software. La dirección quiere saber qué ha ido bien, qué ha ido mal y qué decisiones tomar este trimestre. El lector no tiene tiempo para leer el informe completo.
+
+Tarea: Resume el informe en tres bloques: logros, riesgos y recomendaciones. Cada bloque con tres puntos máximo.
+
+Formato: Devuelve una tabla HTML con tres columnas (Logros, Riesgos, Recomendaciones) y tres filas. Debajo de la tabla, añade una frase de conclusión de no más de 25 palabras.</code></pre>
+
+<h3>Ejemplo 3: reescritura de una descripción de puesto</h3>
+<pre><code>Rol: Actúa como responsable de selección con experiencia en employer branding para puestos técnicos.
+
+Contexto: Tenemos una oferta para un puesto de desarrollador backend junior en una startup de logística. La descripción actual es un muro de texto con jerga corporativa. Queremos atraer candidatos realistas, no unicornios. Público: recién titulados y perfiles con uno o dos años de experiencia.
+
+Tarea: Reescribe la descripción para que sea clara, honesta y atractiva. Elimina clichés como "familia" o "pasión". Incluye responsabilidades reales y requisitos imprescindibles frente a deseables.
+
+Formato: Devuelve el texto en Markdown con estos apartados: Sobre nosotros, Qué harás, Qué buscamos, Qué ofrecemos. Máximo 350 palabras en total. Tono directo y cercano.</code></pre>
+
+<p>Si tu caso es más de comunicación interna o de candidaturas, también puedes apoyarte en el <a href="/emails.html">generador de emails con IA</a> para la parte de mensaje, o en el <a href="/cv.html">creador de currículums</a> si lo que necesitas es adaptar tu perfil a la oferta que acabas de leer.</p>
+
+<h2>Consejos de experto y errores que debes evitar</h2>
+
+<blockquote>
+  <p><strong>Consejo profesional:</strong> no escribas el prompt de una vez. Escribe primero el rol y el contexto, revisa que no falte ningún dato crítico, y solo después añade la tarea y el formato. Ese orden te obliga a pensar como lo haría un brief de agencia y reduce a la mitad las iteraciones.</p>
+</blockquote>
+
+<p>Estos son los fallos que más veces arruinan un prompt bien intencionado:</p>
+<ul>
+  <li><strong>Rol genérico:</strong> «actúa como experto» no orienta nada. Concreta sector, nivel y experiencia.</li>
+  <li><strong>Contexto ausente:</strong> el modelo inventa el público y el tono. Siempre indica quién lee y para qué.</li>
+  <li><strong>Tarea múltiple:</strong> pedir redactar, resumir y traducir en un solo paso suele producir un texto mediocre en las tres cosas.</li>
+  <li><strong>Formato implícito:</strong> si no dices la longitud ni la estructura, recibirás un texto largo y difícil de reutilizar.</li>
+  <li><strong>Datos sensibles sin filtro:</strong> no pegues información confidencial de clientes si no tienes claro cómo se trata.</li>
+  <li><strong>No iterar:</strong> el primer resultado es un borrador. Pide ajustes concretos: «acorta el segundo párrafo», «cambia el tono a más formal».</li>
+</ul>
+
+<h2>Cómo convertir esta fórmula en un sistema de trabajo</h2>
+<p>Una vez interiorizas los cuatro bloques, dejas de escribir prompts improvisados y empiezas a construir una biblioteca. Guarda tus mejores prompts en una nota o en un documento compartido, con el rol, el contexto y el formato ya rellenados para cada tipo de encargo: emails comerciales, resúmenes de reuniones, descripciones de producto, respuestas a reseñas. La próxima vez que necesites algo parecido, solo tendrás que cambiar los datos entre corchetes.</p>
+<p>Si trabajas en equipo, acuerda una plantilla común. Un prompt compartido y bien estructurado ahorra más tiempo que diez prompts improvisados. Y si quieres empezar con buen pie, prueba a montar tu primer encargo con el <a href="/generador.html">generador inteligente de prompts</a>: te ayuda a no dejar ningún bloque vacío y a detectar cuándo tu tarea es demasiado amplia.</p>
+<p>La fórmula no es magia, es orden. Y el orden, en esto de la IA, se nota muchísimo en el resultado.</p>
+        </div>
+
+        <div class="cta-box">
+          <h3>⭐ Domina la IA en 20 minutos con el Manual Pro</h3>
+          <p>Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude.</p>
+          <a href="/generador.html#monetizacion" class="cta-btn">Descargar Manual Definitivo (9€) →</a>
+        </div>
+      </article>
+
+      <div class="ad-inline">
+        <div class="ad-label">Publicidad</div>
+        <div id="banner-cpm">
+          <script type="text/javascript">atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+          <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+        </div>
+      </div>
+
+      
+    </main>
+  </div>
+  <footer class="wrap">
+    <p>© <span id="year">2026</span> MejorPrompts.es — Herramientas gratuitas y guías prácticas de Inteligencia Artificial.</p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
