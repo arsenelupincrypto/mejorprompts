@@ -1,0 +1,570 @@
+/* =====================================================================
+   MejorPrompts.es · BLOG · hoja de estilos COMPARTIDA
+   ---------------------------------------------------------------------
+   La usan /blog/index.html y TODOS los artículos (los ya publicados y
+   los que genera scripts/generar-post.js). Cualquier ajuste visual del
+   blog se hace aquí, una sola vez, y se aplica a todo el blog.
+
+   Identidad: fondo oscuro de la web (#090d16), acento cian y dorado.
+   Lectura:   columna de ~68 caracteres, interlineado 1,8, texto en
+              gris-azulado claro (no blanco puro) para no deslumbrar.
+   Móvil:     320 px – 430 px sin scroll horizontal (los prompts <pre>
+              se parten en varias líneas en lugar de desplazarse).
+   ===================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #090d16;
+  --bg-glow: #172554;
+  --surface: #131c2e;
+  --surface-2: #1e293b;
+  --border: #334155;
+  --accent: #38bdf8;
+  --accent-soft: #7dd3fc;
+  --gold: #f59e0b;
+  --success: #10b981;
+  --text: #f8fafc;          /* títulos */
+  --ink: #d6dfeb;           /* texto de lectura (12,7:1 sobre la tarjeta) */
+  --muted: #a3b1c6;         /* texto secundario (7,8:1) */
+  --code-bg: #050811;
+  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --measure: 68ch;          /* ancho de línea cómodo para lectura larga */
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--sans);
+  line-height: 1.75;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(circle at 50% 0%, var(--bg-glow) 0%, var(--bg) 55%);
+  background-repeat: no-repeat;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  /* Red de seguridad: si algún contenido externo (anuncio, enlace enorme) intentara
+     ensanchar la página, se recorta en vez de generar scroll horizontal. */
+  overflow-x: clip;
+}
+
+img, svg, video, canvas { max-width: 100%; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Contenedor ---------- */
+.wrap {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 18px;
+  min-width: 0;
+}
+.wrap-wide { max-width: 1000px; }   /* índice del blog (cuadrícula) */
+
+/* ---------- Barra superior ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 16px 0;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.brand-group,
+.bar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  min-width: 0;
+}
+.brand {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  padding: 4px 0;
+}
+.brand span { color: var(--accent); }
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 14px;
+  background: var(--surface-2);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.btn-back:hover { color: var(--text); border-color: var(--accent); }
+
+.btn-top-courses {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 16px;
+  background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+  color: #090d16;
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.btn-top-courses:hover { filter: brightness(1.08); }
+
+/* ---------- Artículo ---------- */
+article.post-card {
+  min-width: 0;
+  margin-bottom: 28px;
+  padding: 40px 40px 36px;
+  background: rgba(19, 28, 46, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.55);
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.cat-pill {
+  padding: 3px 11px;
+  font-weight: 700;
+  color: var(--accent-soft);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 999px;
+}
+
+article.post-card h1 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 1.15rem + 2.2vw, 2.35rem);
+  line-height: 1.22;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.portada {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 34px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* ---------- Cuerpo del artículo (lectura larga) ---------- */
+.post-body {
+  min-width: 0;
+  max-width: var(--measure);
+  margin: 0 auto;
+  font-size: clamp(1.0625rem, 1.02rem + 0.2vw, 1.15rem);
+  line-height: 1.8;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.post-body > :first-child { margin-top: 0; }
+.post-body > :last-child { margin-bottom: 0; }
+
+.post-body p {
+  margin: 0 0 1.5em;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.post-body h2 {
+  margin: 2.8em 0 0.9em;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.6rem);
+  line-height: 1.3;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.post-body h3 {
+  margin: 2.2em 0 0.7em;
+  font-size: 1.18rem;
+  line-height: 1.4;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.post-body h4 {
+  margin: 1.8em 0 0.6em;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.post-body ul,
+.post-body ol {
+  margin: 0 0 1.7em;
+  padding-left: 1.45em;
+}
+.post-body li {
+  margin: 0 0 0.65em;
+  padding-left: 0.25em;
+  line-height: 1.75;
+}
+.post-body li::marker { color: var(--accent); }
+.post-body li > p { margin: 0 0 0.65em; }
+.post-body li > ul,
+.post-body li > ol { margin: 0.6em 0 0.3em; }
+
+.post-body strong { color: #ffffff; }
+.post-body em { color: inherit; }
+
+.post-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  overflow-wrap: anywhere;
+}
+.post-body a:hover { color: #ffffff; }
+
+.post-body hr {
+  margin: 2.6em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Bloques de código / prompts: se parten en varias líneas, nunca hacen scroll lateral */
+.post-body pre {
+  max-width: 100%;
+  margin: 1.8em 0 2em;
+  padding: 16px 18px;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #e6edf6;
+  background: var(--code-bg);
+  border: 1px solid #1f2d44;
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+  overflow-x: auto;           /* solo actuaría si algo no se pudiera partir */
+}
+.post-body pre code {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+.post-body code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.post-body :not(pre) > code {
+  padding: 0.12em 0.4em;
+  color: #f1f5f9;
+  background: rgba(56, 189, 248, 0.13);
+  border-radius: 5px;
+}
+
+.post-body blockquote {
+  margin: 2em 0;
+  padding: 16px 20px;
+  color: #fde9b8;
+  background: rgba(245, 158, 11, 0.09);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+}
+.post-body blockquote p { margin: 0 0 0.8em; color: inherit; }
+.post-body blockquote > :last-child { margin-bottom: 0; }
+
+/* Tablas: columnas que se ajustan al ancho disponible, sin scroll lateral */
+.post-body table {
+  width: 100%;
+  margin: 1.8em 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.post-body th,
+.post-body td {
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.post-body th { color: var(--text); background: var(--surface-2); }
+
+.post-body img { height: auto; border-radius: 10px; }
+
+/* ---------- Llamada a la acción (Manual Pro) ---------- */
+.cta-box {
+  margin: 3rem 0 8px;
+  padding: 26px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #172542 0%, #0f172a 100%);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+}
+.cta-box h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  line-height: 1.3;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+.cta-box p {
+  max-width: 55ch;
+  margin: 0 auto 18px;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.cta-btn {
+  display: inline-block;
+  max-width: 100%;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
+  color: #042f1e;
+  background: var(--success);
+  border-radius: 10px;
+}
+.cta-btn:hover { filter: brightness(1.08); }
+
+/* ---------- Publicidad (misma presentación que antes; no se toca el anuncio) ---------- */
+.ad-inline { margin: 22px 0; text-align: center; }
+.ad-label {
+  margin-bottom: 4px;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0.55;
+}
+#banner-cpm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 728px;
+  height: 90px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: rgba(19, 28, 46, 0.5);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+
+/* ---------- Artículos relacionados ---------- */
+.related-box {
+  margin-bottom: 24px;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.related-box h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: var(--accent);
+}
+.related-box ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.related-box a {
+  display: block;
+  padding: 7px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.related-box a:hover { color: var(--accent); }
+
+/* ---------- Índice del blog ---------- */
+.hero { margin: 6px 0 34px; text-align: center; }
+.hero h1 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 1.2rem + 2.6vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.hero p {
+  max-width: 60ch;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+.post-item {
+  position: relative;          /* permite que toda la tarjeta sea pulsable */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.post-item:hover,
+.post-item:focus-within { border-color: var(--accent); }
+.post-item:hover { transform: translateY(-3px); }
+.post-meta {
+  margin-bottom: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent-soft);
+}
+.post-item h2 {
+  margin: 0 0 10px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.post-item h2 a { color: var(--text); text-decoration: none; }
+.post-item h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.post-item h2 a:hover { color: var(--accent); }
+.post-item p {
+  flex-grow: 1;
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.read-more {
+  align-self: flex-start;
+  padding: 6px 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-decoration: none;
+}
+.read-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Pie ---------- */
+footer.wrap {
+  margin-top: auto;
+  padding: 26px 18px 34px;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+footer.wrap p { margin: 0; }
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+
+/* Tablet / móvil grande */
+@media (max-width: 700px) {
+  article.post-card { padding: 30px 24px 28px; border-radius: 16px; }
+  .portada { margin-bottom: 28px; }
+  .post-body pre { padding: 14px 15px; font-size: 0.86rem; }
+  .post-body table { font-size: 0.9rem; }
+}
+
+/* Móvil (320 – 480 px): barra apilada, tarjeta más ancha y botones cómodos para el dedo */
+@media (max-width: 560px) {
+  .bar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .brand-group { flex-direction: row; }
+  .brand-group .brand { flex: 1 0 100%; }
+  .brand-group .btn-back { flex: 1 1 auto; justify-content: center; }
+  .bar > .btn-top-courses { justify-content: center; min-height: 42px; }
+
+  .bar-actions { justify-content: stretch; }
+  .bar-actions .btn-back { flex: 1 1 auto; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .wrap { padding: 0 12px; }
+  footer.wrap { padding-left: 12px; padding-right: 12px; }
+  article.post-card { padding: 24px 16px 24px; border-radius: 14px; }
+  .meta-row { gap: 6px 12px; font-size: 0.82rem; }
+  .post-body { font-size: 1.0625rem; }
+  .post-body h2 { margin-top: 2.5em; }
+  .post-body pre { margin-left: 0; margin-right: 0; padding: 13px 13px; font-size: 0.84rem; line-height: 1.6; }
+  .post-body table { font-size: 0.85rem; }
+  .post-body th, .post-body td { padding: 7px 7px; }
+  .cta-box { padding: 20px 16px; }
+  .cta-box h3 { font-size: 1.25rem; }
+  .cta-btn { display: block; padding: 14px 16px; }
+  .related-box { padding: 16px 16px; }
+  .post-item { padding: 20px 18px; }
+}
+
+/* Escritorio amplio: algo más de aire y tipografía de lectura ligeramente mayor */
+@media (min-width: 1100px) {
+  .wrap { max-width: 840px; }
+  .wrap-wide { max-width: 1040px; }
+  article.post-card { padding: 48px 48px 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-item { transition: none; }
+  .post-item:hover { transform: none; }
+}

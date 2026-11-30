@@ -4,36 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090d16">
   <title>Blog de Ingeniería de Prompts e IA Práctica | MejorPrompts.es</title>
   <meta name="description" content="Guías prácticas, plantillas y trucos reales para escribir mejores prompts en ChatGPT, DeepSeek, Claude y Gemini.">
+  <link rel="canonical" href="https://mejorprompts.es/blog/index.html">
+  <meta property="og:title" content="Blog de Ingeniería de Prompts e IA Práctica | MejorPrompts.es">
+  <meta property="og:description" content="Guías prácticas, plantillas y trucos reales para escribir mejores prompts en ChatGPT, DeepSeek, Claude y Gemini.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mejorprompts.es/blog/index.html">
+  <meta property="og:locale" content="es_ES">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
-  <style>
-    :root { --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155; --accent: #38bdf8; --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; --serif: ui-serif, Georgia, serif; --sans: system-ui, sans-serif; }
-    body { margin: 0; font-family: var(--sans); background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 55%); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    .wrap { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 18px; }
-    .bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 28px; }
-    .brand { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; color: var(--text); text-decoration: none; }
-    .brand span { color: var(--accent); }
-    .btn-back { background: var(--surface-2); color: var(--muted); font-size: 0.85rem; font-weight: 700; padding: 8px 14px; border-radius: 8px; text-decoration: none; border: 1px solid var(--border); }
-    .hero { text-align: center; margin-bottom: 34px; }
-    .hero h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 10px; }
-    .hero p { color: var(--muted); max-width: 60ch; margin: 0 auto; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 40px; }
-    .post-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; transition: transform .2s, border-color .2s; }
-    .post-item:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .post-meta { font-size: 0.78rem; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
-    .post-item h2 { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 10px; line-height: 1.3; }
-    .post-item h2 a { color: var(--text); text-decoration: none; }
-    .post-item p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; flex-grow: 1; margin: 0 0 16px; }
-    .read-more { color: var(--gold); font-weight: 800; text-decoration: none; font-size: 0.88rem; }
-    footer { margin-top: auto; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.07); color: var(--muted); font-size: 0.8rem; text-align: center; }
-  </style>
+  <link rel="stylesheet" href="blog.css">
 </head>
 <body>
-  <div class="wrap">
+  <div class="wrap wrap-wide">
     <nav class="bar">
       <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
-      <div style="display:flex;gap:10px;">
+      <div class="bar-actions">
         <a href="/index.html" class="btn-back">← Inicio</a>
         <a href="/generador.html" class="btn-back">✨ Generador IA</a>
       </div>
@@ -45,13 +32,14 @@
     <section class="grid">
       
     <article class="post-item">
-      <div class="post-meta"><span>Prompts Avanzados</span> · <span>2026-11-30</span></div>
+      <div class="post-meta"><span>Prompts Avanzados</span> · <time datetime="2026-11-30">30 de noviembre de 2026</time></div>
       <h2><a href="/blog/formula-rol-contexto-tarea-formato-guia-de-prompts-profesionales.html">Fórmula Rol + Contexto + Tarea + Formato: guía de prompts profesionales</a></h2>
       <p>Aprende a estructurar prompts profesionales con la fórmula Rol + Contexto + Tarea + Formato. Ejemplos listos para copiar y errores que debes evitar.</p>
       <a href="/blog/formula-rol-contexto-tarea-formato-guia-de-prompts-profesionales.html" class="read-more">Leer guía completa →</a>
     </article>
     </section>
   </div>
-  <footer class="wrap"><p>© 2026 MejorPrompts.es</p></footer>
+  <footer class="wrap wrap-wide"><p>© <span id="year">2026</span> MejorPrompts.es</p></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

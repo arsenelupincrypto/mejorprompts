@@ -1,0 +1,112 @@
+/* =====================================================================
+   MejorPrompts.es · AJUSTES de lectura y móvil (páginas de herramientas)
+   ---------------------------------------------------------------------
+   Capa ADITIVA que se carga DESPUÉS del <style> de cada página. No cambia
+   colores, marca, textos, enlaces (Payhip, Ko-fi…), anuncios ni lógica:
+   solo corrige desbordes, legibilidad en textos largos y tamaños táctiles.
+   Si algún día hay que revertirla, basta con quitar el <link> o este archivo
+   y cada página vuelve exactamente a como estaba.
+   ===================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img { max-width: 100%; }
+textarea { max-width: 100%; }
+
+/* ---------------------------------------------------------------------
+   1. Barra superior: nunca debe ensanchar la página (gracias.html a 320 px)
+   --------------------------------------------------------------------- */
+.bar { min-width: 0; }
+.bar-actions { flex-wrap: wrap; min-width: 0; }
+
+/* ---------------------------------------------------------------------
+   2. Resultados generados por la IA: URLs, hashtags o palabras larguísimas
+      se parten en varias líneas en lugar de crear scroll lateral en la caja
+   --------------------------------------------------------------------- */
+.output-text,
+.output-box,
+.result-text,
+.result-card,
+.result-box {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------------
+   3. Textos largos (Aviso legal, privacidad, cookies…): columna de ~68
+      caracteres, interlineado 1,75 y un gris más claro (10:1 de contraste)
+   --------------------------------------------------------------------- */
+.legal-panel {
+  max-width: 68ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.legal-panel p,
+.legal-panel li {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
+.legal-panel p { margin-bottom: 1rem; }
+.legal-panel li { margin-bottom: 0.45rem; }
+.legal-panel h2 { margin-bottom: 1.1rem; line-height: 1.3; }
+.legal-panel h3 { margin-top: 1.9rem; margin-bottom: 0.6rem; line-height: 1.4; }
+.legal-panel .info-box p { color: var(--text); }
+.legal-panel a { overflow-wrap: anywhere; }
+
+/* Cajas informativas de afiliados / gracias: 13 px era demasiado pequeño */
+.step-box p { font-size: 0.9rem; line-height: 1.6; }
+.terms-box { line-height: 1.65; }
+
+/* ---------------------------------------------------------------------
+   4. Móvil y tablet: comodidad táctil
+   --------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  /* iOS Safari amplía la página al enfocar un campo con fuente < 16 px (y desplaza la vista).
+     Con 16 px no hay zoom. Va con !important porque algunos campos llevan estilo en línea. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="hidden"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Objetivos táctiles de ~36-40 px (antes 15-30 px) */
+  .lang-btn { min-height: 36px; min-width: 42px; }
+  .btn-back { display: inline-flex; align-items: center; min-height: 36px; }
+  .chip, button.chip, .edit-chip, .legal-tab { min-height: 38px; }
+  .cookie-btn-accept,
+  .cookie-btn-reject { min-height: 40px; }
+  .btn-copy-small, #captcha-btn { min-height: 38px; }
+  a.brand { padding-top: 6px; padding-bottom: 6px; }
+  a[href="/blog/"] { min-height: 36px; }   /* botón "Blog" que añade config.js */
+
+  /* Enlaces del pie (Aviso legal · Apoyar · Afiliados · Contacto) */
+  footer a { display: inline-block; padding: 9px 6px; }
+  footer p { line-height: 1.4; }
+}
+
+@media (max-width: 480px) {
+  /* Selectores del generador: con texto de 16 px, dos por fila cortaban las opciones
+     ("ChatGPT (Tod…"); en una columna se lee la opción elegida completa. */
+  .studio-grid { grid-template-columns: 1fr; }
+
+  .legal-card { padding: 26px 16px; }
+  .legal-panel h2 { font-size: 1.35rem; }
+}
+
+/* ---------------------------------------------------------------------
+   5. Comodidad visual: respeta "reducir movimiento" del sistema
+      (los badges de la portada pulsan sin parar; a quien lo pide se le quita)
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
