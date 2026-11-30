@@ -19,19 +19,22 @@
     <nav class="bar">
       <div class="brand-group">
         <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
-        <a href="/blog/index.html" class="btn-back">← Todos los artículos</a>
-        <a href="/index.html#herramientas" class="btn-back">🛠️ Herramientas</a>
-        <a href="/generador.html" class="btn-back">✨ Generador IA</a>
+        <a href="/blog/index.html" class="btn-back" data-es="← Todos los artículos" data-en="← All articles">← Todos los artículos</a>
+        <a href="/index.html#herramientas" class="btn-back" data-es="🛠️ Herramientas" data-en="🛠️ Tools">🛠️ Herramientas</a>
+        <a href="/generador.html" class="btn-back" data-es="✨ Generador IA" data-en="✨ AI Generator">✨ Generador IA</a>
       </div>
-      <a href="/generador.html#monetizacion" class="btn-top-courses">⭐ Manual Pro (9€)</a>
+      <div class="bar-actions">
+        <div class="lang" role="group" aria-label="Idioma / Language"><button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button><button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a href="/generador.html#monetizacion" class="btn-top-courses">⭐ Manual Pro (9€)</a>
+      </div>
     </nav>
 
     <main>
       <article class="post-card">
         <div class="meta-row">
           <span class="cat-pill">Prompts Avanzados</span>
-          <span>📅 <time datetime="2026-11-30">30 de noviembre de 2026</time></span>
-          <span>⏱️ Lectura: 5 min</span>
+          <span>📅 <time datetime="2026-11-30" data-es="30 de noviembre de 2026" data-en="November 30, 2026">30 de noviembre de 2026</time></span>
+          <span data-es="⏱️ Lectura: 5 min" data-en="⏱️ Reading: 5 min">⏱️ Lectura: 5 min</span>
         </div>
         <h1>Fórmula Rol + Contexto + Tarea + Formato: guía de prompts profesionales</h1>
         <svg class="portada" viewBox="0 0 800 348" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -56,7 +59,7 @@
     <rect x="44" y="266" width="210" height="4" rx="2" fill="url(#mpAcento)"/>
     <text x="44" y="314" fill="#f59e0b" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="700">⚡ ROL + CONTEXTO + TAREA + FORMATO</text>
   </svg>
-        <div class="post-body">
+        <div class="post-body" lang="es">
           <p>Escribir un prompt no es lanzar una pregunta al aire y cruzar los dedos. Es dar instrucciones precisas a un colaborador nuevo: cuanto mejor expliques quién eres, qué necesitas y cómo lo quieres, mejor será el resultado. La fórmula <strong>Rol + Contexto + Tarea + Formato</strong> no es un truco de gurús; es la diferencia entre recibir un texto genérico y obtener un borrador que puedes usar casi tal cual. Si llevas tiempo peleándote con respuestas vagas o demasiado largas, este artículo te va a ahorrar muchas iteraciones.</p>
 
 <h2>Qué es la fórmula Rol + Contexto + Tarea + Formato y por qué funciona</h2>
@@ -138,14 +141,14 @@ Formato: Devuelve el texto en Markdown con estos apartados: Sobre nosotros, Qué
         </div>
 
         <div class="cta-box">
-          <h3>⭐ Domina la IA en 20 minutos con el Manual Pro</h3>
-          <p>Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude.</p>
-          <a href="/generador.html#monetizacion" class="cta-btn">Descargar Manual Definitivo (9€) →</a>
+          <h3 data-es="⭐ Domina la IA en 20 minutos con el Manual Pro" data-en="⭐ Master AI in 20 minutes with the Pro Manual">⭐ Domina la IA en 20 minutos con el Manual Pro</h3>
+          <p data-es="Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude." data-en="Get the universal template (Role + Context + Task + Format) and 10 super-prompts ready to copy and paste into ChatGPT, DeepSeek and Claude.">Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude.</p>
+          <a href="/generador.html#monetizacion" class="cta-btn" data-es="Descargar Manual Definitivo (9€) →" data-en="Download the Definitive Manual (9€) →">Descargar Manual Definitivo (9€) →</a>
         </div>
       </article>
 
       <div class="ad-inline">
-        <div class="ad-label">Publicidad</div>
+        <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
         <div id="banner-cpm">
           <script type="text/javascript">atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
           <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
@@ -156,8 +159,9 @@ Formato: Devuelve el texto en Markdown con estos apartados: Sobre nosotros, Qué
     </main>
   </div>
   <footer class="wrap">
-    <p>© <span id="year">2026</span> MejorPrompts.es — Herramientas gratuitas y guías prácticas de Inteligencia Artificial.</p>
+    <p>© <span id="year">2026</span> MejorPrompts.es — <span data-es="Herramientas gratuitas y guías prácticas de Inteligencia Artificial." data-en="Free tools and practical guides on Artificial Intelligence.">Herramientas gratuitas y guías prácticas de Inteligencia Artificial.</span></p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/idiomas.js"></script>
 </body>
 </html>

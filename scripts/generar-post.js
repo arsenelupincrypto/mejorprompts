@@ -276,6 +276,20 @@ function formatearFecha(iso) {
   }
 }
 
+// Misma fecha en inglés, para el selector ES/EN de la interfaz
+function formatearFechaEn(iso) {
+  const d = new Date(`${iso}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) return String(iso || '');
+  try {
+    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  } catch (e) {
+    return String(iso);
+  }
+}
+
+// Selector de idioma (mismas clases que el resto de la web; lo gestiona /idiomas.js)
+const SELECTOR_IDIOMA = `<div class="lang" role="group" aria-label="Idioma / Language"><button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button><button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button></div>`;
+
 // ============================================================
 // LIMPIEZA Y SANEADO DEL HTML GENERADO POR LA IA
 // ============================================================
@@ -693,35 +707,38 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
     <nav class="bar">
       <div class="brand-group">
         <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
-        <a href="/blog/index.html" class="btn-back">← Todos los artículos</a>
-        <a href="/index.html#herramientas" class="btn-back">🛠️ Herramientas</a>
-        <a href="/generador.html" class="btn-back">✨ Generador IA</a>
+        <a href="/blog/index.html" class="btn-back" data-es="← Todos los artículos" data-en="← All articles">← Todos los artículos</a>
+        <a href="/index.html#herramientas" class="btn-back" data-es="🛠️ Herramientas" data-en="🛠️ Tools">🛠️ Herramientas</a>
+        <a href="/generador.html" class="btn-back" data-es="✨ Generador IA" data-en="✨ AI Generator">✨ Generador IA</a>
       </div>
-      <a href="/generador.html#monetizacion" class="btn-top-courses">⭐ Manual Pro (9€)</a>
+      <div class="bar-actions">
+        ${SELECTOR_IDIOMA}
+        <a href="/generador.html#monetizacion" class="btn-top-courses">⭐ Manual Pro (9€)</a>
+      </div>
     </nav>
 
     <main>
       <article class="post-card">
         <div class="meta-row">
           <span class="cat-pill">${categoriaSegura}</span>
-          <span>📅 <time datetime="${fechaSegura}">${escaparHTML(formatearFecha(fecha))}</time></span>
-          <span>⏱️ Lectura: ${minutos} min</span>
+          <span>📅 <time datetime="${fechaSegura}" data-es="${escaparHTML(formatearFecha(fecha))}" data-en="${escaparHTML(formatearFechaEn(fecha))}">${escaparHTML(formatearFecha(fecha))}</time></span>
+          <span data-es="⏱️ Lectura: ${minutos} min" data-en="⏱️ Reading: ${minutos} min">⏱️ Lectura: ${minutos} min</span>
         </div>
         <h1>${tituloSeguro}</h1>
         ${svgPortada}
-        <div class="post-body">
+        <div class="post-body" lang="es">
           ${cuerpoLimpio}
         </div>
 
         <div class="cta-box">
-          <h3>⭐ Domina la IA en 20 minutos con el Manual Pro</h3>
-          <p>Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude.</p>
-          <a href="/generador.html#monetizacion" class="cta-btn">Descargar Manual Definitivo (9€) →</a>
+          <h3 data-es="⭐ Domina la IA en 20 minutos con el Manual Pro" data-en="⭐ Master AI in 20 minutes with the Pro Manual">⭐ Domina la IA en 20 minutos con el Manual Pro</h3>
+          <p data-es="Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude." data-en="Get the universal template (Role + Context + Task + Format) and 10 super-prompts ready to copy and paste into ChatGPT, DeepSeek and Claude.">Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude.</p>
+          <a href="/generador.html#monetizacion" class="cta-btn" data-es="Descargar Manual Definitivo (9€) →" data-en="Download the Definitive Manual (9€) →">Descargar Manual Definitivo (9€) →</a>
         </div>
       </article>
 
       <div class="ad-inline">
-        <div class="ad-label">Publicidad</div>
+        <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
         <div id="banner-cpm">
           <script type="text/javascript">atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
           <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
@@ -732,9 +749,10 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
     </main>
   </div>
   <footer class="wrap">
-    <p>© <span id="year">2026</span> MejorPrompts.es — Herramientas gratuitas y guías prácticas de Inteligencia Artificial.</p>
+    <p>© <span id="year">2026</span> MejorPrompts.es — <span data-es="Herramientas gratuitas y guías prácticas de Inteligencia Artificial." data-en="Free tools and practical guides on Artificial Intelligence.">Herramientas gratuitas y guías prácticas de Inteligencia Artificial.</span></p>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/idiomas.js"></script>
 </body>
 </html>`;
 }
@@ -749,10 +767,10 @@ function actualizarIndiceBlog(posts) {
       const enlace = `/blog/${escaparHTML(p.slug)}.html`;
       return `
     <article class="post-item">
-      <div class="post-meta"><span>${escaparHTML(limpiarTextoPlano(p.categoria) || 'Guía de Prompts')}</span> · <time datetime="${escaparHTML(p.fecha)}">${escaparHTML(formatearFecha(p.fecha))}</time></div>
+      <div class="post-meta"><span>${escaparHTML(limpiarTextoPlano(p.categoria) || 'Guía de Prompts')}</span><time datetime="${escaparHTML(p.fecha)}" data-es="${escaparHTML(formatearFecha(p.fecha))}" data-en="${escaparHTML(formatearFechaEn(p.fecha))}">${escaparHTML(formatearFecha(p.fecha))}</time></div>
       <h2><a href="${enlace}">${escaparHTML(limpiarTextoPlano(p.titulo))}</a></h2>
       <p>${escaparHTML(limpiarTextoPlano(p.meta_description))}</p>
-      <a href="${enlace}" class="read-more">Leer guía completa →</a>
+      <a href="${enlace}" class="read-more" data-es="Leer guía completa →" data-en="Read the full guide →">Leer guía completa →</a>
     </article>`;
     })
     .join('\n');
@@ -783,14 +801,15 @@ function actualizarIndiceBlog(posts) {
     <nav class="bar">
       <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
       <div class="bar-actions">
-        <a href="/index.html" class="btn-back">← Inicio</a>
-        <a href="/index.html#herramientas" class="btn-back">🛠️ Herramientas</a>
-        <a href="/generador.html" class="btn-back">✨ Generador IA</a>
+        <a href="/index.html" class="btn-back" data-es="← Inicio" data-en="← Home">← Inicio</a>
+        <a href="/index.html#herramientas" class="btn-back" data-es="🛠️ Herramientas" data-en="🛠️ Tools">🛠️ Herramientas</a>
+        <a href="/generador.html" class="btn-back" data-es="✨ Generador IA" data-en="✨ AI Generator">✨ Generador IA</a>
+        ${SELECTOR_IDIOMA}
       </div>
     </nav>
     <div class="hero">
-      <h1>Guías y Estrategias de Prompts IA</h1>
-      <p>Aprende a sacar el máximo rendimiento a ChatGPT, DeepSeek, Claude y Gemini con ejemplos reales listos para copiar y pegar.</p>
+      <h1 data-es="Guías y Estrategias de Prompts IA" data-en="AI Prompt Guides &amp; Strategies">Guías y Estrategias de Prompts IA</h1>
+      <p data-es="Aprende a sacar el máximo rendimiento a ChatGPT, DeepSeek, Claude y Gemini con ejemplos reales listos para copiar y pegar." data-en="Learn to get the most out of ChatGPT, DeepSeek, Claude and Gemini with real examples ready to copy and paste.">Aprende a sacar el máximo rendimiento a ChatGPT, DeepSeek, Claude y Gemini con ejemplos reales listos para copiar y pegar.</p>
     </div>
     <section class="grid">
       ${tarjetasHTML}
@@ -798,6 +817,7 @@ function actualizarIndiceBlog(posts) {
   </div>
   <footer class="wrap wrap-wide"><p>© <span id="year">2026</span> MejorPrompts.es</p></footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/idiomas.js"></script>
 </body>
 </html>`;
 
@@ -888,7 +908,7 @@ Requisitos obligatorios del contenido_html:
   // Bloque de enlaces internos a artículos anteriores
   const relacionados = postsExistentes.filter(p => p.slug && p.titulo).slice(0, 4);
   const enlacesHTML = relacionados.length > 0
-    ? `<aside class="related-box"><h3>📚 Sigue aprendiendo en MejorPrompts.es</h3><ul>${relacionados.map(r => `<li><a href="/blog/${escaparHTML(r.slug)}.html">→ ${escaparHTML(limpiarTextoPlano(r.titulo))}</a></li>`).join('')}</ul></aside>`
+    ? `<aside class="related-box"><h3 data-es="📚 Sigue aprendiendo en MejorPrompts.es" data-en="📚 Keep learning at MejorPrompts.es">📚 Sigue aprendiendo en MejorPrompts.es</h3><ul>${relacionados.map(r => `<li><a href="/blog/${escaparHTML(r.slug)}.html">→ ${escaparHTML(limpiarTextoPlano(r.titulo))}</a></li>`).join('')}</ul></aside>`
     : '';
 
   const htmlFinal = construirHTMLArticulo(resultado, fecha, enlacesHTML);
