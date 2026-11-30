@@ -2,8 +2,8 @@ name: AutoPost Blog 13 Capas
 
 on:
   schedule:
-    # Publica automáticamente 2 veces a la semana (lunes y jueves a las 10:00 hora España)
-    - cron: '0 9 * * 1,4'
+    # Publica automáticamente 2 veces al día (10:00 y 18:00 hora España)
+    - cron: '0 9,17 * * *'
   workflow_dispatch: # Botón manual para lanzar un post cuando quieras
 
 permissions:
