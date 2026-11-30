@@ -154,8 +154,27 @@ function generarSlug(titulo) {
     .slice(0, 65);
 }
 
+function cortarTituloSVG(texto, maxLen = 42) {
+  if (!texto) return '';
+  if (texto.length <= maxLen) return texto;
+  const trozo = texto.slice(0, maxLen);
+  const ultimoEspacio = trozo.lastIndexOf(' ');
+  return (ultimoEspacio > 15 ? trozo.slice(0, ultimoEspacio) : trozo).trim() + '…';
+}
+
+function escaparXML(texto) {
+  return String(texto || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 // Portada SVG única y ligera para cada artículo
 function generarSVGPortada(categoria, tituloCorto) {
+  const catSegura = escaparXML((categoria || 'Ingeniería de Prompts').toUpperCase());
+  const tituloSVG = escaparXML(cortarTituloSVG(tituloCorto, 42));
+
   return `<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;border-radius:12px;border:1px solid #334155;margin-bottom:24px;display:block;">
     <defs>
       <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -172,8 +191,8 @@ function generarSVGPortada(categoria, tituloCorto) {
     <circle cx="700" cy="60" r="140" fill="#38bdf8" fill-opacity="0.07"/>
     <circle cx="110" cy="270" r="110" fill="#f59e0b" fill-opacity="0.06"/>
     <rect x="44" y="42" width="190" height="30" rx="15" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
-    <text x="139" y="62" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">${categoria.toUpperCase()}</text>
-    <text x="44" y="130" fill="#f8fafc" font-family="Georgia,serif" font-size="30" font-weight="700">${tituloCorto.slice(0, 42)}</text>
+    <text x="139" y="62" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="13" font-weight="700" text-anchor="middle">${catSegura}</text>
+    <text x="44" y="130" fill="#f8fafc" font-family="Georgia,serif" font-size="30" font-weight="700">${tituloSVG}</text>
     <text x="44" y="170" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="18">Guía práctica paso a paso · MejorPrompts.es</text>
     <rect x="44" y="215" width="220" height="4" rx="2" fill="url(#accentGrad)"/>
     <text x="44" y="268" fill="#f59e0b" font-family="monospace" font-size="14" font-weight="700">⚡ ROL + CONTEXTO + TAREA + FORMATO</text>
@@ -219,15 +238,15 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
     .meta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
     .cat-pill { background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4); padding: 3px 10px; border-radius: 999px; font-weight: 700; }
     h1 { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 2.35rem); line-height: 1.2; margin: 0 0 20px; color: var(--text); }
-    .post-body h2 { font-family: var(--serif); font-size: 1.45rem; color: var(--accent); margin: 32px 0 12px; }
-    .post-body h3 { font-size: 1.15rem; color: var(--text); margin: 24px 0 8px; }
-    .post-body p { margin: 0 0 16px; color: #e2e8f0; font-size: 1.02rem; }
-    .post-body ul, .post-body ol { margin: 0 0 18px; padding-left: 22px; color: #e2e8f0; }
-    .post-body li { margin-bottom: 8px; }
+    .post-body h2 { font-family: var(--serif); font-size: 1.45rem; color: var(--accent); margin: 36px 0 14px; }
+    .post-body h3 { font-size: 1.15rem; color: var(--text); margin: 26px 0 10px; }
+    .post-body p { margin: 0 0 18px; color: #e2e8f0; font-size: 1.02rem; }
+    .post-body ul, .post-body ol { margin: 0 0 20px; padding-left: 22px; color: #e2e8f0; }
+    .post-body li { margin-bottom: 10px; }
     .post-body strong { color: #ffffff; }
     .post-body a { color: var(--accent); text-decoration: underline; }
-    .post-body pre { background: #050811; border: 1px solid var(--accent); border-radius: 10px; padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.88rem; color: #f8fafc; line-height: 1.55; margin: 18px 0; }
-    .post-body blockquote { border-left: 3px solid var(--gold); background: rgba(245, 158, 11, 0.08); margin: 20px 0; padding: 14px 18px; border-radius: 0 10px 10px 0; color: #fef3c7; }
+    .post-body pre { background: #050811; border: 1px solid var(--accent); border-radius: 10px; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 0.88rem; color: #f8fafc; line-height: 1.6; margin: 20px 0; }
+    .post-body blockquote { border-left: 3px solid var(--gold); background: rgba(245, 158, 11, 0.08); margin: 22px 0; padding: 14px 18px; border-radius: 0 10px 10px 0; color: #fef3c7; }
 
     .cta-box { background: linear-gradient(135deg, #172542 0%, #0f172a 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 24px; margin: 30px 0; text-align: center; }
     .cta-box h3 { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; color: var(--gold); }
@@ -358,7 +377,8 @@ function actualizarIndiceBlog(posts) {
       ${tarjetasHTML}
     </section>
   </div>
-  <footer class="wrap"><p>© 2026 MejorPrompts.es</p></footer>
+  <footer class="wrap"><p>© <span id="year">2026</span> MejorPrompts.es</p></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>`;
 
