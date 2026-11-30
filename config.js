@@ -5,6 +5,12 @@ window.APP_CONFIG = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  // 1. Sustituye cualquier enlace antiguo de Lemon Squeezy por Payhip en toda la página
+  document.querySelectorAll('a[href*="lemonsqueezy.com"]').forEach(link => {
+    link.href = window.APP_CONFIG.PRODUCT_URL;
+  });
+
+  // 2. Añade el botón Blog arriba sin duplicarlo
   if (window.location.pathname.startsWith("/blog") || document.querySelector('a[href*="/blog"]')) return;
 
   const headerContainer = document.querySelector("header .header-actions, header nav, header > div:last-child, header");
