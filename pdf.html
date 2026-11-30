@@ -53,9 +53,11 @@
         .btn-copy { width: 100%; background: var(--success); color: #042f1e; border: 0; padding: 14px; border-radius: 8px; font-weight: 800; cursor: pointer; transition: filter .15s; }
         .btn-copy:hover { filter: brightness(1.1); }
         
+        /* BANNER ADSTERRA RESPONSIVE */
         .ad-inline { margin: 20px 0; text-align: center; }
         .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
-        #banner-cpm { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        #banner-cpm { width: 100%; max-width: 728px; height: 90px; min-height: 90px; max-height: 90px; flex: 0 0 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+        #ad-inner { width: 728px; height: 90px; flex: 0 0 auto; transform-origin: center center; -webkit-transform-origin: center center; will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 
         /* SUPPORT BAR COMPLETA */
         .support-bar { margin: 20px 0 40px; background: rgba(19, 28, 46, 0.6); border: 1px solid var(--border); border-radius: 16px; padding: 26px 20px 20px; text-align: center; }
@@ -119,7 +121,29 @@
         }
 
         footer { margin-top: auto; padding: 20px; text-align: center; color: var(--muted); font-size: 0.8rem; }
-    </style>
+    /* BANNER DE COOKIES MINIMALISTA */
+    #cookie-banner {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
+        background: rgba(15, 23, 42, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.2);
+        padding: 14px 20px; backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+        font-family: system-ui, -apple-system, sans-serif; font-size: 0.88rem; color: #f8fafc;
+        box-shadow: 0 -10px 25px rgba(0,0,0,0.5);
+    }
+    #cookie-banner p { margin: 0; line-height: 1.4; max-width: 700px; }
+    #cookie-banner a { color: #38bdf8; text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-btn-accept {
+        background: #10b981; color: #042f1e; border: 0; padding: 7px 16px;
+        border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: filter .15s;
+    }
+    .cookie-btn-accept:hover { filter: brightness(1.1); }
+    .cookie-btn-reject {
+        background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 7px 14px;
+        border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all .15s;
+    }
+    .cookie-btn-reject:hover { color: #f8fafc; border-color: #64748b; }
+	</style>
 </head>
 <body>
     <div class="wrap">
@@ -170,11 +194,16 @@
                 </div>
             </div>
 
+            <!-- BANNER ADSTERRA RESPONSIVE -->
             <div class="ad-inline">
                 <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
                 <div id="banner-cpm">
-                    <script type="text/javascript">atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
-                    <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                    <div id="ad-inner">
+                        <script type="text/javascript">
+                            atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                        </script>
+                        <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                    </div>
                 </div>
             </div>
 
@@ -182,7 +211,6 @@
                 <div class="support-head">
                     <span class="support-icon">💙</span>
                     <h3 class="support-title" data-es="Esta web es gratis gracias a ti" data-en="This website is free thanks to you">Esta web es gratis gracias a ti</h3>
-                    <!-- CORRECCIÓN DE 3 VÍAS -->
                     <p class="support-desc" data-es="MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:" data-en="MejorPrompts has no paywalls. It is supported by <strong>three income streams</strong> that we explain with total clarity:">MejorPrompts no tiene muros de pago. Se mantiene con <strong>tres vías de ingresos</strong> que te contamos con total claridad:</p>
                 </div>
                 <div class="support-options">
@@ -211,7 +239,14 @@
             </div>
         </main>
     </div>
-    <footer class="wrap"><p>© <span id="year"></span> MejorPrompts.es</p></footer>
+    <footer class="wrap">
+    <p>© <span id="year"></span> MejorPrompts.es | 
+        <a href="legal.html" style="color: var(--muted); text-decoration: none;" data-es="⚖️ Aviso Legal" data-en="⚖️ Legal Notice">⚖️ Aviso Legal</a> | 
+        <a href="https://ko-fi.com/mejorprompts" target="_blank" style="color: var(--gold); text-decoration: none;" data-es="☕ Apoyar el proyecto" data-en="☕ Support the project">☕ Apoyar el proyecto</a> | 
+        <a href="afiliados.html" style="color: var(--accent); text-decoration: none;" data-es="🤝 Afiliados" data-en="🤝 Affiliates">🤝 Afiliados</a> | 
+        <a href="contacto.html" style="color: var(--success); text-decoration: none;" data-es="✉️ Contacto" data-en="✉️ Contact">✉️ Contacto</a>
+    </p>
+</footer>
 
     <!-- MODAL DE ESPERA CON CARRUSEL -->
     <div class="modal-overlay" id="wait-modal">
@@ -222,13 +257,12 @@
             <div class="modal-timer" id="modal-timer">15</div>
 
             <!-- CARRUSEL DE IMÁGENES -->
-            <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="modal-product-link-2" target="_blank" rel="noopener" style="display: block; text-decoration: none; margin-bottom: 15px;">
+            <a href="https://payhip.com/b/S0cUN" id="modal-product-link-2" target="_blank" rel="noopener" style="display: block; text-decoration: none; margin-bottom: 15px;">
                 <div class="modal-carousel">
                     <img src="ebook-portada.webp" class="carousel-img active" alt="Portada Manual">
                     <img src="ebook-interior.webp" class="carousel-img" alt="Interior Manual">
                     <img src="ebook-antes-despues.webp" class="carousel-img" alt="Antes y Después">
                     
-                    <!-- Etiqueta de oferta superpuesta -->
                     <div style="position: absolute; top: 10px; right: 10px; background: var(--gold); color: #000; font-weight: 800; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; z-index: 10; box-shadow: 0 4px 10px rgba(0,0,0,0.5);" data-es="⭐ Manual Pro · 9€" data-en="⭐ Pro Manual · €9">
                         ⭐ Manual Pro · 9€
                     </div>
@@ -243,13 +277,16 @@
         </div>
     </div>
 
-    <script src="/config.js"></script>
+    <!-- RUTAS RELATIVAS PARA MANTENER LA PERSISTENCIA -->
+    <script src="./config.js"></script>
+    <script src="./idiomas.js"></script>
+
     <script>
         // Configurar el Worker de PDF.js
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-        var APP_CONFIG = window.APP_CONFIG || {}; var MODAL_SECONDS = APP_CONFIG.MODAL_SECONDS || 15; 
-        var PRODUCT_URL = APP_CONFIG.PRODUCT_URL || "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42";
+        var APP_CONFIG = window.APP_CONFIG || {}; var MODAL_SECONDS = APP_CONFIG.MODAL_SECONDS || 20; 
+        var PRODUCT_URL = APP_CONFIG.PRODUCT_URL || "https://payhip.com/b/S0cUN";
         
         ['modal-product-link','modal-product-link-2','support-product-link'].forEach(id => { var el = document.getElementById(id); if(el) el.href = PRODUCT_URL; });
         document.getElementById('year').textContent = new Date().getFullYear();
@@ -268,23 +305,21 @@
         var selectedFile = null;
         var currentLang = 'es';
 
-        // FUNCIÓN CAMBIAR IDIOMA
-        function switchLang(lang) {
+        // SINCRONIZAR UI CON IDIOMAS.JS (Limpio, sin bloquear el aria-pressed)
+        function syncPdfUI() {
+            var lang = document.documentElement.lang || 'es';
             currentLang = lang;
-            document.documentElement.lang = lang;
-            
-            document.querySelectorAll('[data-es]').forEach(function (el) { 
-                el.innerHTML = el.getAttribute('data-' + lang); 
-            });
-            
-            document.querySelectorAll('.lang-btn').forEach(function (btn) { 
-                btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false'); 
-            });
         }
 
-        document.querySelectorAll('.lang-btn').forEach(function (btn) { 
-            btn.addEventListener('click', function () { switchLang(btn.getAttribute('data-lang')); }); 
+        // DELEGAR EL CLIC EN EL DOCUMENTO (Para no bloquear a idiomas.js)
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('lang-btn')) {
+                setTimeout(syncPdfUI, 50);
+            }
         });
+        
+        // Ejecutar al cargar la página para pillar el idioma almacenado
+        setTimeout(syncPdfUI, 200);
 
         // UI al seleccionar archivo
         fileInput.addEventListener('change', function(e) {
@@ -344,7 +379,7 @@
                     }
                 }
 
-                // Obtener el formato seleccionado en el idioma actual
+                // Obtener el formato seleccionado (idiomas.js ya habrá traducido el innerHTML del option si corresponde)
                 var formatText = formatEl.options[formatEl.selectedIndex].text;
 
                 // 2. Enviar a IA
@@ -372,7 +407,9 @@
                 }
             } finally {
                 btn.disabled = false; 
-                btn.innerHTML = currentLang === 'en' ? '✨ Extract and Summarize PDF' : '✨ Extraer y Resumir PDF'; 
+                btn.innerHTML = currentLang === 'en' 
+                    ? '<span>✨</span> <span data-es="Extraer y Resumir PDF" data-en="Extract and Summarize PDF">Extract and Summarize PDF</span>' 
+                    : '<span>✨</span> <span data-es="Extraer y Resumir PDF" data-en="Extract and Summarize PDF">Extraer y Resumir PDF</span>'; 
                 resBox.classList.add('visible');
             }
         });
@@ -380,7 +417,14 @@
         btnCopy.addEventListener('click', () => { 
             navigator.clipboard.writeText(outText.textContent); 
             btnCopy.textContent = currentLang === 'en' ? '✓ Copied!' : '✓ ¡Copiado!'; 
-            setTimeout(()=>btnCopy.innerHTML = currentLang === 'en' ? '📋 Copy Summary' : '📋 Copiar Resumen', 2000); 
+            setTimeout(() => {
+                btnCopy.innerHTML = currentLang === 'en' 
+                    ? '📋 Copy Summary' 
+                    : '📋 Copiar Resumen'; 
+                // Restauramos los atributos por si cambia de idioma luego de copiar
+                btnCopy.setAttribute('data-es', '📋 Copiar Resumen');
+                btnCopy.setAttribute('data-en', '📋 Copy Summary');
+            }, 2000); 
         });
 
         // Lógica del carrusel automático en el modal
@@ -396,6 +440,86 @@
                 }
             }, 3000); // Cambia cada 3 segundos
         }
+
+        // ============================================================
+        // CÓDIGO PARA ESCALAR EL BANNER ADSTERRA EN MÓVILES
+        // Altura del contenedor BLOQUEADA a 90px (nunca se aplasta).
+        // Solo se escala el #ad-inner proporcionalmente por ancho.
+        // ============================================================
+        var slot = document.getElementById('banner-cpm'), inner = document.getElementById('ad-inner');
+        function fitAd() { 
+            if (!slot || !inner) return; 
+
+            // 1) Re-bloquear altura a 90px (defensa contra overrides del tema/UA)
+            slot.style.height    = '90px';
+            slot.style.minHeight = '90px';
+            slot.style.maxHeight = '90px';
+
+            // 2) Reset transform para medir el ancho natural real del banner
+            inner.style.transform = 'none';
+
+            var available = slot.clientWidth;
+            if (!available) return; // aún sin layout
+
+            var natural = inner.scrollWidth || inner.offsetWidth || 728;
+            if (natural <= 1) natural = 728; // fallback conocido 728x90
+
+            // 3) Escalar solo hacia abajo, nunca upscale
+            var s = available / natural;
+            if (s > 1) s = 1;
+            if (s < 0.2) s = 0.2; // suelo de seguridad
+
+            inner.style.transform = 'scale(' + s + ')';
+
+            // 4) La ALTURA del contenedor NO se toca. Queda fija en 90px.
+            //    El banner escalado se centra dentro gracias a flex + transform-origin.
+        }
+        window.addEventListener('resize', fitAd); 
+        window.addEventListener('orientationchange', function() { setTimeout(fitAd, 120); });
+        window.addEventListener('load', fitAd);
+        // Adsterra inyecta el iframe async: reintentos para re-encajar cuando llegue
+        [300, 800, 1500, 3000].forEach(function(t) { setTimeout(fitAd, t); });
+        fitAd();
     </script>
+	<!-- BANNER DE COOKIES -->
+<div id="cookie-banner" style="display: none;">
+    <p>
+        <span data-es="Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra" data-en="We use technical and advertising cookies (Adsterra) to improve your experience. You can accept or check our">Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra</span> 
+        <a href="legal.html#cookies" data-es="Política de Cookies" data-en="Cookie Policy">Política de Cookies</a>.
+    </p>
+    <div class="cookie-btns">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept" data-es="Aceptar" data-en="Accept">Aceptar</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject" data-es="Rechazar" data-en="Reject">Rechazar</button>
+    </div>
+</div>
+
+<script>
+    // Lógica sencilla de cookies con soporte bilingüe automático
+    (function() {
+        var banner = document.getElementById('cookie-banner');
+        var consent = localStorage.getItem('mp_cookie_consent_v1');
+        
+        if (!consent) {
+            banner.style.display = 'flex';
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'accepted');
+            banner.style.display = 'none';
+            location.reload(); // Recarga para activar scripts de publicidad si procede
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'rejected');
+            banner.style.display = 'none';
+        });
+
+        // Función global por si quieres añadir un botón en tu aviso legal para cambiar preferencias
+        window.mpLegalReset = function() {
+            localStorage.removeItem('mp_cookie_consent_v1');
+            location.reload();
+        };
+    })();
+</script>
 </body>
 </html>

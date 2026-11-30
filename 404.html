@@ -70,6 +70,29 @@
             color: var(--bg);
             transform: translateY(-2px);
         }
+
+        /* BANNER DE COOKIES MINIMALISTA */
+        #cookie-banner {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
+            background: rgba(15, 23, 42, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 14px 20px; backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+            font-family: system-ui, -apple-system, sans-serif; font-size: 0.88rem; color: #f8fafc;
+            box-shadow: 0 -10px 25px rgba(0,0,0,0.5);
+        }
+        #cookie-banner p { margin: 0; line-height: 1.4; max-width: 700px; }
+        #cookie-banner a { color: #38bdf8; text-decoration: underline; }
+        .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+        .cookie-btn-accept {
+            background: #10b981; color: #042f1e; border: 0; padding: 7px 16px;
+            border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: filter .15s;
+        }
+        .cookie-btn-accept:hover { filter: brightness(1.1); }
+        .cookie-btn-reject {
+            background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 7px 14px;
+            border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all .15s;
+        }
+        .cookie-btn-reject:hover { color: #f8fafc; border-color: #64748b; }
     </style>
 </head>
 <body>
@@ -92,5 +115,44 @@
             <a href="https://mejorprompts.es/emails.html">Redactor de Emails</a>
         </div>
     </div>
+
+    <!-- BANNER DE COOKIES -->
+    <div id="cookie-banner" style="display: none;">
+        <p>
+            <span data-es="Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra" data-en="We use technical and advertising cookies (Adsterra) to improve your experience. You can accept or check our">Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra</span> 
+            <a href="legal.html#cookies" data-es="Política de Cookies" data-en="Cookie Policy">Política de Cookies</a>.
+        </p>
+        <div class="cookie-btns">
+            <button type="button" id="cookie-accept" class="cookie-btn-accept" data-es="Aceptar" data-en="Accept">Aceptar</button>
+            <button type="button" id="cookie-reject" class="cookie-btn-reject" data-es="Rechazar" data-en="Reject">Rechazar</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            var banner = document.getElementById('cookie-banner');
+            var consent = localStorage.getItem('mp_cookie_consent_v1');
+            
+            if (!consent) {
+                banner.style.display = 'flex';
+            }
+
+            document.getElementById('cookie-accept').addEventListener('click', function() {
+                localStorage.setItem('mp_cookie_consent_v1', 'accepted');
+                banner.style.display = 'none';
+                location.reload();
+            });
+
+            document.getElementById('cookie-reject').addEventListener('click', function() {
+                localStorage.setItem('mp_cookie_consent_v1', 'rejected');
+                banner.style.display = 'none';
+            });
+
+            window.mpLegalReset = function() {
+                localStorage.removeItem('mp_cookie_consent_v1');
+                location.reload();
+            };
+        })();
+    </script>
 </body>
 </html>

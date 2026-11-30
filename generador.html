@@ -48,6 +48,22 @@
         .hero h1 { font-family: var(--serif); font-size: clamp(1.6rem, 3.8vw, 2.4rem); line-height: 1.15; margin: 0 auto 6px; }
         .hero p { margin: 0 auto; color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
 
+        /* ============================================================
+           BANNER PUBLICIDAD ADSTERRA — FIX ANTI-APLASTAMIENTO MÓVIL
+           Solo se modifican #banner-cpm, #ad-inner y sus equivalentes
+           inline. El resto del CSS queda intacto.
+           ============================================================ */
+        .ad-inline { margin: 0 0 20px 0; text-align: center; }
+        .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
+        #banner-cpm { width: 100%; max-width: 728px; height: 90px; min-height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: 0 0 90px; }
+        #ad-inner { width: 728px; height: 90px; flex: 0 0 auto; transform-origin: center center; }
+
+        /* Mirrored rules for the inline Adsterra banner (inside the results drawer).
+           These IDs previously had NO CSS at all — this prevents the same
+           mobile crush bug in the second Adsterra slot. */
+        #banner-cpm-inline { width: 100%; max-width: 728px; height: 90px; min-height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: 0 0 90px; }
+        #ad-inner-inline { width: 728px; height: 90px; flex: 0 0 auto; transform-origin: center center; }
+
         .prompt-studio { background: rgba(19, 28, 46, 0.92); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 42px; box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.55); }
         .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg); padding: 5px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; }
         .mode-tab { font: inherit; font-size: 0.9rem; font-weight: 700; padding: 10px 12px; border-radius: 7px; border: 0; background: transparent; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all .15s; }
@@ -123,12 +139,6 @@
 
         .btn-upsell-inline { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color: #090d16; text-decoration: none; padding: 13px 16px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; text-align: center; gap: 6px; }
         .btn-upsell-inline:hover { filter: brightness(1.08); }
-
-        .ad-inline { margin: 16px 0 8px; text-align: center; }
-        .ad-inline .ad-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
-        #banner-cpm-inline { width: 100%; max-width: 728px; height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        #ad-inner-inline { width: 728px; height: 90px; transform-origin: top center; }
-        #ad-inner-inline iframe { display: block; margin: 0 auto; }
 
         .history-section { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,0.08); display: none; }
         .history-section.visible { display: block; }
@@ -206,6 +216,40 @@
 
         footer { margin-top: auto; padding: 30px 0 24px; border-top: 1px solid rgba(255,255,255,0.07); color: var(--muted); font-size: 0.8rem; text-align: center; }
         footer p { margin: 0 auto 6px; max-width: 68ch; }
+		/* BANNER DE COOKIES MINIMALISTA */
+    #cookie-banner {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
+        background: rgba(15, 23, 42, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.2);
+        padding: 14px 20px; backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+        font-family: system-ui, -apple-system, sans-serif; font-size: 0.88rem; color: #f8fafc;
+        box-shadow: 0 -10px 25px rgba(0,0,0,0.5);
+    }
+    #cookie-banner p { margin: 0; line-height: 1.4; max-width: 700px; }
+    #cookie-banner a { color: #38bdf8; text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-btn-accept {
+        background: #10b981; color: #042f1e; border: 0; padding: 7px 16px;
+        border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: filter .15s;
+    }
+    .cookie-btn-accept:hover { filter: brightness(1.1); }
+    .cookie-btn-reject {
+        background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 7px 14px;
+        border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all .15s;
+    }
+    .cookie-btn-reject:hover { color: #f8fafc; border-color: #64748b; }
+	.badge-pulse-glow {
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+.badge-pulse-glow {
+    animation: heartbeat 2.2s infinite ease-in-out;
+}
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+    15% { transform: scale(1.06); box-shadow: 0 0 16px 4px rgba(245, 158, 11, 0.3); }
+    30% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    45% { transform: scale(1.04); box-shadow: 0 0 12px 3px rgba(245, 158, 11, 0.2); }
+}
     </style>
 </head>
 <body>
@@ -233,6 +277,19 @@
             <div class="hero">
                 <h1 data-es="Crea el Prompt Perfecto en Segundos" data-en="Create the Perfect Prompt in Seconds">Crea el Prompt Perfecto en Segundos</h1>
                 <p data-es="Escribe tu idea libremente. La IA detecta la categoría automáticamente y genera la instrucción perfecta." data-en="Type your idea freely. AI auto-detects the category and generates the perfect instruction.">Escribe tu idea libremente. La IA detecta la categoría automáticamente y genera la instrucción perfecta.</p>
+            </div>
+
+            <!-- ADSTERRA: Banner Superior -->
+            <div class="ad-inline">
+                <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+                <div id="banner-cpm">
+                    <div id="ad-inner">
+                        <script type="text/javascript">
+                            atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                        </script>
+                        <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                    </div>
+                </div>
             </div>
 
             <section class="prompt-studio" aria-label="Generador de Prompts">
@@ -410,7 +467,7 @@
 
                     <div class="result-actions">
                         <button type="button" class="btn-copy" id="copy-btn" data-es="📋 Copiar Prompt al Portapapeles" data-en="📋 Copy Prompt to Clipboard">📋 Copiar Prompt al Portapapeles</button>
-                        <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="btn-upsell-inline" target="_blank" rel="noopener noreferrer" class="btn-upsell-inline" data-es="⭐ Descarga el Manual Definitivo de Prompts (9€)" data-en="⭐ Download Ultimate Prompts Manual ($9)">⭐ Descarga el Manual Definitivo de Prompts (9€)</a>
+                        <a href="https://payhip.com/b/S0cUN" id="btn-upsell-inline" target="_blank" rel="noopener noreferrer" class="btn-upsell-inline" data-es="⭐ Descarga el Manual Definitivo de Prompts (9€)" data-en="⭐ Download Ultimate Prompts Manual ($9)">⭐ Descarga el Manual Definitivo de Prompts (9€)</a>
                     </div>
 
                     <div class="ad-inline">
@@ -433,11 +490,11 @@
             </section>
 
             <section id="monetizacion" aria-labelledby="training-heading">
-                <div class="section-head">
-                    <span class="section-badge" data-es="Producto Exclusivo Habiora Store" data-en="Exclusive Habiora Store Product">Producto Exclusivo Habiora Store</span>
-                    <h2 id="training-heading" data-es="El Manual Definitivo de Prompts de IA" data-en="The Ultimate AI Prompts Manual">El Manual Definitivo de Prompts de IA</h2>
-                    <p data-es="Pasa de principiante a experto en 20 minutos con 10 super-prompts universales listos para copiar y pegar." data-en="Go from beginner to expert in 20 minutes with 10 universal super-prompts ready to copy and paste.">Pasa de principiante a experto en 20 minutos con 10 super-prompts universales listos para copiar y pegar.</p>
-                </div>
+				<div class="section-head">
+    <span class="section-badge badge-pulse-glow" style="font-size: 0.82rem; padding: 6px 16px;" data-es="⚡ INGENIERÍA DE IA PRO" data-en="⚡ AI ENGINEERING PRO">⚡ INGENIERÍA DE IA PRO</span>
+    <h2 id="training-heading" data-es="El Manual Definitivo de Prompts de IA" data-en="The Ultimate AI Prompts Manual">El Manual Definitivo de Prompts de IA</h2>
+    <p data-es="Pasa de principiante a experto en 20 minutos con 10 super-prompts universales listos para copiar y pegar." data-en="Go from beginner to expert in 20 minutes with 10 universal super-prompts ready to copy and paste.">Pasa de principiante a experto en 20 minutos con 10 super-prompts universales listos para copiar y pegar.</p>
+</div>
 
                 <div class="plans">
                     <article class="plan">
@@ -445,7 +502,7 @@
                         <h3 class="plan-title">Guía PDF Ultra-Práctica</h3>
                         <div class="price"><span class="amount">9€</span><span class="per" data-es="/pago único" data-en="/one-time payment">/pago único</span></div>
                         <p class="desc" data-es="Aprende la fórmula exacta Rol + Contexto + Tarea + Formato. Incluye plantilla universal y los 10 mejores prompts para marketing, desarrollo web, análisis de datos y creación de contenidos." data-en="Learn the exact formula Role + Context + Task + Format. Includes universal template and top 10 prompts for marketing, web dev, data analysis, and content creation.">Aprende la fórmula exacta Rol + Contexto + Tarea + Formato. Incluye plantilla universal y los 10 mejores prompts para marketing, desarrollo web, análisis de datos y creación de contenidos.</p>
-                        <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="btn-premium" target="_blank" rel="noopener noreferrer" class="btn-price btn-premium" data-es="⭐ Comprar Manual Ahora (9€)" data-en="⭐ Buy Manual Now ($9)">⭐ Comprar Manual Ahora (9€)</a>
+                        <a href="https://payhip.com/b/S0cUN" id="btn-premium" target="_blank" rel="noopener noreferrer" class="btn-price btn-premium" data-es="⭐ Comprar Manual Ahora (9€)" data-en="⭐ Buy Manual Now ($9)">⭐ Comprar Manual Ahora (9€)</a>
                     </article>
                 </div>
             </section>
@@ -493,11 +550,14 @@
         </main>
     </div>
 
-    <footer class="wrap">
-        <p data-es="Esta web utiliza enlaces patrocinados y monetización por tráfico. Todos los derechos reservados." data-en="This site uses sponsored links and traffic monetization. All rights reserved.">Esta web utiliza enlaces patrocinados y monetización por tráfico. Todos los derechos reservados.</p>
-        <p>© <span id="year">2026</span> MejorPrompts.es — Habiora Store</p>
-    </footer>
-
+   <footer class="wrap">
+    <p>© <span id="year"></span> MejorPrompts.es | 
+        <a href="legal.html" style="color: var(--muted); text-decoration: none;" data-es="⚖️ Aviso Legal" data-en="⚖️ Legal Notice">⚖️ Aviso Legal</a> | 
+        <a href="https://ko-fi.com/mejorprompts" target="_blank" style="color: var(--gold); text-decoration: none;" data-es="☕ Apoyar el proyecto" data-en="☕ Support the project">☕ Apoyar el proyecto</a> | 
+        <a href="afiliados.html" style="color: var(--accent); text-decoration: none;" data-es="🤝 Afiliados" data-en="🤝 Affiliates">🤝 Afiliados</a> | 
+        <a href="contacto.html" style="color: var(--success); text-decoration: none;" data-es="✉️ Contacto" data-en="✉️ Contact">✉️ Contacto</a>
+    </p>
+</footer>
     <!-- MODAL DE ESPERA CON CARRUSEL -->
     <div class="modal-overlay" id="wait-modal">
         <div class="modal-box">
@@ -507,7 +567,7 @@
             <div class="modal-timer" id="modal-timer">15</div>
 
             <!-- CARRUSEL DE IMÁGENES -->
-            <a href="https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42" id="modal-product-link-2" target="_blank" rel="noopener" style="display: block; text-decoration: none; margin-bottom: 15px;">
+            <a href="https://payhip.com/b/S0cUN" id="modal-product-link-2" target="_blank" rel="noopener" style="display: block; text-decoration: none; margin-bottom: 15px;">
                 <div class="modal-carousel">
                     <img src="ebook-portada.webp" class="carousel-img active" alt="Portada Manual">
                     <img src="ebook-interior.webp" class="carousel-img" alt="Interior Manual">
@@ -528,8 +588,10 @@
         </div>
     </div>
 
-    <!-- CONFIG GLOBAL -->
-    <script src="/config.js"></script>
+    <!-- CONFIG GLOBAL E IDIOMAS -->
+    <script src="./config.js"></script>
+    <script src="./idiomas.js"></script>
+
     <script>
         // ==========================================
         // CONFIG GLOBAL (leída de /config.js)
@@ -537,7 +599,7 @@
         var APP_CONFIG    = window.APP_CONFIG || {};
         var MODAL_SECONDS = APP_CONFIG.MODAL_SECONDS || 15;
         // ENLACE A FUEGO POR DEFECTO
-        var PRODUCT_URL   = APP_CONFIG.PRODUCT_URL || "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42";
+        var PRODUCT_URL   = APP_CONFIG.PRODUCT_URL || "https://payhip.com/b/S0cUN";
 
         // Rellenar TODOS los enlaces de producto con una sola URL
         ['btn-upsell-inline','btn-premium','modal-product-link','modal-product-link-2'].forEach(function(id){
@@ -793,6 +855,8 @@
             function showDrawerAndDisplay(text) {
                 drawerEl.classList.remove('hidden'); outputEl.textContent = text; charEl.textContent = text.length + ' chars';
                 setTimeout(function () { try { drawerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 80);
+                // Recalculate inline Adsterra banner now that the drawer is visible
+                try { if (typeof fitAdInline === 'function') fitAdInline(); } catch (e) {}
             }
 
             function buildTextPrompt(register) {
@@ -966,17 +1030,34 @@
             }
             function fallbackCopy(text, cb) { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); cb(); } catch (e) {} document.body.removeChild(ta); }
 
-            function switchLang(lang) {
-                if (lang !== 'en' && lang !== 'es') lang = 'es';
-                currentLang = lang; document.documentElement.lang = lang;
-                document.querySelectorAll('[data-es]').forEach(function (el) { el.textContent = el.getAttribute('data-' + lang); });
+            // ==========================================
+            // SINCRONIZACIÓN CON EL NUEVO IDIOMAS.JS
+            // ==========================================
+            function syncGeneradorUI() {
+                var lang = document.documentElement.lang || 'es';
+                currentLang = lang;
                 var pAttr = 'data-' + lang + '-placeholder';
-                [inputEl, vSubjectEl].forEach(function (inp) { if (inp && inp.hasAttribute(pAttr)) { inp.setAttribute('placeholder', inp.getAttribute(pAttr)); } });
-                document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === lang ? 'true' : 'false'); });
-                try { localStorage.setItem('mp_lang', lang); } catch (e) {}
-                updateDetectionAndStrength(); if (!drawerEl.classList.contains('hidden')) { triggerInstantBuild(); }
+                [inputEl, vSubjectEl].forEach(function (inp) {
+                    if (inp && inp.hasAttribute(pAttr)) { inp.setAttribute('placeholder', inp.getAttribute(pAttr)); }
+                });
+                updateDetectionAndStrength();
+                
+                // Regenerar prompt al vuelo si el cajón está abierto
+                if (!drawerEl.classList.contains('hidden')) { 
+                    triggerInstantBuild(); 
+                }
             }
 
+            // Escuchar clics en los botones de idioma para sincronizar al instante
+            document.addEventListener('click', function(e) {
+                if (e.target && e.target.classList.contains('lang-btn')) {
+                    setTimeout(syncGeneradorUI, 50); // Pequeño retardo para que actúe primero idiomas.js
+                }
+            });
+
+            // ==========================================
+            // ASIGNACIÓN DE EVENTOS
+            // ==========================================
             [textModelEl, fwEl, fmtEl, lenEl].forEach(function (el) { el.addEventListener('change', function () { updateDetectionAndStrength(); if (!drawerEl.classList.contains('hidden')) buildTextPrompt(false); }); });
             [vEngineEl, vStyleEl, vLightEl, vShotEl, vRatioEl].forEach(function (el) { el.addEventListener('change', function () { if (!drawerEl.classList.contains('hidden')) buildVisualPrompt(false); }); });
 
@@ -1003,16 +1084,28 @@
                 });
             });
 
-            document.querySelectorAll('.lang-btn').forEach(function (btn) { btn.addEventListener('click', function () { switchLang(btn.getAttribute('data-lang')); }); });
-
-            var slotInline = document.getElementById('banner-cpm-inline'); var innerInline = document.getElementById('ad-inner-inline');
-            function fitAdInline() { if (!slotInline || !innerInline) return; var s = Math.min(1, slotInline.clientWidth / 728); innerInline.style.transform = s < 1 ? 'scale(' + s + ')' : ''; slotInline.style.height = Math.round(90 * s) + 'px'; }
+            // ============================================================
+            // FIX ANTI-APLASTAMIENTO ADSTERRA — INLINE BANNER
+            // Scale proportionally with transform. NEVER change the 90px
+            // container height. Mirrors the top banner fix.
+            // ============================================================
+            var slotInline = document.getElementById('banner-cpm-inline');
+            var innerInline = document.getElementById('ad-inner-inline');
+            function fitAdInline() {
+                if (!slotInline || !innerInline) return;
+                var s = Math.min(1, slotInline.clientWidth / 728);
+                innerInline.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+                slotInline.style.height = '90px';
+            }
             window.addEventListener('resize', fitAdInline);
 
             document.getElementById('year').textContent = new Date().getFullYear();
-            var savedLang = null; try { savedLang = localStorage.getItem('mp_lang'); } catch (e) {}
-            switchLang(savedLang || ((navigator.language || 'es').slice(0, 2) === 'en' ? 'en' : 'es'));
-            renderStats(false); renderHistory(); fitAdInline();
+
+            // INICIALIZACIÓN AL CARGAR LA PÁGINA
+            renderStats(false); 
+            renderHistory(); 
+            fitAdInline();
+            setTimeout(syncGeneradorUI, 200); // Sincronizar tras la lectura de idiomas.js
 
             // LÓGICA DEL CARRUSEL EN EL MODAL
             var carouselImages = document.querySelectorAll('.carousel-img');
@@ -1026,7 +1119,62 @@
                     }
                 }, 3000);
             }
+            
+            // ============================================================
+            // FIX ANTI-APLASTAMIENTO ADSTERRA — TOP BANNER
+            // Scale proportionally with transform. NEVER change the 90px
+            // container height so vertical space is preserved on mobile.
+            // ============================================================
+            var slot = document.getElementById('banner-cpm');
+            var inner = document.getElementById('ad-inner');
+            function fitAd() {
+                if (!slot || !inner) return;
+                var s = Math.min(1, slot.clientWidth / 728);
+                inner.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+                slot.style.height = '90px';
+            }
+            window.addEventListener('resize', fitAd); fitAd();
         })();
     </script>
+	<!-- BANNER DE COOKIES -->
+<div id="cookie-banner" style="display: none;">
+    <p>
+        <span data-es="Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra" data-en="We use technical and advertising cookies (Adsterra) to improve your experience. You can accept or check our">Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra</span> 
+        <a href="legal.html#cookies" data-es="Política de Cookies" data-en="Cookie Policy">Política de Cookies</a>.
+    </p>
+    <div class="cookie-btns">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept" data-es="Aceptar" data-en="Accept">Aceptar</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject" data-es="Rechazar" data-en="Reject">Rechazar</button>
+    </div>
+</div>
+
+<script>
+    // Lógica sencilla de cookies con soporte bilingüe automático
+    (function() {
+        var banner = document.getElementById('cookie-banner');
+        var consent = localStorage.getItem('mp_cookie_consent_v1');
+        
+        if (!consent) {
+            banner.style.display = 'flex';
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'accepted');
+            banner.style.display = 'none';
+            location.reload(); // Recarga para activar scripts de publicidad si procede
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'rejected');
+            banner.style.display = 'none';
+        });
+
+        // Función global por si quieres añadir un botón en tu aviso legal para cambiar preferencias
+        window.mpLegalReset = function() {
+            localStorage.removeItem('mp_cookie_consent_v1');
+            location.reload();
+        };
+    })();
+</script>
 </body>
 </html>

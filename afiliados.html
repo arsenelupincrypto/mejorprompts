@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090d16">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Programa de Afiliados (60% Comisión) | MejorPrompts.es</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155;
+            --accent: #38bdf8; --accent-hover: #7dd3fc; --gold: #f59e0b; --success: #10b981;
+            --text: #f8fafc; --muted: #94a3b8;
+            --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: var(--sans);
+            background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 60%);
+            color: var(--text); line-height: 1.55; min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+        .wrap { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+        /* BARRA SUPERIOR */
+        .bar {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+            padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+            margin-bottom: 32px;
+        }
+        .brand {
+            font-family: var(--serif); font-size: 1.3rem; font-weight: 700;
+            color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px;
+        }
+        .brand span { color: var(--accent); }
+        .bar-actions { display: flex; align-items: center; gap: 12px; }
+        
+        .btn-back {
+            background: var(--surface); color: var(--text); border: 1px solid var(--border);
+            padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+            transition: all .15s;
+        }
+        .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+        .lang { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+        .lang-btn { font: inherit; font-size: 0.78rem; font-weight: 700; min-width: 38px; min-height: 28px; padding: 0 8px; background: transparent; color: var(--muted); border: 0; border-radius: 6px; cursor: pointer; transition: all .15s; }
+        .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+        /* TARJETA PRINCIPAL */
+        .affiliate-card {
+            background: rgba(19, 28, 46, 0.92); border: 1px solid var(--border);
+            border-radius: 20px; padding: 36px 28px; text-align: center;
+            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.6);
+            margin-bottom: 32px; position: relative; overflow: hidden;
+        }
+        .affiliate-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--accent), var(--success));
+        }
+        .icon-star {
+            width: 68px; height: 68px; margin: 0 auto 18px;
+            background: rgba(245, 158, 11, 0.15); border: 2px solid var(--gold);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--gold);
+            box-shadow: 0 0 25px rgba(245, 158, 11, 0.3);
+        }
+        h1 {
+            font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin: 0 0 12px; line-height: 1.15;
+        }
+        .subtitle {
+            color: var(--muted); font-size: 1.02rem; max-width: 58ch; margin: 0 auto 28px;
+        }
+        .subtitle strong { color: var(--text); }
+
+        /* PASOS DE AFILIACIÓN */
+        .steps-grid {
+            display: grid; grid-template-columns: 1fr; gap: 14px;
+            text-align: left; margin-bottom: 30px;
+        }
+        @media (min-width: 680px) {
+            .steps-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .step-box {
+            background: rgba(9, 13, 22, 0.65); border: 1px solid var(--border);
+            border-radius: 12px; padding: 18px;
+        }
+        .step-num {
+            display: inline-block; background: var(--surface-2); color: var(--gold);
+            font-family: var(--mono); font-size: 0.78rem; font-weight: 800;
+            padding: 3px 9px; border-radius: 6px; margin-bottom: 8px;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+        .step-box h3 { font-size: 0.96rem; margin: 0 0 6px; color: var(--text); }
+        .step-box p { font-size: 0.84rem; color: var(--muted); margin: 0; line-height: 1.45; }
+
+        /* CAJA DESTACADA DE CONDICIONES */
+        .terms-box {
+            background: rgba(9, 13, 22, 0.5); border: 1px dashed rgba(56, 189, 248, 0.3);
+            border-radius: 12px; padding: 18px 22px; text-align: left; margin-bottom: 30px;
+            font-size: 0.9rem; color: var(--muted);
+        }
+        .terms-box strong { color: var(--text); }
+        .terms-box ul { margin: 8px 0 0 20px; padding: 0; }
+        .terms-box li { margin-bottom: 4px; }
+
+        /* BOTONERA ROBUSTA */
+        .cta-group {
+            max-width: 480px; margin: 0 auto 20px;
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+            color: #090d16; text-decoration: none;
+            padding: 15px 22px; border-radius: 12px; font-weight: 800; font-size: 1.05rem;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: filter .15s, transform .1s;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+        }
+        .btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+        .note-small {
+            font-size: 0.82rem; color: var(--muted); margin-top: 8px; line-height: 1.4;
+        }
+        .note-small strong { color: var(--accent); }
+
+        footer {
+            margin-top: auto; padding: 24px 0;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            color: var(--muted); font-size: 0.8rem; text-align: center;
+        }
+		/* BANNER DE COOKIES MINIMALISTA */
+    #cookie-banner {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
+        background: rgba(15, 23, 42, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.2);
+        padding: 14px 20px; backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+        font-family: system-ui, -apple-system, sans-serif; font-size: 0.88rem; color: #f8fafc;
+        box-shadow: 0 -10px 25px rgba(0,0,0,0.5);
+    }
+    #cookie-banner p { margin: 0; line-height: 1.4; max-width: 700px; }
+    #cookie-banner a { color: #38bdf8; text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-btn-accept {
+        background: #10b981; color: #042f1e; border: 0; padding: 7px 16px;
+        border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: filter .15s;
+    }
+    .cookie-btn-accept:hover { filter: brightness(1.1); }
+    .cookie-btn-reject {
+        background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 7px 14px;
+        border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all .15s;
+    }
+    .cookie-btn-reject:hover { color: #f8fafc; border-color: #64748b; }
+    </style>
+</head>
+<body>
+
+    <div class="wrap">
+        <nav class="bar">
+            <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+            <div class="bar-actions">
+                <a href="index.html" class="btn-back" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+                <div class="lang" role="group" aria-label="Idioma / Language">
+                    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <div class="affiliate-card">
+                <div class="icon-star">🤝</div>
+                <h1 data-es="Gana un 60% recomendando la guía" data-en="Earn 60% recommending the guide">Gana un 60% recomendando la guía</h1>
+                <p class="subtitle" data-es="Únete a nuestro programa de embajadores oficiales." data-en="Join our official ambassador program.">
+                    Únete a nuestro programa de embajadores oficiales.
+                </p>
+                <p class="subtitle" data-es="Promociona <strong>El Manual Definitivo de Prompts de IA</strong> con tu enlace único y llévate la mayor parte de cada venta." data-en="Promote <strong>The Ultimate AI Prompt Manual</strong> with your unique link and keep the major share of every sale.">
+                    Promociona <strong>El Manual Definitivo de Prompts de IA</strong> con tu enlace único y llévate la mayor parte de cada venta.
+                </p>
+
+                <div class="steps-grid">
+                    <div class="step-box">
+                        <span class="step-num" data-es="PASO 01" data-en="STEP 01">PASO 01</span>
+                        <h3 data-es="Regístrate gratis" data-en="Sign up for free">Regístrate gratis</h3>
+                        <p data-es="Crea tu cuenta de afiliado en un clic con tu nombre, email y contraseña." data-en="Create your affiliate account in one click with your name, email, and password.">Crea tu cuenta de afiliado en un clic con tu nombre, email y contraseña.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-num" data-es="PASO 02" data-en="STEP 02">PASO 02</span>
+                        <h3 data-es="Comparte tu enlace" data-en="Share your link">Comparte tu enlace</h3>
+                        <p data-es="Obtén tu enlace personalizado y compártelo en tus redes, web o comunidad." data-en="Get your personalized link and share it on your socials, web, or community.">Obtén tu enlace personalizado y compártelo en tus redes, web o comunidad.</p>
+                    </div>
+                    <div class="step-box">
+                        <span class="step-num" data-es="PASO 03" data-en="STEP 03">PASO 03</span>
+                        <h3 data-es="Cobra por PayPal" data-en="Get paid via PayPal">Cobra por PayPal</h3>
+                        <p data-es="Acumula tus comisiones y recíbelas cómodamente de forma directa." data-en="Accumulate your commissions and receive them comfortably and directly.">Acumula tus comisiones y recíbelas cómodamente de forma directa.</p>
+                    </div>
+                </div>
+
+                <div class="terms-box">
+                    <strong data-es="📋 Condiciones Claras del Programa:" data-en="📋 Clear Program Conditions:">📋 Condiciones Claras del Programa:</strong>
+                    <ul>
+                        <li data-es="<strong>Comisión:</strong> 60% neto por cada venta realizada a través de tu enlace." data-en="<strong>Commission:</strong> 60% net for every sale made through your link."><strong>Comisión:</strong> 60% neto por cada venta realizada a través de tu enlace.</li>
+                        <li data-es="<strong>Pago Mínimo:</strong> Tan solo 10€ acumulados (¡con 2 ventas ya puedes cobrar!)." data-en="<strong>Minimum Payout:</strong> Only €10 accumulated (you can cash out with just 2 sales!)."><strong>Pago Mínimo:</strong> Tan solo 10€ acumulados (¡con 2 ventas ya puedes cobrar!).</li>
+                        <li data-es="<strong>Método de pago:</strong> Transferencia directa por PayPal." data-en="<strong>Payment Method:</strong> Direct transfer via PayPal."><strong>Método de pago:</strong> Transferencia directa por PayPal.</li>
+                    </ul>
+                </div>
+
+                <!-- BOTÓN OFICIAL Y CONSEJO DE TRADUCCIÓN NATIVO -->
+                <div class="cta-group">
+                    <a href="https://payhip.com/auth/register/af6afb9579aa9f7" class="btn-gold">
+                        <span data-es="⭐ Registrarme como Afiliado" data-en="⭐ Sign Up as an Affiliate">⭐ Registrarme como Afiliado</span>
+                    </a>
+                    <div class="note-small" data-es="💡 <strong>Nota:</strong> El formulario rápido de Payhip está en inglés. Si lo prefieres en castellano, haz clic derecho en la página y selecciona <strong>'Traducir al español'</strong>." data-en="💡 <strong>Note:</strong> The quick Payhip form is in English. If you prefer it in your language, right-click anywhere on the page and select <strong>'Translate'</strong>.">
+                        💡 <strong>Nota:</strong> El formulario rápido de Payhip está en inglés. Si lo prefieres en castellano, haz clic derecho en la página y selecciona <strong>'Traducir al español'</strong>.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+   <footer class="wrap">
+    <p>© <span id="year"></span> MejorPrompts.es | 
+        <a href="legal.html" style="color: var(--muted); text-decoration: none;" data-es="⚖️ Aviso Legal" data-en="⚖️ Legal Notice">⚖️ Aviso Legal</a> | 
+        <a href="https://ko-fi.com/mejorprompts" target="_blank" style="color: var(--gold); text-decoration: none;" data-es="☕ Apoyar el proyecto" data-en="☕ Support the project">☕ Apoyar el proyecto</a> | 
+        <a href="afiliados.html" style="color: var(--accent); text-decoration: none;" data-es="🤝 Afiliados" data-en="🤝 Affiliates">🤝 Afiliados</a> | 
+        <a href="contacto.html" style="color: var(--success); text-decoration: none;" data-es="✉️ Contacto" data-en="✉️ Contact">✉️ Contacto</a>
+    </p>
+</footer>
+
+    <!-- SCRIPTS DE CONFIG E IDIOMAS -->
+    <script src="./config.js"></script>
+    <script src="./idiomas.js"></script>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+	<!-- BANNER DE COOKIES -->
+<div id="cookie-banner" style="display: none;">
+    <p>
+        <span data-es="Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra" data-en="We use technical and advertising cookies (Adsterra) to improve your experience. You can accept or check our">Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra</span> 
+        <a href="legal.html#cookies" data-es="Política de Cookies" data-en="Cookie Policy">Política de Cookies</a>.
+    </p>
+    <div class="cookie-btns">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept" data-es="Aceptar" data-en="Accept">Aceptar</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject" data-es="Rechazar" data-en="Reject">Rechazar</button>
+    </div>
+</div>
+
+<script>
+    // Lógica sencilla de cookies con soporte bilingüe automático
+    (function() {
+        var banner = document.getElementById('cookie-banner');
+        var consent = localStorage.getItem('mp_cookie_consent_v1');
+        
+        if (!consent) {
+            banner.style.display = 'flex';
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'accepted');
+            banner.style.display = 'none';
+            location.reload(); // Recarga para activar scripts de publicidad si procede
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'rejected');
+            banner.style.display = 'none';
+        });
+
+        // Función global por si quieres añadir un botón en tu aviso legal para cambiar preferencias
+        window.mpLegalReset = function() {
+            localStorage.removeItem('mp_cookie_consent_v1');
+            location.reload();
+        };
+    })();
+</script>
+</body>
+</html>

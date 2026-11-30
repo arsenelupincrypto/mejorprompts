@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#090d16">
+    <meta name="robots" content="index, follow">
+    <title>Información Legal | MejorPrompts.es</title>
+    <meta name="description" content="Aviso legal, política de privacidad, política de cookies, descargo de responsabilidad y condiciones de venta de MejorPrompts.es.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #090d16; --surface: #131c2e; --surface-2: #1e293b; --border: #334155;
+            --accent: #38bdf8; --gold: #f59e0b; --success: #10b981;
+            --text: #f8fafc; --muted: #94a3b8;
+            --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+            --sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, sans-serif;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: var(--sans);
+            background: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg) 60%);
+            color: var(--text); line-height: 1.6; min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+        .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 18px; }
+
+        .bar {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+            padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+            margin-bottom: 28px;
+        }
+        .brand {
+            font-family: var(--serif); font-size: 1.3rem; font-weight: 700;
+            color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px;
+        }
+        .brand span { color: var(--accent); }
+        .btn-back {
+            background: var(--surface); color: var(--text); border: 1px solid var(--border);
+            padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+            text-decoration: none;
+        }
+        .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+        .legal-card {
+            background: rgba(19, 28, 46, 0.92); border: 1px solid var(--border);
+            border-radius: 20px; padding: 32px 28px; margin-bottom: 32px;
+            box-shadow: 0 20px 45px -12px rgba(0, 0, 0, 0.6);
+            position: relative; overflow: hidden;
+        }
+        .legal-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold), var(--success));
+        }
+        .legal-header { text-align: center; margin-bottom: 24px; }
+        .legal-header h1 {
+            font-family: var(--serif); font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+            margin: 0 0 8px;
+        }
+        .legal-header p {
+            color: var(--muted); font-size: 0.95rem; margin: 0;
+        }
+
+        .legal-tabs {
+            display: flex; gap: 6px; flex-wrap: wrap;
+            justify-content: center; margin-bottom: 28px;
+            padding-bottom: 18px; border-bottom: 1px solid var(--border);
+        }
+        .legal-tab {
+            background: var(--surface-2); border: 1px solid var(--border);
+            color: var(--muted); font: inherit; font-size: 0.82rem; font-weight: 700;
+            padding: 9px 15px; border-radius: 8px; cursor: pointer;
+            transition: all .15s; white-space: nowrap;
+        }
+        .legal-tab:hover { color: var(--text); border-color: var(--accent); }
+        .legal-tab.active {
+            background: var(--accent); color: var(--bg); border-color: var(--accent);
+        }
+
+        .legal-panel { display: none; }
+        .legal-panel.active { display: block; animation: fadeIn .3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .legal-panel h2 {
+            font-family: var(--serif); font-size: 1.5rem; color: var(--accent);
+            margin: 0 0 16px; padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        .legal-panel h3 {
+            font-size: 1.02rem; color: var(--gold);
+            margin: 22px 0 8px;
+        }
+        .legal-panel p, .legal-panel li {
+            color: var(--muted); font-size: 0.92rem; line-height: 1.65;
+            margin: 0 0 10px;
+        }
+        .legal-panel ul { padding-left: 22px; margin: 8px 0 14px; }
+        .legal-panel li { margin-bottom: 5px; }
+        .legal-panel strong { color: var(--text); }
+        .legal-panel a { color: var(--accent); text-decoration: underline; }
+        .legal-panel a:hover { color: #7dd3fc; }
+        .legal-panel .code {
+            background: var(--bg); border: 1px solid var(--border);
+            padding: 2px 7px; border-radius: 4px;
+            font-family: var(--mono); font-size: 0.82em; color: var(--text);
+        }
+        .legal-panel .info-box {
+            background: rgba(56, 189, 248, 0.06);
+            border-left: 3px solid var(--accent);
+            padding: 12px 16px; border-radius: 6px;
+            margin: 14px 0 18px; font-size: 0.9rem;
+        }
+        .legal-panel .info-box p { margin: 0; color: var(--text); }
+
+        .btn-action {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--surface-2); color: var(--text);
+            border: 1px solid var(--border); padding: 10px 18px;
+            border-radius: 8px; font: inherit; font-size: 0.85rem;
+            font-weight: 800; cursor: pointer; margin-top: 12px;
+            text-decoration: none;
+        }
+        .btn-action:hover { border-color: var(--accent); color: var(--accent); }
+
+        .legal-updated {
+            margin-top: 28px; padding-top: 16px;
+            border-top: 1px dashed var(--border);
+            text-align: center; font-size: 0.78rem;
+            color: var(--muted); font-style: italic;
+        }
+
+        footer {
+            margin-top: auto; padding: 24px 0;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            color: var(--muted); font-size: 0.8rem; text-align: center;
+        }
+        footer a { text-decoration: none; }
+		/* BANNER DE COOKIES MINIMALISTA */
+    #cookie-banner {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
+        background: rgba(15, 23, 42, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.2);
+        padding: 14px 20px; backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+        font-family: system-ui, -apple-system, sans-serif; font-size: 0.88rem; color: #f8fafc;
+        box-shadow: 0 -10px 25px rgba(0,0,0,0.5);
+    }
+    #cookie-banner p { margin: 0; line-height: 1.4; max-width: 700px; }
+    #cookie-banner a { color: #38bdf8; text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-btn-accept {
+        background: #10b981; color: #042f1e; border: 0; padding: 7px 16px;
+        border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: filter .15s;
+    }
+    .cookie-btn-accept:hover { filter: brightness(1.1); }
+    .cookie-btn-reject {
+        background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 7px 14px;
+        border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all .15s;
+    }
+    .cookie-btn-reject:hover { color: #f8fafc; border-color: #64748b; }
+    </style>
+</head>
+<body>
+
+    <div class="wrap">
+        <nav class="bar">
+            <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+            <a href="index.html" class="btn-back">← Volver al inicio</a>
+        </nav>
+
+        <main>
+            <div class="legal-card">
+                <div class="legal-header">
+                    <h1>Información Legal</h1>
+                    <p>Todos los textos legales de MejorPrompts.es en un único lugar. ¿Dudas? Escríbeme desde la <a href="contacto.html" style="color:var(--accent);">página de contacto</a>.</p>
+                </div>
+
+                <div class="legal-tabs" role="tablist">
+                    <button class="legal-tab active" role="tab" data-tab="aviso" aria-selected="true">📄 Aviso Legal</button>
+                    <button class="legal-tab" role="tab" data-tab="privacidad" aria-selected="false">🔒 Privacidad</button>
+                    <button class="legal-tab" role="tab" data-tab="cookies" aria-selected="false">🍪 Cookies</button>
+                    <button class="legal-tab" role="tab" data-tab="descargo" aria-selected="false">⚖️ Descargo · Afiliación</button>
+                </div>
+
+                <!-- ==================== AVISO LEGAL ==================== -->
+                <div class="legal-panel active" id="panel-aviso" role="tabpanel">
+                    <h2>Aviso Legal y Condiciones de Uso</h2>
+                    <p>En cumplimiento de la Ley 34/2002 (LSSI-CE), se detallan los datos del titular de este sitio web:</p>
+                    <ul>
+                        <li><strong>Titular:</strong> Jesús Domínguez García</li>
+                        <li><strong>NIF:</strong> 71435981M</li>
+                        <li><strong>Domicilio:</strong> León, España</li>
+                        <li><strong>Contacto directo:</strong> A través de nuestra <a href="contacto.html">página de contacto protegido</a>.</li>
+                        <li><strong>Sitio web:</strong> mejorprompts.es</li>
+                    </ul>
+                    <h3>Objeto y uso</h3>
+                    <p>El sitio web tiene por objeto ofrecer herramientas gratuitas de Inteligencia Artificial y recursos educativos. El usuario se compromete a hacer un uso lícito y adecuado de las herramientas, sin emplear bots masivos o sistemas automatizados de scraping.</p>
+                    <h3>Propiedad intelectual</h3>
+                    <p>Los textos, códigos, diseños y estructura son propiedad del titular o cuentan con licencia de uso. Queda prohibida su copia o redistribución no autorizada.</p>
+                </div>
+
+                <!-- ==================== PRIVACIDAD ==================== -->
+                <div class="legal-panel" id="panel-privacidad" role="tabpanel">
+                    <h2>Política de Privacidad</h2>
+                    <div class="info-box">
+                        <p>✅ <strong>Resumen:</strong> Esta web no tiene bases de datos de clientes ni formularios de registro. Los pagos y cobros los gestiona íntegramente Payhip. Si contactas por correo electrónico, los datos se usan exclusivamente para responder a tu consulta.</p>
+                    </div>
+                    <p>Conforme al RGPD, el responsable del tratamiento es Jesús Domínguez García (NIF: 71435981M). Las pasarelas de pago externas (Payhip) y plataformas de donación (Ko-fi) operan bajo sus respectivas políticas de privacidad independientes.</p>
+                </div>
+
+                <!-- ==================== COOKIES ==================== -->
+                <div class="legal-panel" id="panel-cookies" role="tabpanel">
+                    <h2>Política de Cookies</h2>
+                    <p>Esta web utiliza cookies técnicas estrictamente necesarias para recordar preferencias de idioma y funcionamiento local, además de los scripts de publicidad de Adsterra (los cuales solo se cargan si prestas tu consentimiento).</p>
+                    <p>Puedes configurar o bloquear las cookies directamente desde las opciones de privacidad de tu navegador.</p>
+                </div>
+
+                <!-- ==================== DESCARGO Y AFILIACIÓN ==================== -->
+                <div class="legal-panel" id="panel-descargo" role="tabpanel">
+                    <h2>Descargo de Responsabilidad y Afiliación</h2>
+                    <p>Las respuestas generadas por las herramientas de IA pueden contener imprecisiones; utilízalas bajo tu propia responsabilidad.</p>
+                    <p>Algunos enlaces externos incluidos en la web son <strong>enlaces de afiliado</strong> (por ejemplo, a plataformas o servicios recomendados). Si realizas una compra a través de ellos, puedo recibir una comisión sin ningún coste adicional para ti. El seguimiento externo se realiza de forma independiente por cada plataforma.</p>
+                    <p>Las ventas del manual digital en PDF se procesan de forma segura a través de <strong>Payhip</strong> en calidad de <em>Merchant of Record</em>.</p>
+                </div>
+
+                <p class="legal-updated">Última actualización: 17 de noviembre de 2026</p>
+            </div>
+        </main>
+    </div>
+
+    <footer class="wrap">
+    <p>© <span id="year"></span> MejorPrompts.es | 
+        <a href="legal.html" style="color: var(--muted); text-decoration: none;" data-es="⚖️ Aviso Legal" data-en="⚖️ Legal Notice">⚖️ Aviso Legal</a> | 
+        <a href="https://ko-fi.com/mejorprompts" target="_blank" style="color: var(--gold); text-decoration: none;" data-es="☕ Apoyar el proyecto" data-en="☕ Support the project">☕ Apoyar el proyecto</a> | 
+        <a href="afiliados.html" style="color: var(--accent); text-decoration: none;" data-es="🤝 Afiliados" data-en="🤝 Affiliates">🤝 Afiliados</a> | 
+        <a href="contacto.html" style="color: var(--success); text-decoration: none;" data-es="✉️ Contacto" data-en="✉️ Contact">✉️ Contacto</a>
+    </p>
+</footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        var tabs = document.querySelectorAll('.legal-tab');
+        var panels = document.querySelectorAll('.legal-panel');
+        tabs.forEach(function(tab) {
+            tab.addEventListener('click', function() {
+                var target = this.getAttribute('data-tab');
+                tabs.forEach(function(t) { t.classList.remove('active'); });
+                this.classList.add('active');
+                panels.forEach(function(p) { p.classList.remove('active'); });
+                var panel = document.getElementById('panel-' + target);
+                if (panel) panel.classList.add('active');
+            });
+        });
+    </script>
+	<!-- BANNER DE COOKIES -->
+<div id="cookie-banner" style="display: none;">
+    <p>
+        <span data-es="Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra" data-en="We use technical and advertising cookies (Adsterra) to improve your experience. You can accept or check our">Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra</span> 
+        <a href="legal.html#cookies" data-es="Política de Cookies" data-en="Cookie Policy">Política de Cookies</a>.
+    </p>
+    <div class="cookie-btns">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept" data-es="Aceptar" data-en="Accept">Aceptar</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject" data-es="Rechazar" data-en="Reject">Rechazar</button>
+    </div>
+</div>
+
+<script>
+    // Lógica sencilla de cookies con soporte bilingüe automático
+    (function() {
+        var banner = document.getElementById('cookie-banner');
+        var consent = localStorage.getItem('mp_cookie_consent_v1');
+        
+        if (!consent) {
+            banner.style.display = 'flex';
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'accepted');
+            banner.style.display = 'none';
+            location.reload(); // Recarga para activar scripts de publicidad si procede
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'rejected');
+            banner.style.display = 'none';
+        });
+
+        // Función global por si quieres añadir un botón en tu aviso legal para cambiar preferencias
+        window.mpLegalReset = function() {
+            localStorage.removeItem('mp_cookie_consent_v1');
+            location.reload();
+        };
+    })();
+</script>
+</body>
+</html>

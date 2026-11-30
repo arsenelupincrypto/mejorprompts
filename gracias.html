@@ -28,7 +28,7 @@
 
         /* BARRA SUPERIOR */
         .bar {
-            display: flex; align-items: center; justify-content: space-between;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
             padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
             margin-bottom: 32px;
         }
@@ -37,11 +37,15 @@
             color: var(--text); text-decoration: none; display: flex; align-items: center; gap: 6px;
         }
         .brand span { color: var(--accent); }
+        .bar-actions { display: flex; align-items: center; gap: 12px; }
         .badge-verified {
             background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4);
             color: var(--success); font-size: 0.78rem; font-weight: 800;
-            padding: 5px 12px; border-radius: 999px;
+            padding: 5px 12px; border-radius: 999px; white-space: nowrap;
         }
+        .lang { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2px; gap: 2px; }
+        .lang-btn { font: inherit; font-size: 0.78rem; font-weight: 700; min-width: 38px; min-height: 28px; padding: 0 8px; background: transparent; color: var(--muted); border: 0; border-radius: 6px; cursor: pointer; transition: all .15s; }
+        .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 
         /* TARJETA PRINCIPAL */
         .thank-card {
@@ -99,7 +103,7 @@
         /* BOTONERA */
         .cta-group {
             display: flex; flex-direction: column; gap: 12px;
-            max-width: 440px; margin: 0 auto 24px;
+            max-width: 440px; margin: 0 auto 30px;
         }
         .btn-primary {
             background: var(--success); color: #042f1e; text-decoration: none;
@@ -119,6 +123,39 @@
         }
         .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 
+        /* SECCIÓN AFILIADOS (EMBAJADORES) */
+        .affiliate-promo {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(19, 28, 46, 0.6));
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 0 auto 30px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 10px 30px -10px rgba(245, 158, 11, 0.15);
+        }
+        .affiliate-promo h3 {
+            color: var(--gold); margin: 0 0 10px; font-size: 1.2rem; font-family: var(--serif);
+        }
+        .affiliate-promo p {
+            font-size: 0.95rem; color: var(--text); margin: 0 0 18px; line-height: 1.5;
+        }
+        .btn-affiliate {
+            display: inline-block; background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+            color: #090d16; padding: 12px 24px; border-radius: 8px; font-weight: 800;
+            font-size: 1rem; text-decoration: none; transition: all .2s;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+        }
+        .btn-affiliate:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4); }
+
+        /* ============================================================
+           PUBLICIDAD ADSTERRA — FIX ANTI-APLASTAMIENTO MÓVIL
+           ============================================================ */
+        .ad-inline { margin: 20px 0 30px 0; text-align: center; }
+        .ad-label { font-size: 0.6rem; text-transform: uppercase; color: var(--muted); opacity: 0.55; margin-bottom: 4px; }
+        #banner-cpm { width: 100%; max-width: 728px; height: 90px; min-height: 90px; margin: 0 auto; background: rgba(19, 28, 46, 0.5); border: 1px dashed rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex: 0 0 90px; }
+        #ad-inner { width: 728px; height: 90px; flex: 0 0 auto; transform-origin: center center; }
+
         /* SOPORTE ANTI-BOTS */
         .support-note {
             border-top: 1px dashed rgba(255,255,255,0.1);
@@ -127,7 +164,18 @@
         .protected-email-box {
             background: rgba(9, 13, 22, 0.65);
             border: 1px dashed rgba(245, 158, 11, 0.4); padding: 14px;
-            border-radius: 10px; margin-top: 10px;
+            border-radius: 10px; margin-top: 10px; position: relative;
+        }
+        /* Honeypot: fuera de pantalla pero sin display:none (los bots lo detectan) */
+        .hp-field {
+            position: absolute !important;
+            left: -9999px !important;
+            top: auto !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
         }
         .author-sign {
             margin-top: 16px; font-family: var(--serif); font-style: italic;
@@ -139,6 +187,28 @@
             border-top: 1px solid rgba(255,255,255,0.07);
             color: var(--muted); font-size: 0.8rem; text-align: center;
         }
+		/* BANNER DE COOKIES MINIMALISTA */
+    #cookie-banner {
+        position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
+        background: rgba(15, 23, 42, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.2);
+        padding: 14px 20px; backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap;
+        font-family: system-ui, -apple-system, sans-serif; font-size: 0.88rem; color: #f8fafc;
+        box-shadow: 0 -10px 25px rgba(0,0,0,0.5);
+    }
+    #cookie-banner p { margin: 0; line-height: 1.4; max-width: 700px; }
+    #cookie-banner a { color: #38bdf8; text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-btn-accept {
+        background: #10b981; color: #042f1e; border: 0; padding: 7px 16px;
+        border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: filter .15s;
+    }
+    .cookie-btn-accept:hover { filter: brightness(1.1); }
+    .cookie-btn-reject {
+        background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 7px 14px;
+        border-radius: 6px; font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all .15s;
+    }
+    .cookie-btn-reject:hover { color: #f8fafc; border-color: #64748b; }
     </style>
 </head>
 <body>
@@ -146,87 +216,145 @@
     <div class="wrap">
         <nav class="bar">
             <a href="index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
-            <span class="badge-verified">✓ Compra Confirmada</span>
+            <div class="bar-actions">
+                <span class="badge-verified" data-es="✓ Compra Confirmada" data-en="✓ Purchase Confirmed">✓ Compra Confirmada</span>
+                <div class="lang" role="group" aria-label="Idioma / Language">
+                    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+                    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+                </div>
+            </div>
         </nav>
 
         <main>
             <div class="thank-card">
                 <div class="check-circle">✓</div>
-                <h1>¡Gracias por confiar en MejorPrompts!</h1>
-                <p class="subtitle">
+                <h1 data-es="¡Gracias por confiar en MejorPrompts!" data-en="Thank you for trusting MejorPrompts!">¡Gracias por confiar en MejorPrompts!</h1>
+                <p class="subtitle" data-es="Tu copia de <strong>El Manual Definitivo de Prompts de IA</strong> ya está en camino. Hemos enviado los enlaces de descarga al correo <span class='email-highlight' id='buyer-email'>con el que has realizado el pago</span>." data-en="Your copy of <strong>The Ultimate AI Prompt Manual</strong> is on its way. We have sent the download links to the email address <span class='email-highlight' id='buyer-email'>used for the purchase</span>.">
                     Tu copia de <strong>El Manual Definitivo de Prompts de IA</strong> ya está en camino. Hemos enviado los enlaces de descarga al correo <span class="email-highlight" id="buyer-email">con el que has realizado el pago</span>.
                 </p>
 
                 <div class="steps-grid">
                     <div class="step-box">
-                        <span class="step-num">PASO 01</span>
-                        <h3>Descarga tu PDF</h3>
-                        <p>Revisa tu bandeja de entrada: Lemon Squeezy te ha enviado el enlace directo de descarga y tu factura oficial.</p>
+                        <span class="step-num" data-es="PASO 01" data-en="STEP 01">PASO 01</span>
+                        <h3 data-es="Descarga tu PDF" data-en="Download your PDF">Descarga tu PDF</h3>
+                        <p data-es="Revisa tu bandeja de entrada: Payhip te ha enviado el enlace directo de descarga <strong>(incluye las versiones en Español e Inglés)</strong> y tu factura oficial." data-en="Check your inbox: Payhip has sent you the direct download link <strong>(includes English and Spanish versions)</strong> and your official receipt.">Revisa tu bandeja de entrada: Payhip te ha enviado el enlace directo de descarga <strong>(incluye las versiones en Español e Inglés)</strong> y tu factura oficial.</p>
                     </div>
                     <div class="step-box">
-                        <span class="step-num">PASO 02</span>
-                        <h3>Aplica los 4 Pilares</h3>
-                        <p>Abre el Capítulo 2 y guarda la <strong>Plantilla Universal</strong> (Rol + Contexto + Tarea + Formato) en tus notas.</p>
+                        <span class="step-num" data-es="PASO 02" data-en="STEP 02">PASO 02</span>
+                        <h3 data-es="Aplica los 4 Pilares" data-en="Apply the 4 Pillars">Aplica los 4 Pilares</h3>
+                        <p data-es="Abre el Capítulo 2 y guarda la <strong>Plantilla Universal</strong> (Rol + Contexto + Tarea + Formato) en tus notas." data-en="Open Chapter 2 and save the <strong>Universal Template</strong> (Role + Context + Task + Format) in your notes.">Abre el Capítulo 2 y guarda la <strong>Plantilla Universal</strong> (Rol + Contexto + Tarea + Formato) en tus notas.</p>
                     </div>
                     <div class="step-box">
-                        <span class="step-num">PASO 03</span>
-                        <h3>Combínalo con la Web</h3>
-                        <p>Usa los 10 super-prompts del manual junto con nuestro generador online para multiplicar tu velocidad de trabajo.</p>
+                        <span class="step-num" data-es="PASO 03" data-en="STEP 03">PASO 03</span>
+                        <h3 data-es="Combínalo con la Web" data-en="Combine it with the Web">Combínalo con la Web</h3>
+                        <p data-es="Usa los 10 super-prompts del manual junto con nuestro generador online para multiplicar tu velocidad de trabajo." data-en="Use the 10 super-prompts from the manual along with our online generator to multiply your workflow speed.">Usa los 10 super-prompts del manual junto con nuestro generador online para multiplicar tu velocidad de trabajo.</p>
                     </div>
                 </div>
 
                 <div class="cta-group">
-                    <a href="generador.html" class="btn-primary">
+                    <a href="generador.html" class="btn-primary" data-es="<span>⚡</span> Probar mis nuevos prompts en el Generador" data-en="<span>⚡</span> Try my new prompts in the Generator">
                         <span>⚡</span> Probar mis nuevos prompts en el Generador
                     </a>
-                    <a href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                        <span>📥</span> Ir a mis pedidos en Lemon Squeezy
+                    <a href="https://payhip.com/smartlearningpro" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-es="<span>🏪</span> Visitar la tienda SmartLearning Pro" data-en="<span>🏪</span> Visit SmartLearning Pro store">
+                        <span>🏪</span> Visitar la tienda SmartLearning Pro
                     </a>
                 </div>
 
+                <!-- SECCIÓN DE EMBAJADORES (ESTRATEGIA 60%) -->
+                <div class="affiliate-promo">
+                    <h3 data-es="🤝 Conviértete en Embajador Oficial (¡Gana un 60%!)" data-en="🤝 Become an Official Ambassador (Earn 60%!)">🤝 Conviértete en Embajador Oficial (¡Gana un 60%!)</h3>
+                    <p data-es="¿Te gusta el manual? Recomiéndalo a otras personas con tu enlace único y llévate un <strong>60% de comisión directa</strong> por cada venta. El retiro mínimo es de 10€, ¡así que <strong>con solo 2 ventas ya cobras</strong> el dinero en tu cuenta!" data-en="Do you like the manual? Recommend it to others with your unique link and earn a <strong>60% direct commission</strong> per sale. The minimum payout is €10, so <strong>with just 2 sales you'll get paid</strong> directly to your account!">¿Te gusta el manual? Recomiéndalo a otras personas con tu enlace único y llévate un <strong>60% de comisión directa</strong> por cada venta. El retiro mínimo es de 10€, ¡así que <strong>con solo 2 ventas ya cobras</strong> el dinero en tu cuenta!</p>
+                    <a href="TU_ENLACE_DE_AFILIADOS_DE_PAYHIP" target="_blank" class="btn-affiliate" data-es="Únete al Programa de Afiliados" data-en="Join the Affiliate Program">Únete al Programa de Afiliados</a>
+                </div>
+
+                <!-- ADSTERRA BANNER -->
+                <div class="ad-inline">
+                    <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+                    <div id="banner-cpm">
+                        <div id="ad-inner">
+                            <script type="text/javascript">
+                                atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+                            </script>
+                            <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="support-note">
-                    ¿No lo encuentras en tu bandeja de entrada? Revisa la carpeta de Spam. Si necesitas asistencia directa con el autor, resuelve la siguiente operación para ver el correo de contacto:
+                    <span data-es="¿No lo encuentras en tu bandeja de entrada? Revisa la carpeta de Spam. Si necesitas asistencia directa con el autor, resuelve la siguiente operación para ver el correo de contacto:" data-en="Can't find it in your inbox? Check your Spam folder. If you need direct assistance from the author, solve the following math problem to reveal the contact email:">¿No lo encuentras en tu bandeja de entrada? Revisa la carpeta de Spam. Si necesitas asistencia directa con el autor, resuelve la siguiente operación para ver el correo de contacto:</span>
                     
-                    <!-- CAPTCHA MATEMÁTICO ANTI-BOT -->
+                    <!-- CAPTCHA MATEMÁTICO ANTI-BOT + HONEYPOT -->
                     <div class="protected-email-box" id="captcha-box">
+
+                        <!-- HONEYPOT: invisible para humanos, tentador para bots.
+                             Los bots de spam suelen rellenar todos los inputs,
+                             incluidos los que no ven. Si este campo llega con
+                             valor al pulsar el botón, sabemos que es un bot. -->
+                        <div class="hp-field" aria-hidden="true">
+                            <label for="hp-website">Website</label>
+                            <input
+                                type="text"
+                                id="hp-website"
+                                name="website"
+                                tabindex="-1"
+                                autocomplete="off"
+                                autocapitalize="off"
+                                spellcheck="false"
+                            >
+                        </div>
+
                         <div id="captcha-question" style="margin-bottom: 8px; font-weight: 700; color: var(--gold); font-size: 0.88rem;">
-                            🔢 Verificación anti-bots: ¿Cuánto es <span id="num1">4</span> + <span id="num2">5</span>?
+                            <span data-es="🔢 Verificación anti-bots: ¿Cuánto es" data-en="🔢 Anti-bot verification: How much is">🔢 Verificación anti-bots: ¿Cuánto es</span> <span id="num1">4</span> + <span id="num2">5</span>?
                         </div>
                         <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                             <input type="number" id="captcha-input" placeholder="Tu respuesta" style="background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 6px; width: 120px; font: inherit; font-size: 0.85rem;">
-                            <button type="button" id="captcha-btn" style="background: var(--gold); color: #090d16; border: 0; padding: 7px 14px; border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer;">Desbloquear Email</button>
+                            <button type="button" id="captcha-btn" style="background: var(--gold); color: #090d16; border: 0; padding: 7px 14px; border-radius: 6px; font-weight: 800; font-size: 0.82rem; cursor: pointer;" data-es="Desbloquear Email" data-en="Unlock Email">Desbloquear Email</button>
                         </div>
-                        <div id="captcha-error" style="color: #f87171; font-size: 0.78rem; margin-top: 6px; display: none;">Respuesta incorrecta, prueba otra vez.</div>
+                        <div id="captcha-error" style="color: #f87171; font-size: 0.78rem; margin-top: 6px; display: none;" data-es="Respuesta incorrecta, prueba otra vez." data-en="Incorrect answer, try again.">Respuesta incorrecta, prueba otra vez.</div>
                     </div>
 
                     <!-- CORREO REVELADO AL RESOLVER -->
                     <div id="revealed-email-box" style="display: none; margin-top: 10px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.4); padding: 10px 14px; border-radius: 8px; color: var(--success); font-weight: 700; text-align: center;">
-                        ✓ ¡Correcto! Escríbeme a: <a href="mailto:jesusvipze@gmail.com" style="color: var(--accent); text-decoration: underline;">jesusvipze@gmail.com</a> (te responderé en menos de 24h).
+                        <span data-es="✓ ¡Correcto! Escríbeme a:" data-en="✓ Correct! Email me at:">✓ ¡Correcto! Escríbeme a:</span> <a href="mailto:jesusvipze@gmail.com" style="color: var(--accent); text-decoration: underline;">jesusvipze@gmail.com</a> <span data-es="(te responderé en menos de 24h)." data-en="(I will reply in under 24h).">(te responderé en menos de 24h).</span>
                     </div>
                 </div>
 
-                <div class="author-sign">— Jesús Domínguez García, creador de MejorPrompts.es</div>
+                <div class="author-sign" data-es="— Jesús Domínguez García, creador de MejorPrompts.es" data-en="— Jesús Domínguez García, creator of MejorPrompts.es">— Jesús Domínguez García, creador de MejorPrompts.es</div>
             </div>
         </main>
     </div>
 
     <footer class="wrap">
-        <p>© <span id="year">2026</span> MejorPrompts.es — Habiora Store. Todos los derechos reservados.</p>
-    </footer>
+    <p>© <span id="year"></span> MejorPrompts.es | 
+        <a href="legal.html" style="color: var(--muted); text-decoration: none;" data-es="⚖️ Aviso Legal" data-en="⚖️ Legal Notice">⚖️ Aviso Legal</a> | 
+        <a href="https://ko-fi.com/mejorprompts" target="_blank" style="color: var(--gold); text-decoration: none;" data-es="☕ Apoyar el proyecto" data-en="☕ Support the project">☕ Apoyar el proyecto</a> | 
+        <a href="afiliados.html" style="color: var(--accent); text-decoration: none;" data-es="🤝 Afiliados" data-en="🤝 Affiliates">🤝 Afiliados</a> | 
+        <a href="contacto.html" style="color: var(--success); text-decoration: none;" data-es="✉️ Contacto" data-en="✉️ Contact">✉️ Contacto</a>
+    </p>
+</footer>
+
+    <!-- CONFIG GLOBAL E IDIOMAS -->
+    <script src="./config.js"></script>
+    <script src="./idiomas.js"></script>
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Capturar email de Lemon Squeezy en la URL
+        // Capturar email de Payhip en la URL
         try {
             var urlParams = new URLSearchParams(window.location.search);
             var emailParam = urlParams.get('email') || urlParams.get('checkout[email]') || urlParams.get('user_email');
             if (emailParam) {
-                document.getElementById('buyer-email').textContent = emailParam;
+                var emailSpan = document.getElementById('buyer-email');
+                if (emailSpan) {
+                    emailSpan.textContent = emailParam;
+                    emailSpan.removeAttribute('data-es');
+                    emailSpan.removeAttribute('data-en');
+                }
             }
         } catch (e) {}
 
-        // Lógica del CAPTCHA matemático anti-bot
+        // Lógica del CAPTCHA matemático anti-bot + comprobación de honeypot
         var n1 = Math.floor(Math.random() * 6) + 2; 
         var n2 = Math.floor(Math.random() * 5) + 1; 
         var expectedSum = n1 + n2;
@@ -234,20 +362,38 @@
         document.getElementById('num1').textContent = n1;
         document.getElementById('num2').textContent = n2;
 
+        // Helper: regenera la operación y muestra el error genérico
+        // (se usa tanto para respuesta mala como para honeypot activado,
+        //  así el bot no sabe que ha sido detectado).
+        function failCaptcha() {
+            var err = document.getElementById('captcha-error');
+            err.style.display = 'block';
+            n1 = Math.floor(Math.random() * 5) + 1;
+            n2 = Math.floor(Math.random() * 5) + 1;
+            expectedSum = n1 + n2;
+            document.getElementById('num1').textContent = n1;
+            document.getElementById('num2').textContent = n2;
+            document.getElementById('captcha-input').value = '';
+        }
+
         document.getElementById('captcha-btn').addEventListener('click', function() {
+            // ---- HONEYPOT CHECK (primero) ----
+            // Si el campo trampa tiene cualquier valor, es un bot:
+            // mostramos el error genérico y regeneramos la operación
+            // sin revelar jamás el email de contacto.
+            var hp = document.getElementById('hp-website');
+            if (hp && hp.value.trim() !== '') {
+                failCaptcha();
+                return;
+            }
+
+            // ---- CAPTCHA MATEMÁTICO ----
             var userVal = parseInt(document.getElementById('captcha-input').value, 10);
             if (userVal === expectedSum) {
                 document.getElementById('captcha-box').style.display = 'none';
                 document.getElementById('revealed-email-box').style.display = 'block';
             } else {
-                var err = document.getElementById('captcha-error');
-                err.style.display = 'block';
-                n1 = Math.floor(Math.random() * 5) + 1;
-                n2 = Math.floor(Math.random() * 5) + 1;
-                expectedSum = n1 + n2;
-                document.getElementById('num1').textContent = n1;
-                document.getElementById('num2').textContent = n2;
-                document.getElementById('captcha-input').value = '';
+                failCaptcha();
             }
         });
 
@@ -256,6 +402,58 @@
                 document.getElementById('captcha-btn').click();
             }
         });
+
+        // ============================================================
+        // FIX ANTI-APLASTAMIENTO ADSTERRA
+        // ============================================================
+        var slot = document.getElementById('banner-cpm'), inner = document.getElementById('ad-inner');
+        function fitAd() {
+            if (!slot || !inner) return;
+            var s = Math.min(1, slot.clientWidth / 728);
+            inner.style.transform = s < 1 ? 'scale(' + s + ')' : '';
+            slot.style.height = '90px';
+        }
+        window.addEventListener('resize', fitAd); fitAd();
     </script>
+	<!-- BANNER DE COOKIES -->
+<div id="cookie-banner" style="display: none;">
+    <p>
+        <span data-es="Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra" data-en="We use technical and advertising cookies (Adsterra) to improve your experience. You can accept or check our">Utilizamos cookies técnicas y de publicidad (Adsterra) para mejorar tu experiencia. Puedes aceptar su uso o consultar nuestra</span> 
+        <a href="legal.html#cookies" data-es="Política de Cookies" data-en="Cookie Policy">Política de Cookies</a>.
+    </p>
+    <div class="cookie-btns">
+        <button type="button" id="cookie-accept" class="cookie-btn-accept" data-es="Aceptar" data-en="Accept">Aceptar</button>
+        <button type="button" id="cookie-reject" class="cookie-btn-reject" data-es="Rechazar" data-en="Reject">Rechazar</button>
+    </div>
+</div>
+
+<script>
+    // Lógica sencilla de cookies con soporte bilingüe automático
+    (function() {
+        var banner = document.getElementById('cookie-banner');
+        var consent = localStorage.getItem('mp_cookie_consent_v1');
+        
+        if (!consent) {
+            banner.style.display = 'flex';
+        }
+
+        document.getElementById('cookie-accept').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'accepted');
+            banner.style.display = 'none';
+            location.reload(); // Recarga para activar scripts de publicidad si procede
+        });
+
+        document.getElementById('cookie-reject').addEventListener('click', function() {
+            localStorage.setItem('mp_cookie_consent_v1', 'rejected');
+            banner.style.display = 'none';
+        });
+
+        // Función global por si quieres añadir un botón en tu aviso legal para cambiar preferencias
+        window.mpLegalReset = function() {
+            localStorage.removeItem('mp_cookie_consent_v1');
+            location.reload();
+        };
+    })();
+</script>
 </body>
 </html>

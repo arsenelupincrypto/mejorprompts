@@ -1,5 +1,29 @@
 // config.js
 window.APP_CONFIG = {
   MODAL_SECONDS: 20,
-  PRODUCT_URL: "https://habiorastore.lemonsqueezy.com/checkout/buy/22eac919-8d77-4daf-af51-a494ee9cdd42"
+  PRODUCT_URL: "https://payhip.com/b/S0cUN"
 };
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.location.pathname.startsWith("/blog") || document.querySelector('a[href*="/blog"]')) return;
+
+  const headerContainer = document.querySelector("header .header-actions, header nav, header > div:last-child, header");
+  if (!headerContainer) return;
+
+  const blogBtn = document.createElement("a");
+  blogBtn.href = "/blog/";
+  blogBtn.textContent = "Blog";
+  blogBtn.setAttribute("aria-label", "Ir al Blog de Prompts IA");
+  blogBtn.style.cssText = "display:inline-flex;align-items:center;padding:6px 12px;font-size:0.85rem;font-weight:600;color:#e2e8f0;background:rgba(15,23,42,0.7);border:1px solid rgba(56,189,248,0.35);border-radius:8px;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:border-color 0.2s,color 0.2s;";
+
+  blogBtn.addEventListener("mouseenter", () => {
+    blogBtn.style.borderColor = "#38bdf8";
+    blogBtn.style.color = "#38bdf8";
+  });
+  blogBtn.addEventListener("mouseleave", () => {
+    blogBtn.style.borderColor = "rgba(56,189,248,0.35)";
+    blogBtn.style.color = "#e2e8f0";
+  });
+
+  headerContainer.prepend(blogBtn);
+});
