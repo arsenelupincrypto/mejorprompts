@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "ChatGPT, DeepSeek y Claude para estudiar oposiciones: guía práctica",
+    "slug": "chatgpt-deepseek-y-claude-para-estudiar-oposiciones-guia-practica",
+    "categoria": "Productividad IA",
+    "meta_description": "Aprende a usar ChatGPT, DeepSeek y Claude para resumir temarios largos y estudiar oposiciones con prompts listos para copiar. Guía paso a paso con…",
+    "fecha": "2026-12-01"
+  },
+  {
+    "titulo": "Prompts avanzados para automatizar correos y atención al cliente",
+    "slug": "prompts-avanzados-para-automatizar-correos-y-atencion-al-cliente",
+    "categoria": "Prompts Avanzados",
+    "meta_description": "Aprende a usar prompts avanzados para automatizar correos electrónicos y atención al cliente sin sonar a robot. Guía práctica con ejemplos listos para…",
+    "fecha": "2026-12-01"
+  },
+  {
     "titulo": "Fórmula Rol + Contexto + Tarea + Formato: guía de prompts profesionales",
     "slug": "formula-rol-contexto-tarea-formato-guia-de-prompts-profesionales",
     "categoria": "Prompts Avanzados",
