@@ -865,20 +865,20 @@ function actualizarSitemap(slug, fecha) {
 // ============================================================
 // EJECUCIÓN PRINCIPAL
 // ============================================================
-async function main() {
-  if (!fs.existsSync(BLOG_DIR)) fs.mkdirSync(BLOG_DIR, { recursive: true });
-  if (!fs.existsSync(path.join(BLOG_DIR, 'blog.css'))) {
-    console.warn('⚠️ Falta blog/blog.css: los artículos se publicarán sin estilos hasta que lo restaures.');
-  }
+// Cantidad de artículos por ejecución: --cantidad=N, variable de entorno CANTIDAD o 2 por defecto (mín. 1, máx. 5)
+function leerCantidad() {
+  const arg = process.argv.find(a => a.startsWith('--cantidad='));
+  const n = parseInt(arg ? arg.split('=')[1] : process.env.CANTIDAD, 10);
+  if (!Number.isFinite(n) || n < 1) return 2;
+  return Math.min(n, 5);
+}
 
-  const metaPath = path.join(BLOG_DIR, 'posts.json');
-  const postsExistentes = leerPostsExistentes(metaPath);
+const normalizarTitulo = t => generarSlug(limpiarTextoPlano(t));
+
+// Genera UN artículo con la cascada de IA (sin escribir nada en disco)
+async function generarArticulo(postsExistentes, temaElegido) {
   // Solo los 40 más recientes: evita que el prompt crezca sin límite con el tiempo
   const titulosPrevios = postsExistentes.slice(0, 40).map(p => p.titulo).join(' | ');
-
-  // Elige un tema distinto en cada ejecución
-  const temaElegido = TEMAS[postsExistentes.length % TEMAS.length];
-  const fecha = new Date().toISOString().split('T')[0];
 
   const systemPrompt = `Eres un redactor sénior especializado en ingeniería de prompts, productividad con IA y SEO en español de España.
 Escribe con tono natural, directo, humano y práctico (prohibido usar clichés como "en el vertiginoso mundo actual", "en conclusión", "sumérgete en", etc.).
@@ -900,35 +900,82 @@ Requisitos obligatorios del contenido_html:
 6. No repitas ninguno de estos títulos ya publicados: ${titulosPrevios || 'Ninguno aún'}.
 7. Formato del contenido_html: HTML puro con las etiquetas <p>, <h2>, <h3>, <ul>, <ol>, <li>, <pre>, <code>, <blockquote>, <strong>, <em> y <a>. No uses Markdown ni bloques de código con comillas invertidas, no incluyas <h1>, <html>, <body>, <style> ni <script>, y cierra todas las etiquetas. Dentro del JSON escapa las comillas dobles (\\") y los saltos de línea (\\n).`;
 
-  const resultado = await llamarCascadaIA(systemPrompt, userPrompt);
-  const slugFinal = elegirSlugLibre(generarSlug(resultado.titulo), postsExistentes);
-  resultado.slug = slugFinal;
-  resultado.fecha = fecha;
+  return llamarCascadaIA(systemPrompt, userPrompt);
+}
 
-  // Bloque de enlaces internos a artículos anteriores
-  const relacionados = postsExistentes.filter(p => p.slug && p.titulo).slice(0, 4);
-  const enlacesHTML = relacionados.length > 0
-    ? `<aside class="related-box"><h3 data-es="📚 Sigue aprendiendo en MejorPrompts.es" data-en="📚 Keep learning at MejorPrompts.es">📚 Sigue aprendiendo en MejorPrompts.es</h3><ul>${relacionados.map(r => `<li><a href="/blog/${escaparHTML(r.slug)}.html">→ ${escaparHTML(limpiarTextoPlano(r.titulo))}</a></li>`).join('')}</ul></aside>`
-    : '';
+async function main() {
+  if (!fs.existsSync(BLOG_DIR)) fs.mkdirSync(BLOG_DIR, { recursive: true });
+  if (!fs.existsSync(path.join(BLOG_DIR, 'blog.css'))) {
+    console.warn('⚠️ Falta blog/blog.css: los artículos se publicarán sin estilos hasta que lo restaures.');
+  }
 
-  const htmlFinal = construirHTMLArticulo(resultado, fecha, enlacesHTML);
-  fs.writeFileSync(path.join(BLOG_DIR, `${slugFinal}.html`), htmlFinal, 'utf8');
+  const cantidad = leerCantidad();
+  const metaPath = path.join(BLOG_DIR, 'posts.json');
+  const postsExistentes = leerPostsExistentes(metaPath);
+  const fecha = new Date().toISOString().split('T')[0];
+  console.log(`📝 Objetivo de esta ejecución: ${cantidad} artículo(s).`);
 
-  // Guarda metadatos y regenera /blog/index.html
-  postsExistentes.unshift({
-    titulo: resultado.titulo,
-    slug: slugFinal,
-    categoria: resultado.categoria || 'Ingeniería de Prompts',
-    meta_description: resultado.meta_description,
-    fecha
-  });
-  fs.writeFileSync(metaPath, JSON.stringify(postsExistentes, null, 2), 'utf8');
+  let publicados = 0;
+  for (let i = 0; i < cantidad; i++) {
+    // Cada artículo ve los anteriores (también los de esta misma tanda): el tema rota
+    // con el nº de posts y el título/slug nunca se repite. Hasta 2 intentos por artículo.
+    let resultado = null;
+    for (let intento = 0; intento < 2 && !resultado; intento++) {
+      const temaElegido = TEMAS[(postsExistentes.length + intento) % TEMAS.length];
+      try {
+        const candidato = await generarArticulo(postsExistentes, temaElegido);
+        const nuevoSlug = normalizarTitulo(candidato.titulo);
+        // Repetido = mismo título o uno que empieza igual que otro ya publicado (p. ej. recortado a 70 caracteres)
+        const repetido = postsExistentes.some(p => {
+          const previo = normalizarTitulo(p.titulo);
+          return previo === nuevoSlug || previo.startsWith(nuevoSlug) || nuevoSlug.startsWith(previo);
+        });
+        if (repetido) {
+          console.warn(`⚠️ Título repetido ("${candidato.titulo}"); probando con otro tema...`);
+          continue;
+        }
+        resultado = candidato;
+      } catch (err) {
+        console.warn(`⚠️ Artículo ${i + 1}/${cantidad}, intento ${intento + 1} fallido: ${err.message}`);
+      }
+    }
+    if (!resultado) {
+      console.error(`❌ No se pudo generar el artículo ${i + 1}/${cantidad}; se detiene la tanda.`);
+      break;
+    }
+
+    const slugFinal = elegirSlugLibre(generarSlug(resultado.titulo), postsExistentes);
+    resultado.slug = slugFinal;
+    resultado.fecha = fecha;
+
+    // Bloque de enlaces internos a artículos anteriores (incluye los de esta tanda)
+    const relacionados = postsExistentes.filter(p => p.slug && p.titulo).slice(0, 4);
+    const enlacesHTML = relacionados.length > 0
+      ? `<aside class="related-box"><h3 data-es="📚 Sigue aprendiendo en MejorPrompts.es" data-en="📚 Keep learning at MejorPrompts.es">📚 Sigue aprendiendo en MejorPrompts.es</h3><ul>${relacionados.map(r => `<li><a href="/blog/${escaparHTML(r.slug)}.html">→ ${escaparHTML(limpiarTextoPlano(r.titulo))}</a></li>`).join('')}</ul></aside>`
+      : '';
+
+    const htmlFinal = construirHTMLArticulo(resultado, fecha, enlacesHTML);
+    fs.writeFileSync(path.join(BLOG_DIR, `${slugFinal}.html`), htmlFinal, 'utf8');
+
+    // Metadatos y sitemap tras cada artículo (si la tanda se corta, lo ya hecho queda coherente)
+    postsExistentes.unshift({
+      titulo: resultado.titulo,
+      slug: slugFinal,
+      categoria: resultado.categoria || 'Ingeniería de Prompts',
+      meta_description: resultado.meta_description,
+      fecha
+    });
+    fs.writeFileSync(metaPath, JSON.stringify(postsExistentes, null, 2), 'utf8');
+    actualizarSitemap(slugFinal, fecha);
+    publicados++;
+    console.log(`🎉 Artículo ${publicados}/${cantidad} publicado en /blog/${slugFinal}.html`);
+  }
+
+  if (publicados === 0) throw new Error('No se publicó ningún artículo.');
+
+  // El índice se regenera UNA sola vez, con todos los artículos de la tanda
   actualizarIndiceBlog(postsExistentes);
-
-  // Actualiza sitemap.xml
-  actualizarSitemap(slugFinal, fecha);
-
-  console.log(`🎉 Artículo publicado correctamente en /blog/${slugFinal}.html`);
+  console.log(`✅ Tanda terminada: ${publicados} de ${cantidad} artículo(s). Listo para un único commit.`);
 }
 
 if (require.main === module) {
