@@ -2,16 +2,29 @@ name: AutoPost Blog 13 Capas
 
 on:
   schedule:
-    # Publica automáticamente 2 veces al día (10:00 y 18:00 hora España)
-    - cron: '0 9,17 * * *'
-  workflow_dispatch: # Botón manual para lanzar un post cuando quieras
+    # 1 sola ejecución al día (09:00 UTC = 10:00/11:00 hora de España): genera 2 artículos
+    # y los publica en UN único commit, para que Netlify haga solo 1 deploy diario.
+    - cron: '0 9 * * *'
+  workflow_dispatch: # Botón manual para lanzar la tanda cuando quieras
+    inputs:
+      cantidad:
+        description: 'Nº de artículos a generar en esta ejecución (1-5)'
+        required: false
+        default: 2
+        type: number
 
 permissions:
   contents: write
 
+# Evita que dos ejecuciones se pisen entre sí
+concurrency:
+  group: autopost-blog
+  cancel-in-progress: false
+
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -21,18 +34,24 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Generar post con cascada de IA gratuita
+      - name: Generar artículos con cascada de IA gratuita
         env:
+          # En la ejecución programada no hay "inputs": se usan 2 artículos
+          CANTIDAD: ${{ inputs.cantidad || 2 }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: node scripts/generar-post.js
 
-      - name: Publicar en GitHub y desplegar en Netlify
+      - name: Publicar en GitHub con UN solo commit (1 deploy en Netlify)
         run: |
           git config --local user.email "bot@mejorprompts.es"
           git config --local user.name "MejorPrompts Editorial Bot"
-          git add .
-          git commit -m "Nuevo artículo editorial automático" || exit 0
-          git push
+          git add blog sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Sin cambios que publicar."
+            exit 0
+          fi
+          git commit -m "Nuevos artículos editoriales automáticos ($(date -u +%F))"
+          git push || (git pull --rebase origin "${GITHUB_REF_NAME}" && git push)
