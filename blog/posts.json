@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Ingeniería de prompts para webs ligeras sin errores",
+    "slug": "ingenieria-de-prompts-para-webs-ligeras-sin-errores",
+    "categoria": "Prompts Avanzados",
+    "meta_description": "Guía práctica para crear prompts que generen HTML, CSS y JavaScript limpios y sin errores. Incluye ejemplos listos para copiar y consejos de experto.",
+    "fecha": "2026-12-02"
+  },
+  {
+    "titulo": "Prompts para CV y cartas que pasan filtros ATS",
+    "slug": "prompts-para-cv-y-cartas-que-pasan-filtros-ats",
+    "categoria": "Prompts Avanzados",
+    "meta_description": "Aprende a usar prompts de IA para crear currículums y cartas de presentación que superan los filtros ATS. Guía práctica con ejemplos listos para copiar.",
+    "fecha": "2026-12-02"
+  },
+  {
     "titulo": "ChatGPT, DeepSeek y Claude para estudiar oposiciones: guía práctica",
     "slug": "chatgpt-deepseek-y-claude-para-estudiar-oposiciones-guia-practica",
     "categoria": "Productividad IA",
