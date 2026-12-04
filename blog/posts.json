@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Cómo evitar alucinaciones de la IA con restricciones y verificación",
+    "slug": "como-evitar-alucinaciones-de-la-ia-con-restricciones-y",
+    "categoria": "Prompts Avanzados",
+    "meta_description": "Aprende a evitar alucinaciones de la IA aplicando restricciones y verificación paso a paso en tus prompts. Guía práctica con ejemplos reales y errores a…",
+    "fecha": "2026-12-04"
+  },
+  {
+    "titulo": "Diferencias reales entre ChatGPT, Claude, Gemini y DeepSeek: qué",
+    "slug": "diferencias-reales-entre-chatgpt-claude-gemini-y-deepseek-que",
+    "categoria": "Ingeniería de Prompts",
+    "meta_description": "Descubre las diferencias prácticas entre ChatGPT, Claude, Gemini y DeepSeek y aprende qué prompt funciona mejor en cada uno. Guía con ejemplos listos para…",
+    "fecha": "2026-12-04"
+  },
+  {
     "titulo": "Prompts para validar ideas de negocio digitales desde cero",
     "slug": "prompts-para-validar-ideas-de-negocio-digitales-desde-cero",
     "categoria": "Prompts Avanzados",

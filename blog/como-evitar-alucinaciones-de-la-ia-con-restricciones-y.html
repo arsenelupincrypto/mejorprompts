@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090d16">
+  <title>Cómo evitar alucinaciones de la IA con restricciones y verificación | MejorPrompts.es</title>
+  <meta name="description" content="Aprende a evitar alucinaciones de la IA aplicando restricciones y verificación paso a paso en tus prompts. Guía práctica con ejemplos reales y errores a…">
+  <link rel="canonical" href="https://mejorprompts.es/blog/como-evitar-alucinaciones-de-la-ia-con-restricciones-y.html">
+  <meta property="og:title" content="Cómo evitar alucinaciones de la IA con restricciones y verificación">
+  <meta property="og:description" content="Aprende a evitar alucinaciones de la IA aplicando restricciones y verificación paso a paso en tus prompts. Guía práctica con ejemplos reales y errores a…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mejorprompts.es/blog/como-evitar-alucinaciones-de-la-ia-con-restricciones-y.html">
+  <meta property="og:site_name" content="MejorPrompts.es">
+  <meta property="og:locale" content="es_ES">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo evitar alucinaciones de la IA con restricciones y verificación","description":"Aprende a evitar alucinaciones de la IA aplicando restricciones y verificación paso a paso en tus prompts. Guía práctica con ejemplos reales y errores a…","inLanguage":"es-ES","datePublished":"2026-12-04","dateModified":"2026-12-04","mainEntityOfPage":{"@type":"WebPage","@id":"https://mejorprompts.es/blog/como-evitar-alucinaciones-de-la-ia-con-restricciones-y.html"},"author":{"@type":"Organization","name":"MejorPrompts.es","url":"https://mejorprompts.es"},"publisher":{"@type":"Organization","name":"MejorPrompts.es","url":"https://mejorprompts.es"}}</script>
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="bar">
+      <div class="brand-group">
+        <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+        <a href="/blog/index.html" class="btn-back" data-es="← Todos los artículos" data-en="← All articles">← Todos los artículos</a>
+        <a href="/index.html#herramientas" class="btn-back" data-es="🛠️ Herramientas" data-en="🛠️ Tools">🛠️ Herramientas</a>
+        <a href="/generador.html" class="btn-back" data-es="✨ Generador IA" data-en="✨ AI Generator">✨ Generador IA</a>
+      </div>
+      <div class="bar-actions">
+        <div class="lang" role="group" aria-label="Idioma / Language"><button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button><button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a href="/generador.html#monetizacion" class="btn-top-courses">⭐ Manual Pro (9€)</a>
+      </div>
+    </nav>
+
+    <main>
+      <article class="post-card">
+        <div class="meta-row">
+          <span class="cat-pill">Prompts Avanzados</span>
+          <span>📅 <time datetime="2026-12-04" data-es="4 de diciembre de 2026" data-en="December 4, 2026">4 de diciembre de 2026</time></span>
+          <span data-es="⏱️ Lectura: 5 min" data-en="⏱️ Reading: 5 min">⏱️ Lectura: 5 min</span>
+        </div>
+        <h1>Cómo evitar alucinaciones de la IA con restricciones y verificación</h1>
+        <svg class="portada" viewBox="0 0 800 307" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mpFondo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="55%" stop-color="#172554"/>
+        <stop offset="100%" stop-color="#090d16"/>
+      </linearGradient>
+      <linearGradient id="mpAcento" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="307" fill="url(#mpFondo)"/>
+    <circle cx="710" cy="58" r="130" fill="#38bdf8" fill-opacity="0.07"/>
+    <circle cx="105" cy="262" r="105" fill="#f59e0b" fill-opacity="0.06"/>
+    <rect x="44" y="34" width="196" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="142" y="53" fill="#7dd3fc" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" text-anchor="middle">PROMPTS AVANZADOS</text>
+    <text fill="#f8fafc" font-family="Georgia,'Times New Roman',serif" font-size="32" font-weight="700"><tspan x="44" y="118">Cómo evitar alucinaciones de la IA</tspan><tspan x="44" y="159">con restricciones y verificación</tspan></text>
+    <text x="44" y="199" fill="#a3b1c6" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="17">Guía práctica paso a paso · MejorPrompts.es</text>
+    <rect x="44" y="225" width="210" height="4" rx="2" fill="url(#mpAcento)"/>
+    <text x="44" y="273" fill="#f59e0b" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="700">⚡ ROL + CONTEXTO + TAREA + FORMATO</text>
+  </svg>
+        <div class="post-body" lang="es">
+          <p>La IA generativa es brillante hasta que se inventa un dato, una cita o una ley que no existe. Y lo hace con una seguridad que asusta. Ese fenómeno se llama alucinación, y no es un fallo puntual: es una consecuencia directa de cómo funcionan los modelos de lenguaje. La buena noticia es que puedes reducirlo drásticamente si dejas de pedir "resúmenes brillantes" y empiezas a diseñar prompts con restricciones explícitas y mecanismos de verificación. En esta guía verás cómo hacerlo paso a paso, con ejemplos listos para copiar y pegar.</p>
+<h2>Por qué la IA alucina y cómo lo puedes frenar</h2>
+<p>Un modelo de lenguaje no consulta una base de datos de verdades: predice la siguiente palabra más probable. Cuando le pides algo que no sabe con certeza, rellena el hueco con lo que suena plausible. Ahí nace la alucinación. No es malicia, es estadística.</p>
+<p>Para frenarla, tienes que cambiar el contrato con el modelo. En lugar de pedirle "dame información", le pides "dame información solo si cumples estas condiciones; si no, dilo". Esa es la base de las restricciones. Y después necesitas un paso de verificación: que el propio modelo o tú comprobéis lo que ha devuelto.</p>
+<h3>El error de pedir sin límites</h3>
+<p>Un prompt como "háblame de la normativa de protección de datos en España" invita a mezclar el RGPD, la LOPDGDD y detalles inventados. En cambio, "resume solo los artículos que cites textualmente de la LOPDGDD; si no tienes el texto exacto, escribe 'no disponible'" reduce el riesgo. La diferencia está en las restricciones.</p>
+<h3>Restricción + verificación: el binomio que funciona</h3>
+<p>Las restricciones le dicen al modelo qué no puede hacer. La verificación le obliga a comprobar lo que ha hecho. Juntas convierten una respuesta creativa en una respuesta controlada. Y no necesitas herramientas externas: muchas veces basta con pedirle al modelo que revise su propia salida con criterios objetivos.</p>
+<h2>Cómo diseñar restricciones efectivas en tus prompts</h2>
+<p>Una restricción útil es concreta, comprobable y está ligada a una consecuencia. No vale decir "sé preciso". Hay que especificar el formato, la fuente, el nivel de detalle y qué hacer cuando no se sepa algo.</p>
+<h3>Restricciones de fuente y formato</h3>
+<p>Indica de dónde puede sacar la información y cómo debe presentarla. Por ejemplo: "Usa únicamente el texto que te pego a continuación. No añadas conocimiento externo. Cita entre corchetes el párrafo exacto del que sale cada afirmación". Esto elimina la tentación de inventar.</p>
+<h3>Restricciones de incertidumbre</h3>
+<p>Obliga al modelo a declarar cuándo no está seguro. Una fórmula sencilla: "Si no tienes certeza absoluta, escribe 'no verificado' y explica por qué". También funciona pedirle que separe hechos de suposiciones en dos listas.</p>
+<h3>Restricciones de formato de salida</h3>
+<p>Cuando el modelo tiene que rellenar una tabla con columnas fijas, es menos propenso a divagar. Pídele una estructura concreta: "Devuelve una tabla con tres columnas: afirmación, fuente citada, nivel de confianza (alto/medio/bajo)". La verificación se vuelve trivial.</p>
+<blockquote><p>Consejo de experto: no preguntes "¿es verdad esto?" al mismo modelo que lo ha generado. Pídele que lo verifique con una instrucción distinta y desde un rol escéptico. Si la respuesta cambia o se contradice, tienes una señal de alucinación.</p></blockquote>
+<h2>Verificación paso a paso: el flujo que debes seguir</h2>
+<p>La verificación no es un paso final, es un proceso. Te propongo un flujo de tres pasos que puedes aplicar a cualquier prompt.</p>
+<h3>Paso 1: genera con restricciones</h3>
+<p>Lanza el prompt principal con todas las restricciones que has definido. Guarda la salida. No la des por buena todavía.</p>
+<h3>Paso 2: pide una autoevaluación crítica</h3>
+<p>En un mensaje nuevo, pide al modelo que revise su propia respuesta con criterios explícitos. Por ejemplo: "Revisa la respuesta anterior. Marca con [DUDOSO] cualquier afirmación que no puedas respaldar con una fuente citada. Si no hay fuente, elimínala o cámbiala por 'no verificado'".</p>
+<h3>Paso 3: contraste externo selectivo</h3>
+<p>No puedes verificar todo, pero sí lo crítico. Coge las afirmaciones marcadas como dudosas o de alta importancia y compruébalas en una fuente fiable. Para acelerar este paso, puedes usar nuestro <a href="/generador.html">generador inteligente de prompts</a> y crear variantes del prompt de verificación adaptadas a tu sector.</p>
+<h2>Prompts reales para evitar alucinaciones</h2>
+<p>Aquí tienes tres prompts listos para copiar. Están diseñados para reducir invenciones y forzar la verificación.</p>
+<h3>Prompt 1: resumen con fuentes obligatorias</h3>
+<pre><code>Actúa como analista documental. Te voy a pegar un texto. Tu tarea es resumirlo en 5 puntos.
+Restricciones:
+- Usa solo la información del texto pegado. No añadas conocimiento externo.
+- Cada punto debe incluir entre corchetes el fragmento literal del texto que lo respalda.
+- Si un punto no se puede respaldar con un fragmento literal, no lo incluyas.
+- Al final, escribe una lista de "afirmaciones no verificadas" si las hay.
+Texto: [pega aquí el texto]</code></pre>
+<h3>Prompt 2: tabla de hechos con nivel de confianza</h3>
+<pre><code>Genera una tabla sobre [tema] con estas columnas: Afirmación, Fuente citada (autor o norma), Nivel de confianza (alto/medio/bajo).
+Reglas:
+- Si no puedes citar una fuente concreta, escribe "sin fuente" y baja el nivel de confianza a bajo.
+- No inventes nombres de autores, leyes ni fechas. Si no lo sabes, escribe "no verificado".
+- Máximo 8 filas. Prioriza los hechos más relevantes.
+- Después de la tabla, añade una nota explicando qué afirmaciones requieren verificación externa.</code></pre>
+<h3>Prompt 3: autoevaluación escéptica</h3>
+<pre><code>Vas a revisar la respuesta que me diste antes. Adopta el rol de un auditor escéptico.
+Tarea: marca con [DUDOSO] cada afirmación que no puedas respaldar con una fuente citada o un dato comprobable.
+Para cada marca [DUDOSO], explica en una frase por qué es dudosa.
+Si una afirmación es claramente falsa o inventada, corrígela o elimínala.
+Devuelve solo la lista de marcas y correcciones, sin repetir la respuesta original.</code></pre>
+<p>Si tu trabajo incluye comunicación escrita, puedes aplicar estas mismas restricciones a los correos. Prueba nuestro <a href="/emails.html">generador de emails con IA</a> y añade las reglas de verificación en el prompt. Y si estás preparando una candidatura, el <a href="/cv.html">creador de currículums</a> te ayuda a mantener los datos veraces sin inventar experiencia.</p>
+<h2>Errores frecuentes que debes evitar</h2>
+<ul>
+<li><strong>Pedir "todo lo que sepas" sin límites.</strong> Cuanto más abierto es el prompt, más espacio hay para inventar.</li>
+<li><strong>No exigir fuentes o citas.</strong> Si no pides respaldo, el modelo no lo dará por defecto.</li>
+<li><strong>Confiar en la primera respuesta.</strong> La verificación es un paso obligatorio, no opcional.</li>
+<li><strong>Usar el mismo rol para generar y verificar.</strong> Cambia a un rol auditor o escéptico para detectar contradicciones.</li>
+<li><strong>Ignorar las señales de duda.</strong> Si el modelo dice "creo que" o "probablemente", trátalo como una alerta.</li>
+<li><strong>No delimitar el texto fuente.</strong> Pega el texto entre marcadores claros y prohíbe salirse de él.</li>
+</ul>
+<p>Aplicar restricciones y verificación no hace que la IA sea infalible, pero reduce mucho el ruido. La clave está en tratar al modelo como un becario brillante pero imprudente: dale instrucciones claras, pídele que justifique lo que dice y revisa lo importante. Con estos tres prompts y el flujo de verificación, puedes empezar hoy mismo a obtener respuestas más fiables.</p>
+        </div>
+
+        <div class="cta-box">
+          <h3 data-es="⭐ Domina la IA en 20 minutos con el Manual Pro" data-en="⭐ Master AI in 20 minutes with the Pro Manual">⭐ Domina la IA en 20 minutos con el Manual Pro</h3>
+          <p data-es="Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude." data-en="Get the universal template (Role + Context + Task + Format) and 10 super-prompts ready to copy and paste into ChatGPT, DeepSeek and Claude.">Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude.</p>
+          <a href="/generador.html#monetizacion" class="cta-btn" data-es="Descargar Manual Definitivo (9€) →" data-en="Download the Definitive Manual (9€) →">Descargar Manual Definitivo (9€) →</a>
+        </div>
+      </article>
+
+      <div class="ad-inline">
+        <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+        <div id="banner-cpm">
+          <script type="text/javascript">atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+          <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+        </div>
+      </div>
+
+      <aside class="related-box"><h3 data-es="📚 Sigue aprendiendo en MejorPrompts.es" data-en="📚 Keep learning at MejorPrompts.es">📚 Sigue aprendiendo en MejorPrompts.es</h3><ul><li><a href="/blog/diferencias-reales-entre-chatgpt-claude-gemini-y-deepseek-que.html">→ Diferencias reales entre ChatGPT, Claude, Gemini y DeepSeek: qué</a></li><li><a href="/blog/prompts-para-validar-ideas-de-negocio-digitales-desde-cero.html">→ Prompts para validar ideas de negocio digitales desde cero</a></li><li><a href="/blog/prompts-de-copywriting-y-ventas-para-landing-y-redes.html">→ Prompts de copywriting y ventas para landing y redes</a></li><li><a href="/blog/ingenieria-de-prompts-para-webs-ligeras-sin-errores.html">→ Ingeniería de prompts para webs ligeras sin errores</a></li></ul></aside>
+    </main>
+  </div>
+  <footer class="wrap">
+    <p>© <span id="year">2026</span> MejorPrompts.es — <span data-es="Herramientas gratuitas y guías prácticas de Inteligencia Artificial." data-en="Free tools and practical guides on Artificial Intelligence.">Herramientas gratuitas y guías prácticas de Inteligencia Artificial.</span></p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/idiomas.js"></script>
+</body>
+</html>
