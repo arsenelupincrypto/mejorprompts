@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Prompts de investigación y síntesis sin perder matices",
+    "slug": "prompts-de-investigacion-y-sintesis-sin-perder-matices",
+    "categoria": "Prompts Avanzados",
+    "meta_description": "Aprende a crear prompts de investigación y síntesis de fuentes que conserven matices y contexto. Guía práctica con ejemplos listos para copiar y pegar.",
+    "fecha": "2026-12-05"
+  },
+  {
+    "titulo": "Prompts maestros para análisis de datos y productividad en la oficina",
+    "slug": "prompts-maestros-para-analisis-de-datos-y-productividad-en-la",
+    "categoria": "Productividad IA",
+    "meta_description": "Aprende a usar prompts maestros para analizar datos, automatizar hojas de cálculo y multiplicar tu productividad diaria en la oficina con IA.",
+    "fecha": "2026-12-05"
+  },
+  {
     "titulo": "Cómo evitar alucinaciones de la IA con restricciones y verificación",
     "slug": "como-evitar-alucinaciones-de-la-ia-con-restricciones-y",
     "categoria": "Prompts Avanzados",
