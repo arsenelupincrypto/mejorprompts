@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Cómo estructurar prompts profesionales: Rol + Contexto + Tarea +",
+    "slug": "como-estructurar-prompts-profesionales-rol-contexto-tarea",
+    "categoria": "Ingeniería de Prompts",
+    "meta_description": "Aprende a crear prompts profesionales con la fórmula Rol + Contexto + Tarea + Formato. Guía práctica con ejemplos listos para copiar y evitar errores…",
+    "fecha": "2026-12-06"
+  },
+  {
+    "titulo": "Flujos rápidos con IA para guiones, títulos y descripciones",
+    "slug": "flujos-rapidos-con-ia-para-guiones-titulos-y-descripciones",
+    "categoria": "Productividad IA",
+    "meta_description": "Aprende a crear guiones, títulos y descripciones para contenido digital con flujos rápidos de IA. Incluye prompts listos para copiar y pegar.",
+    "fecha": "2026-12-06"
+  },
+  {
     "titulo": "Prompts de investigación y síntesis sin perder matices",
     "slug": "prompts-de-investigacion-y-sintesis-sin-perder-matices",
     "categoria": "Prompts Avanzados",
