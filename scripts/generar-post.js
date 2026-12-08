@@ -293,39 +293,25 @@ const SELECTOR_IDIOMA = `<div class="lang" role="group" aria-label="Idioma / Lan
 // ============================================================
 // LIMPIEZA Y SANEADO DEL HTML GENERADO POR LA IA
 // ============================================================
-// Garantiza que contenido_html sea HTML válido y seguro:
-//  - sin vallas Markdown (```html ... ```), sin <think>, sin <script>/<style>/<iframe>...
-//  - solo etiquetas de contenido (p, h2-h4, listas, pre/code, blockquote, tablas, enlaces...)
-//  - sin atributos (salvo href seguro en <a>), sin <h1> (la plantilla ya pinta el suyo)
-//  - etiquetas siempre bien anidadas y cerradas
-//  - texto escapado correctamente
 const ETIQUETAS_PERMITIDAS = new Set(['p', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'pre', 'code', 'blockquote', 'strong', 'em', 'a', 'br', 'hr', 'table', 'thead', 'tbody', 'tr', 'th', 'td']);
 const ALIAS_ETIQUETAS = { b: 'strong', i: 'em', h1: 'h2', h5: 'h4', h6: 'h4', tfoot: 'tbody' };
 const ETIQUETAS_VACIAS = new Set(['br', 'hr']);
 const CONTENEDORES_TEXTO = new Set(['p', 'h2', 'h3', 'h4']);
 const SIN_TEXTO_DIRECTO = new Set(['ul', 'ol', 'table', 'thead', 'tbody', 'tr']);
-// Se eliminan con todo su contenido
 const ETIQUETAS_A_ELIMINAR = ['script', 'style', 'iframe', 'object', 'embed', 'noscript', 'template', 'title', 'head', 'svg', 'form', 'textarea', 'select', 'button', 'canvas', 'video', 'audio', 'math'];
-// Etiquetas HTML reales no permitidas: se descarta la etiqueta y se conserva el texto.
-// Cualquier otra "etiqueta" (p. ej. <tema>) es un marcador mal escapado y se muestra como texto.
 const ETIQUETAS_HTML_IGNORABLES = new Set(['html', 'body', 'div', 'span', 'section', 'article', 'main', 'header', 'footer', 'nav', 'aside', 'figure', 'figcaption', 'center', 'font', 'small', 'big', 'u', 's', 'strike', 'del', 'ins', 'mark', 'sup', 'sub', 'kbd', 'abbr', 'cite', 'q', 'time', 'label', 'img', 'input', 'meta', 'link', 'base', 'dl', 'dt', 'dd', 'details', 'summary', 'address', 'var', 'samp', 'tt', 'picture', 'source', 'caption', 'colgroup', 'col', 'wbr', 'hgroup', 'menu', 'fieldset', 'legend', 'option', 'optgroup', 'data', 'dfn', 'bdi', 'bdo']);
 
-// Convierte vallas Markdown en HTML: si dentro hay HTML se "desenvuelven";
-// si es texto plano (un prompt, por ejemplo) pasa a <pre><code>.
 function desenvolverBloquesMarkdown(html) {
   const tieneBloquesHTML = /<\s*\/?\s*(?:p|h[1-6]|ul|ol|li|pre|blockquote|div|section|article|table)\b/i;
   return html
-    // El cierre es un ``` que NO va seguido de letras (así "```html" se trata como apertura, no como cierre)
     .replace(/```[a-zA-Z0-9_+-]*[ \t]*\n?([\s\S]*?)(?:```(?![a-zA-Z0-9_+-])|$)/g, (_, interior) => {
       if (tieneBloquesHTML.test(interior)) return `\n${interior}\n`;
       const texto = interior.trim();
       return texto ? `<pre><code>${escaparHTML(texto)}</code></pre>` : '';
     })
-    .replace(/```[a-zA-Z0-9_+-]*/g, ''); // vallas sueltas que hayan quedado
+    .replace(/```[a-zA-Z0-9_+-]*/g, '');
 }
 
-// Deja cada <pre> como <pre><code>TEXTO ESCAPADO</code></pre>, cerrado y sin etiquetas internas.
-// Así un marcador como <tema> dentro de un prompt se ve como texto y nunca rompe el HTML.
 function normalizarBloquesPre(html) {
   return html.replace(/<pre\b[^>]*>([\s\S]*?)(?:<\/pre\s*>|(?=<h[1-6]\b)|$)/gi, (_, interior) => {
     let texto = interior
@@ -339,7 +325,6 @@ function normalizarBloquesPre(html) {
   });
 }
 
-// Solo se admiten enlaces internos, https/http y mailto. Devuelve null si el enlace no es seguro.
 function construirAtributosEnlace(atributos) {
   const m = String(atributos || '').match(/href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i);
   if (!m) return null;
@@ -350,8 +335,6 @@ function construirAtributosEnlace(atributos) {
   return ` href="${escaparHTML(href)}"${externo ? ' target="_blank" rel="noopener noreferrer"' : ''}`;
 }
 
-// Recorre las etiquetas, descarta lo no permitido, reconstruye cada etiqueta sin atributos
-// y mantiene una pila para cerrar siempre lo que quede abierto.
 function sanearFragmentoHTML(html) {
   const salida = [];
   const pila = [];
@@ -366,13 +349,11 @@ function sanearFragmentoHTML(html) {
     const i = pila.lastIndexOf(nombre);
     if (i !== -1) while (pila.length > i) cerrarCima();
   };
-  // Cierra el <p>/<h2>/<h3>/<h4> abierto (y lo inline que contenga) antes de abrir un bloque
   const cerrarContenedorTexto = () => {
     for (let i = pila.length - 1; i >= 0; i--) {
       if (CONTENEDORES_TEXTO.has(pila[i])) { while (pila.length > i) cerrarCima(); return; }
     }
   };
-  // Cierra el elemento más cercano de "objetivos" sin traspasar los "limites"
   const cerrarMasCercano = (objetivos, limites) => {
     for (let i = pila.length - 1; i >= 0; i--) {
       if (objetivos.includes(pila[i])) { while (pila.length > i) cerrarCima(); return; }
@@ -452,9 +433,9 @@ function sanearFragmentoHTML(html) {
         return;
       case 'a': {
         const attrs = construirAtributosEnlace(atributos);
-        if (attrs === null) return; // enlace no seguro: se conserva el texto, sin enlace
+        if (attrs === null) return;
         asegurarContexto();
-        cerrarHasta('a'); // no se anidan enlaces
+        cerrarHasta('a');
         abrir('a', attrs);
         return;
       }
@@ -464,7 +445,7 @@ function sanearFragmentoHTML(html) {
         asegurarContexto();
         abrir(nombre);
         return;
-      default: // p, h2, h3, h4, ul, ol, blockquote, pre, table
+      default:
         prepararBloque();
         abrir(nombre);
     }
@@ -488,7 +469,7 @@ function sanearFragmentoHTML(html) {
       if (m[1] === '/') manejarCierre(nombre);
       else manejarApertura(nombre, m[3]);
     } else if (!ETIQUETAS_HTML_IGNORABLES.has(original)) {
-      procesarTexto(m[0]); // marcador tipo <tema>: se muestra como texto
+      procesarTexto(m[0]);
     }
   }
   procesarTexto(html.slice(ultimo));
@@ -514,7 +495,6 @@ function limpiarHTMLArticulo(html) {
 
   h = sanearFragmentoHTML(h);
 
-  // Limpieza final: bloques vacíos y saltos de línea sobrantes
   for (let i = 0; i < 3; i++) {
     h = h.replace(/<(p|li|h2|h3|h4|strong|em|blockquote|ul|ol)>(?:\s|&nbsp;|<br>)*<\/\1>/gi, '');
     h = h.replace(/<a\b[^>]*>(?:\s|&nbsp;|<br>)*<\/a>/gi, '');
@@ -527,7 +507,6 @@ function limpiarHTMLArticulo(html) {
   return h.trim();
 }
 
-// Valida y normaliza lo que devuelve la IA. Devuelve null si no es publicable.
 function validarArticulo(json) {
   if (!json || typeof json !== 'object') return null;
 
@@ -551,11 +530,8 @@ function validarArticulo(json) {
 }
 
 // ============================================================
-// PORTADA SVG (el título nunca se desborda ni se corta a mitad de palabra)
+// PORTADA SVG
 // ============================================================
-
-// Reparte el texto en líneas de como máximo `maxChars` caracteres, siempre entre palabras.
-// Si no cabe en `maxLineas`, recorta la última línea con "…".
 function dividirEnLineas(texto, maxChars, maxLineas) {
   const palabras = String(texto || '').trim().split(/\s+/).filter(Boolean);
   const lineas = [];
@@ -584,12 +560,9 @@ function generarSVGPortada(categoria, titulo) {
   const MARGEN = 44;
   const ANCHO_UTIL = ANCHO - MARGEN * 2;
 
-  // Categoría: píldora que se ajusta al texto
   const categoriaTxt = cortarTextoLimpio(limpiarTextoPlano(categoria) || 'Ingeniería de Prompts', 30).toUpperCase();
   const anchoPildora = Math.min(ANCHO_UTIL, Math.round(categoriaTxt.length * 9.4 + 36));
 
-  // Título: se prueba de mayor a menor tamaño hasta que quepa en 3 líneas sin recortar.
-  // 0,62 em por carácter es una estimación prudente que cubre también las fuentes serif de reserva.
   const tituloTxt = limpiarTextoPlano(titulo) || 'Guía de prompts';
   let tam = 32;
   let lineas = [];
@@ -613,7 +586,7 @@ function generarSVGPortada(categoria, titulo) {
     .map((linea, i) => `<tspan x="${MARGEN}" y="${yTitulo + i * interlineado}">${escaparHTML(linea)}</tspan>`)
     .join('');
 
-  return `<svg class="portada" viewBox="0 0 ${ANCHO} ${alto}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  return `<svg class="portada" viewBox="0 0 ${ANCHO} ${alto}" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="mpFondo" x1="0%" y1="0%" x2="100%" y2="100%">
         <stop offset="0%" stop-color="#0f172a"/>
@@ -637,18 +610,11 @@ function generarSVGPortada(categoria, titulo) {
   </svg>`;
 }
 
-// ============================================================
-// ESTILOS: hoja COMPARTIDA /blog/blog.css
-// ============================================================
-// Todo el aspecto del blog (índice y artículos, publicados y futuros) vive en
-// blog/blog.css. Las plantillas solo enlazan esa hoja, así que cualquier ajuste
-// visual se hace en un único archivo y se aplica a todos los artículos a la vez.
-// La ruta es relativa (blog.css) para que también funcione al abrir el HTML en local.
-const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">`;
+const FAVICON = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">`;
 const HOJA_ESTILOS = '<link rel="stylesheet" href="blog.css">';
 
 // ============================================================
-// PLANTILLA HTML DEL ARTÍCULO (LECTURA CÓMODA EN PANTALLA)
+// PLANTILLA HTML DEL ARTÍCULO
 // ============================================================
 function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
   const cuerpoLimpio = limpiarHTMLArticulo(post.contenido_html);
@@ -666,9 +632,8 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
   const palabras = extraerTexto(cuerpoLimpio).split(' ').filter(Boolean).length;
   const minutos = Math.max(1, Math.round(palabras / 220));
 
-  // Datos estructurados (los "<" se escapan para que nada pueda cerrar el <script>)
   const jsonLd = JSON.stringify({
-    '@context': 'https://schema.org',
+    '@context': '[https://schema.org](https://schema.org)',
     '@type': 'Article',
     headline: titulo,
     description: descripcion,
@@ -741,7 +706,7 @@ function construirHTMLArticulo(post, fecha, enlacesRelacionados) {
         <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
         <div id="banner-cpm">
           <script type="text/javascript">atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
-          <script type="text/javascript" src="https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37"></script>
+          <script type="text/javascript" src="[https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37](https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37)"></script>
         </div>
       </div>
 
@@ -833,7 +798,6 @@ function leerPostsExistentes(metaPath) {
   try {
     datos = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
   } catch (err) {
-    // Abortar es mejor que empezar de cero y perder todo el historial de artículos
     throw new Error(`posts.json está corrupto (${err.message}). Corrígelo antes de volver a ejecutar el script.`);
   }
   if (!Array.isArray(datos)) throw new Error('posts.json debe contener un array de artículos.');
@@ -849,7 +813,6 @@ function actualizarSitemap(slug, fecha) {
   if (!sitemap.includes(`${SITE_URL}/blog/index.html`)) {
     entradas += `  <url>\n    <loc>${SITE_URL}/blog/index.html</loc>\n    <lastmod>${fecha}</lastmod>\n  </url>\n`;
   } else {
-    // El índice cambia con cada artículo nuevo: se refresca su lastmod
     sitemap = sitemap.replace(
       /(<loc>https:\/\/mejorprompts\.es\/blog\/index\.html<\/loc>\s*<lastmod>)[^<]*(<\/lastmod>)/,
       (_, a, b) => `${a}${fecha}${b}`
@@ -865,7 +828,6 @@ function actualizarSitemap(slug, fecha) {
 // ============================================================
 // EJECUCIÓN PRINCIPAL
 // ============================================================
-// Cantidad de artículos por ejecución: --cantidad=N, variable de entorno CANTIDAD o 2 por defecto (mín. 1, máx. 5)
 function leerCantidad() {
   const arg = process.argv.find(a => a.startsWith('--cantidad='));
   const n = parseInt(arg ? arg.split('=')[1] : process.env.CANTIDAD, 10);
@@ -876,28 +838,35 @@ function leerCantidad() {
 const normalizarTitulo = t => generarSlug(limpiarTextoPlano(t));
 
 // Genera UN artículo con la cascada de IA (sin escribir nada en disco)
-async function generarArticulo(postsExistentes, temaElegido) {
-  // Solo los 40 más recientes: evita que el prompt crezca sin límite con el tiempo
-  const titulosPrevios = postsExistentes.slice(0, 40).map(p => p.titulo).join(' | ');
+async function generarArticulo(postsExistentes, temaElegido, intento = 0) {
+  const titulosPrevios = postsExistentes.slice(0, 50).map(p => p.titulo).join(' | ');
+  const enfoquesExtra = [
+    'Enfócalo en casos reales paso a paso y errores típicos.',
+    'Dale un enfoque práctico de productividad diaria con plantillas listas.',
+    'Céntralo en criterios de calidad, verificación y resultados medibles.',
+    'Plantea un flujo rápido para principiantes y usuarios intermedios.'
+  ];
+  const enfoque = enfoquesExtra[intento % enfoquesExtra.length];
 
   const systemPrompt = `Eres un redactor sénior especializado en ingeniería de prompts, productividad con IA y SEO en español de España.
 Escribe con tono natural, directo, humano y práctico (prohibido usar clichés como "en el vertiginoso mundo actual", "en conclusión", "sumérgete en", etc.).
 Devuelve ÚNICAMENTE un objeto JSON válido con esta estructura exacta:
 {
-  "titulo": "Título atractivo y claro orientado a intención de búsqueda (máx 65 caracteres)",
+  "titulo": "Título atractivo, concreto y distinto a los anteriores (máx 65 caracteres)",
   "categoria": "Categoría corta (ej: Prompts Avanzados, Productividad IA, Copywriting)",
   "meta_description": "Resumen persuasivo para Google de entre 130 y 155 caracteres",
   "contenido_html": "Artículo completo en HTML limpio"
 }`;
 
   const userPrompt = `Redacta una guía editorial completa (entre 1.000 y 1.400 palabras) sobre el tema: "${temaElegido}".
+Enfoque de este intento: ${enfoque}
 Requisitos obligatorios del contenido_html:
 1. Empieza directamente con un párrafo enganchador de introducción sin subtítulo previo.
 2. Usa entre 4 y 5 secciones con <h2> y subsecciones <h3> bien estructuradas.
 3. Incluye al menos 3 prompts reales y detallados listos para copiar y pegar dentro de etiquetas <pre><code>...</code></pre>. Dentro de ellos escribe los símbolos < y > como &lt; y &gt;.
 4. Incluye un bloque <blockquote> con un consejo profesional de experto y una lista <ul> de errores frecuentes que evitar.
 5. Enlaza de forma natural a nuestras herramientas gratuitas internas usando rutas relativas: <a href="/generador.html">generador inteligente de prompts</a>, <a href="/emails.html">generador de emails con IA</a> o <a href="/cv.html">creador de currículums</a>.
-6. No repitas ninguno de estos títulos ya publicados: ${titulosPrevios || 'Ninguno aún'}.
+6. NO repitas ni uses títulos muy parecidos a estos ya publicados: ${titulosPrevios || 'Ninguno aún'}.
 7. Formato del contenido_html: HTML puro con las etiquetas <p>, <h2>, <h3>, <ul>, <ol>, <li>, <pre>, <code>, <blockquote>, <strong>, <em> y <a>. No uses Markdown ni bloques de código con comillas invertidas, no incluyas <h1>, <html>, <body>, <style> ni <script>, y cierra todas las etiquetas. Dentro del JSON escapa las comillas dobles (\\") y los saltos de línea (\\n).`;
 
   return llamarCascadaIA(systemPrompt, userPrompt);
@@ -915,40 +884,47 @@ async function main() {
   const fecha = new Date().toISOString().split('T')[0];
   console.log(`📝 Objetivo de esta ejecución: ${cantidad} artículo(s).`);
 
+  const MAX_INTENTOS_POR_ARTICULO = 5;
   let publicados = 0;
+
   for (let i = 0; i < cantidad; i++) {
-    // Cada artículo ve los anteriores (también los de esta misma tanda): el tema rota
-    // con el nº de posts y el título/slug nunca se repite. Hasta 2 intentos por artículo.
     let resultado = null;
-    for (let intento = 0; intento < 2 && !resultado; intento++) {
-      const temaElegido = TEMAS[(postsExistentes.length + intento) % TEMAS.length];
+
+    for (let intento = 0; intento < MAX_INTENTOS_POR_ARTICULO && !resultado; intento++) {
+      const indiceTema = (postsExistentes.length + i * 3 + intento) % TEMAS.length;
+      const temaElegido = TEMAS[indiceTema];
       try {
-        const candidato = await generarArticulo(postsExistentes, temaElegido);
+        const candidato = await generarArticulo(postsExistentes, temaElegido, intento);
         const nuevoSlug = normalizarTitulo(candidato.titulo);
-        // Repetido = mismo título o uno que empieza igual que otro ya publicado (p. ej. recortado a 70 caracteres)
+
         const repetido = postsExistentes.some(p => {
           const previo = normalizarTitulo(p.titulo);
-          return previo === nuevoSlug || previo.startsWith(nuevoSlug) || nuevoSlug.startsWith(previo);
+          return (
+            previo === nuevoSlug ||
+            (nuevoSlug.length >= 25 && previo.startsWith(nuevoSlug)) ||
+            (previo.length >= 25 && nuevoSlug.startsWith(previo))
+          );
         });
+
         if (repetido) {
-          console.warn(`⚠️ Título repetido ("${candidato.titulo}"); probando con otro tema...`);
+          console.warn(`⚠️ Título repetido ("${candidato.titulo}") en intento ${intento + 1}/${MAX_INTENTOS_POR_ARTICULO}; probando otro tema/enfoque...`);
           continue;
         }
         resultado = candidato;
       } catch (err) {
-        console.warn(`⚠️ Artículo ${i + 1}/${cantidad}, intento ${intento + 1} fallido: ${err.message}`);
+        console.warn(`⚠️ Artículo ${i + 1}/${cantidad}, intento ${intento + 1}/${MAX_INTENTOS_POR_ARTICULO} fallido: ${err.message}`);
       }
     }
+
     if (!resultado) {
-      console.error(`❌ No se pudo generar el artículo ${i + 1}/${cantidad}; se detiene la tanda.`);
-      break;
+      console.warn(`⚠️ No se pudo generar el artículo ${i + 1}/${cantidad} tras ${MAX_INTENTOS_POR_ARTICULO} intentos.`);
+      continue;
     }
 
     const slugFinal = elegirSlugLibre(generarSlug(resultado.titulo), postsExistentes);
     resultado.slug = slugFinal;
     resultado.fecha = fecha;
 
-    // Bloque de enlaces internos a artículos anteriores (incluye los de esta tanda)
     const relacionados = postsExistentes.filter(p => p.slug && p.titulo).slice(0, 4);
     const enlacesHTML = relacionados.length > 0
       ? `<aside class="related-box"><h3 data-es="📚 Sigue aprendiendo en MejorPrompts.es" data-en="📚 Keep learning at MejorPrompts.es">📚 Sigue aprendiendo en MejorPrompts.es</h3><ul>${relacionados.map(r => `<li><a href="/blog/${escaparHTML(r.slug)}.html">→ ${escaparHTML(limpiarTextoPlano(r.titulo))}</a></li>`).join('')}</ul></aside>`
@@ -957,7 +933,6 @@ async function main() {
     const htmlFinal = construirHTMLArticulo(resultado, fecha, enlacesHTML);
     fs.writeFileSync(path.join(BLOG_DIR, `${slugFinal}.html`), htmlFinal, 'utf8');
 
-    // Metadatos y sitemap tras cada artículo (si la tanda se corta, lo ya hecho queda coherente)
     postsExistentes.unshift({
       titulo: resultado.titulo,
       slug: slugFinal,
@@ -973,7 +948,6 @@ async function main() {
 
   if (publicados === 0) throw new Error('No se publicó ningún artículo.');
 
-  // El índice se regenera UNA sola vez, con todos los artículos de la tanda
   actualizarIndiceBlog(postsExistentes);
   console.log(`✅ Tanda terminada: ${publicados} de ${cantidad} artículo(s). Listo para un único commit.`);
 }
