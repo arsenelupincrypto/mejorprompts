@@ -36,6 +36,16 @@
         .btn-manual { background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%); color: #090d16; font-size: 0.85rem; font-weight: 800; padding: 8px 16px; border-radius: 999px; text-decoration: none; transition: all .2s; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3); }
         .btn-manual:hover { filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5); }
         
+        /* BLOQUE TIENDA Y AFILIADOS */
+        .shop-cta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-top: 18px; padding: 14px 20px; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 14px; background: rgba(245, 158, 11, 0.07); }
+        .shop-cta p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--muted); flex: 1 1 320px; }
+        .shop-cta strong { color: var(--text); }
+        .shop-cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .shop-cta-actions a { padding: 9px 16px; border-radius: 8px; font-size: 0.88rem; font-weight: 800; text-decoration: none; text-align: center; border: 1px solid var(--gold); }
+        .shop-cta-main { background: var(--gold); color: #090d16; }
+        .shop-cta-alt { color: var(--gold); }
+        @media (max-width: 560px) { .shop-cta { text-align: center; } .shop-cta p { flex-basis: auto; } .shop-cta-actions { width: 100%; flex-direction: column; } }
+
         .hero { text-align: center; padding: 50px 0 30px; animation: fadeInDown 0.8s ease-out; }
         .hero h1 { 
             font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 16px; line-height: 1.1; 
@@ -220,6 +230,13 @@
                 </div>
             </div>
         </nav>
+        <aside class="shop-cta">
+            <p data-es="<strong>Tienda SmartLearning Pro:</strong> guías de IA, plugins de WordPress y más. ¿La recomiendas? Gana un 50% como afiliado." data-en="<strong>SmartLearning Pro store:</strong> AI guides, WordPress plugins and more. Recommend it and earn 50% as an affiliate."><strong>Tienda SmartLearning Pro:</strong> guías de IA, plugins de WordPress y más. ¿La recomiendas? Gana un 50% como afiliado.</p>
+            <div class="shop-cta-actions">
+                <a href="https://payhip.com/smartlearningpro" target="_blank" rel="noopener" class="shop-cta-main" data-es="🛍️ Ver la tienda" data-en="🛍️ Visit the store">🛍️ Ver la tienda</a>
+                <a href="afiliados.html" class="shop-cta-alt" data-es="🤝 Hazte afiliado" data-en="🤝 Become an affiliate">🤝 Hazte afiliado</a>
+            </div>
+        </aside>
         <main>
             <div class="hero">
                 <h1 data-es="Tu Caja de Herramientas de IA" data-en="Your AI Toolbox">Tu Caja de Herramientas de IA</h1>
