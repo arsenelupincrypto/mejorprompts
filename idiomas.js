@@ -36,6 +36,12 @@ document.addEventListener("DOMContentLoaded", function() {
         }); 
     });
 
+    // Enlaces a las tiendas en el pie de todas las páginas
+    var pie = document.querySelector('footer');
+    if (pie && !pie.querySelector('.mp-tiendas')) {
+        pie.insertAdjacentHTML('beforeend', '<p class="mp-tiendas" style="margin-top: 10px;"><a href="https://payhip.com/smartlearningpro" rel="noopener" target="_blank" style="color: var(--accent); text-decoration: underline;" data-es="🏪 Mi tienda: SmartLearning Pro" data-en="🏪 My store: SmartLearning Pro">🏪 Mi tienda: SmartLearning Pro</a> | <a href="https://payhip.com/VisualBuilding?af=af6b1c203669788" rel="sponsored noopener" target="_blank" style="color: var(--accent); text-decoration: underline;" data-es="⭐ Recomendado: Visual Building (enlace de afiliado)" data-en="⭐ Recommended: Visual Building (in Spanish, affiliate link)">⭐ Recomendado: Visual Building (enlace de afiliado)</a></p>');
+    }
+
     // AL CARGAR: Leer memoria o detectar navegador
     var savedLang = null; 
     try { 

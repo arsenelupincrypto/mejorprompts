@@ -110,3 +110,18 @@ textarea { max-width: 100%; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------------
+   6. Pie: aire arriba y abajo. La clase .wrap (padding: 0 18px) anulaba
+      el relleno vertical y los enlaces quedaban pegados al borde
+   --------------------------------------------------------------------- */
+footer.wrap {
+  padding-top: 24px;
+  padding-bottom: 40px;
+}
+
+/* Mientras el aviso de cookies está abierto, hueco extra para que no tape el pie */
+body:has(#cookie-banner[style*="flex"]) footer.wrap { padding-bottom: 110px; }
+@media (max-width: 768px) {
+  body:has(#cookie-banner[style*="flex"]) footer.wrap { padding-bottom: 190px; }
+}
