@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#090d16">
+  <title>ChatGPT, Claude, Gemini y DeepSeek: qué prompt usar en cada uno | MejorPrompts.es</title>
+  <meta name="description" content="Guía práctica con casos reales y errores típicos para elegir el prompt adecuado según la IA: ChatGPT, Claude, Gemini o DeepSeek. Incluye plantillas listas…">
+  <link rel="canonical" href="https://mejorprompts.es/blog/chatgpt-claude-gemini-y-deepseek-que-prompt-usar-en-cada-uno.html">
+  <meta property="og:title" content="ChatGPT, Claude, Gemini y DeepSeek: qué prompt usar en cada uno">
+  <meta property="og:description" content="Guía práctica con casos reales y errores típicos para elegir el prompt adecuado según la IA: ChatGPT, Claude, Gemini o DeepSeek. Incluye plantillas listas…">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mejorprompts.es/blog/chatgpt-claude-gemini-y-deepseek-que-prompt-usar-en-cada-uno.html">
+  <meta property="og:site_name" content="MejorPrompts.es">
+  <meta property="og:locale" content="es_ES">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">{"@context":"[https://schema.org](https://schema.org)","@type":"Article","headline":"ChatGPT, Claude, Gemini y DeepSeek: qué prompt usar en cada uno","description":"Guía práctica con casos reales y errores típicos para elegir el prompt adecuado según la IA: ChatGPT, Claude, Gemini o DeepSeek. Incluye plantillas listas…","inLanguage":"es-ES","datePublished":"2026-12-16","dateModified":"2026-12-16","mainEntityOfPage":{"@type":"WebPage","@id":"https://mejorprompts.es/blog/chatgpt-claude-gemini-y-deepseek-que-prompt-usar-en-cada-uno.html"},"author":{"@type":"Organization","name":"MejorPrompts.es","url":"https://mejorprompts.es"},"publisher":{"@type":"Organization","name":"MejorPrompts.es","url":"https://mejorprompts.es"}}</script>
+  <link rel="stylesheet" href="blog.css">
+</head>
+<body>
+  <div class="wrap">
+    <nav class="bar">
+      <div class="brand-group">
+        <a href="/index.html" class="brand">⚡ Mejor<span>Prompts</span>.es</a>
+        <a href="/blog/index.html" class="btn-back" data-es="← Todos los artículos" data-en="← All articles">← Todos los artículos</a>
+        <a href="/index.html#herramientas" class="btn-back" data-es="🛠️ Herramientas" data-en="🛠️ Tools">🛠️ Herramientas</a>
+        <a href="/generador.html" class="btn-back" data-es="✨ Generador IA" data-en="✨ AI Generator">✨ Generador IA</a>
+      </div>
+      <div class="bar-actions">
+        <div class="lang" role="group" aria-label="Idioma / Language"><button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button><button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button></div>
+        <a href="/generador.html#monetizacion" class="btn-top-courses">⭐ Manual Pro (9€)</a>
+      </div>
+    </nav>
+
+    <main>
+      <article class="post-card">
+        <div class="meta-row">
+          <span class="cat-pill">Ingeniería de Prompts</span>
+          <span>📅 <time datetime="2026-12-16" data-es="16 de diciembre de 2026" data-en="December 16, 2026">16 de diciembre de 2026</time></span>
+          <span data-es="⏱️ Lectura: 5 min" data-en="⏱️ Reading: 5 min">⏱️ Lectura: 5 min</span>
+        </div>
+        <h1>ChatGPT, Claude, Gemini y DeepSeek: qué prompt usar en cada uno</h1>
+        <svg class="portada" viewBox="0 0 800 307" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mpFondo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#0f172a"/>
+        <stop offset="55%" stop-color="#172554"/>
+        <stop offset="100%" stop-color="#090d16"/>
+      </linearGradient>
+      <linearGradient id="mpAcento" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8"/>
+        <stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+    </defs>
+    <rect width="800" height="307" fill="url(#mpFondo)"/>
+    <circle cx="710" cy="58" r="130" fill="#38bdf8" fill-opacity="0.07"/>
+    <circle cx="105" cy="262" r="105" fill="#f59e0b" fill-opacity="0.06"/>
+    <rect x="44" y="34" width="233" height="28" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="160.5" y="53" fill="#7dd3fc" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" letter-spacing="0.6" text-anchor="middle">INGENIERÍA DE PROMPTS</text>
+    <text fill="#f8fafc" font-family="Georgia,'Times New Roman',serif" font-size="32" font-weight="700"><tspan x="44" y="118">ChatGPT, Claude, Gemini y DeepSeek:</tspan><tspan x="44" y="159">qué prompt usar en cada uno</tspan></text>
+    <text x="44" y="199" fill="#a3b1c6" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="17">Guía práctica paso a paso · MejorPrompts.es</text>
+    <rect x="44" y="225" width="210" height="4" rx="2" fill="url(#mpAcento)"/>
+    <text x="44" y="273" fill="#f59e0b" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13.5" font-weight="700">⚡ ROL + CONTEXTO + TAREA + FORMATO</text>
+  </svg>
+        <div class="post-body" lang="es">
+          <p>Elegir la IA correcta es solo la mitad de la batalla. La otra mitad es escribir el prompt que cada modelo entiende mejor. No es lo mismo pedirle a Claude que analice un contrato que a Gemini que resuma un vídeo de YouTube, ni tiene sentido usar DeepSeek para redactar un email comercial si ChatGPT lo hace en tres segundos. En esta guía verás casos reales, paso a paso, con los prompts exactos que funcionan en cada herramienta y los errores que te costarán tiempo (y dinero).</p>
+<h2>1. ChatGPT: el todoterreno que brilla con instrucciones estructuradas</h2>
+<p>ChatGPT (GPT-4o y GPT-4.1) es el modelo más equilibrado para tareas mixtas: redacción, análisis de datos, generación de código y razonamiento encadenado. Su punto fuerte es que sigue muy bien las instrucciones jerárquicas y admite formatos de salida muy concretos (tablas, JSON, listas numeradas).</p>
+<h3>Caso real: extraer datos de un email desordenado</h3>
+<p>Imagina que recibes un correo de un cliente con tres pedidos mezclados en texto libre. Quieres una tabla limpia. El error típico es pedir "extrae los pedidos" sin más: ChatGPT inventará columnas o mezclará fechas. La solución es delimitar el formato.</p>
+<pre><code>Actúa como asistente de operaciones. Te paso un email desordenado.
+Extrae TODOS los pedidos y devuélvelos en una tabla Markdown con estas columnas exactas:
+| ID pedido | Fecha | Producto | Cantidad | Precio unitario | Total |
+Reglas:
+- Si falta un dato, escribe "NO DISPONIBLE".
+- No inventes fechas ni precios.
+- Si hay ambigüedad, añade una nota al final.
+Email:
+&lt;&lt;&lt;
+{pega aquí el email}
+&gt;&gt;&gt;</code></pre>
+<p>Este prompt funciona porque usa delimitadores (&lt;&lt;&lt; &gt;&gt;&gt;), define columnas exactas y prohíbe inventar. Si quieres generar variantes para otros contextos, prueba nuestro <a href="/generador.html">generador inteligente de prompts</a>.</p>
+<h3>Error típico en ChatGPT</h3>
+<p>Pedirle "sé creativo" sin más. ChatGPT tiende a alargar y adornar. Si buscas concisión, dilo explícitamente: "máximo 120 palabras, sin adjetivos innecesarios".</p>
+<h2>2. Claude: el rey del análisis largo y matizado</h2>
+<p>Claude (Sonnet 4 y Opus) destaca cuando el contexto es enorme (documentos de 100+ páginas) o cuando necesitas matices, ética y razonamiento cuidadoso. Su ventana de contexto amplia y su tendencia a citar fuentes lo hacen ideal para revisión legal, análisis de contratos, síntesis de informes o auditoría de textos.</p>
+<h3>Caso real: revisar un contrato de alquiler</h3>
+<p>El error habitual es pegar el contrato y preguntar "¿está bien?". Claude responderá con generalidades. En su lugar, pide un análisis estructurado por cláusulas y con citas textuales.</p>
+<pre><code>Eres un abogado especializado en derecho civil español.
+Analiza el siguiente contrato de alquiler y devuelve:
+1. Resumen en 5 bullets.
+2. Tabla con: cláusula | riesgo (alto/medio/bajo) | por qué | cita textual.
+3. Tres recomendaciones concretas antes de firmar.
+Reglas:
+- Cita literalmente entre comillas los fragmentos relevantes.
+- Si una cláusula es ambigua, indícalo.
+- No des consejo legal definitivo; sugiere consultar a un profesional.
+Contrato:
+&lt;&lt;&lt;
+{pega aquí el contrato}
+&gt;&gt;&gt;</code></pre>
+<p>Claude responde especialmente bien a este tipo de prompts porque respeta las citas y evita inventar cuando le pides explícitamente no hacerlo.</p>
+<h3>Error típico en Claude</h3>
+<p>Usarlo para tareas ultrarrápidas y triviales (un tweet, un asunto de email). Es más lento y verboso que ChatGPT o Gemini. Si necesitas velocidad, no es tu mejor opción.</p>
+<h2>3. Gemini: multimodal y conectado a Google</h2>
+<p>Gemini (1.5 Pro y 2.0 Flash) brilla cuando hay que trabajar con vídeo, audio, imágenes o información actualizada de Google. Su integración con Workspace y su capacidad multimodal lo hacen ideal para resumir reuniones grabadas, analizar capturas de pantalla o extraer datos de PDFs escaneados.</p>
+<h3>Caso real: resumir una reunión grabada</h3>
+<p>El error típico es subir el vídeo y pedir "resume". Gemini te dará un párrafo genérico. Mejor: pide acta estructurada con decisiones y responsables.</p>
+<pre><code>Analiza esta grabación de reunión y genera un acta con esta estructura:
+1. Asistentes (si se identifican).
+2. Temas tratados (máx. 5).
+3. Decisiones tomadas (lista numerada).
+4. Tareas asignadas: tabla con | tarea | responsable | fecha límite |.
+5. Riesgos o bloqueos mencionados.
+Reglas:
+- Si un responsable no se menciona, escribe "SIN ASIGNAR".
+- No interpretes; cita lo dicho.
+- Máximo 400 palabras en total.</code></pre>
+<p>Si además necesitas redactar el email de seguimiento a los asistentes, puedes pasar el acta a nuestro <a href="/emails.html">generador de emails con IA</a>.</p>
+<h3>Error típico en Gemini</h3>
+<p>Confiar en su resumen sin verificar datos concretos (fechas, cifras). Gemini a veces mezcla información del contexto con conocimiento general. Pide siempre citas o marcas de tiempo.</p>
+<h2>4. DeepSeek: el especialista en código y razonamiento económico</h2>
+<p>DeepSeek (V3 y R1) es la sorpresa del último año: ofrece razonamiento de nivel alto a un coste muy bajo. Brilla en programación, matemáticas, depuración de código y tareas de razonamiento paso a paso. Su modo R1 muestra el razonamiento interno, lo que resulta útil para auditar cómo llega a una conclusión.</p>
+<h3>Caso real: depurar un script de Python</h3>
+<p>El error típico es pegar el código y decir "no funciona". DeepSeek necesita contexto del error y del objetivo.</p>
+<pre><code>Eres un ingeniero de software senior.
+Tengo este script de Python que falla al ejecutarse.
+Objetivo del script: {describe qué debe hacer}.
+Error exacto:
+&lt;&lt;&lt;
+{pega aquí el traceback}
+&gt;&gt;&gt;
+Código:
+&lt;&lt;&lt;
+{pega aquí el código}
+&gt;&gt;&gt;
+Devuelve:
+1. Causa raíz en una frase.
+2. Código corregido completo.
+3. Explicación de los cambios (máx. 5 bullets).
+4. Test mínimo para verificar la corrección.</code></pre>
+<p>DeepSeek también es muy útil para generar currículums técnicos con estructura clara; si necesitas uno, pásalo después a nuestro <a href="/cv.html">creador de currículums</a>.</p>
+<h3>Error típico en DeepSeek</h3>
+<p>Usarlo para redacción creativa en español. Su estilo puede sonar más plano y anglicado que ChatGPT o Claude. Reserva DeepSeek para lo que hace mejor: código, lógica y matemáticas.</p>
+<h2>5. Errores frecuentes al elegir prompt según la IA</h2>
+<blockquote><p>Consejo profesional: antes de escribir el prompt, pregúntate qué necesita el modelo para no inventar. Si la tarea exige datos verificables, incluye fuentes o prohíbe explícitamente la especulación. Si exige formato, define columnas o secciones exactas. La mayoría de los fallos no vienen del modelo, sino de instrucciones vagas.</p></blockquote>
+<ul>
+<li><strong>Usar el mismo prompt en todas las IA</strong>: cada modelo tiene sesgos distintos. Claude cita, ChatGPT estructura, Gemini resume multimodal, DeepSeek razona paso a paso.</li>
+<li><strong>No delimitar el contexto</strong>: pegar textos largos sin marcadores (&lt;&lt;&lt; &gt;&gt;&gt;) hace que el modelo mezcle instrucciones con datos.</li>
+<li><strong>Pedir "sé creativo" sin límites</strong>: genera respuestas largas y difíciles de usar. Define longitud, tono y formato.</li>
+<li><strong>Confiar en datos sin verificar</strong>: fechas, cifras y nombres siempre deben revisarse, especialmente en Gemini y DeepSeek.</li>
+<li><strong>Ignorar el coste y la velocidad</strong>: para tareas triviales, usa el modelo más rápido; para análisis profundo, el más capaz.</li>
+<li><strong>No iterar</strong>: el primer prompt casi nunca es el definitivo. Pide a la IA que critique su propia respuesta y mejórala.</li>
+</ul>
+<p>Elegir bien el modelo y el prompt es cuestión de práctica. Empieza con un caso pequeño, mide el resultado y ajusta. Si quieres acelerar, guarda tus prompts ganadores en un documento y reutilízalos como plantilla.</p>
+        </div>
+
+        <div class="cta-box">
+          <h3 data-es="⭐ Domina la IA en 20 minutos con el Manual Pro" data-en="⭐ Master AI in 20 minutes with the Pro Manual">⭐ Domina la IA en 20 minutos con el Manual Pro</h3>
+          <p data-es="Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude." data-en="Get the universal template (Role + Context + Task + Format) and 10 super-prompts ready to copy and paste into ChatGPT, DeepSeek and Claude.">Accede a la plantilla universal (Rol + Contexto + Tarea + Formato) y 10 super-prompts listos para copiar y pegar en ChatGPT, DeepSeek y Claude.</p>
+          <a href="/generador.html#monetizacion" class="cta-btn" data-es="Descargar Manual Definitivo (9€) →" data-en="Download the Definitive Manual (9€) →">Descargar Manual Definitivo (9€) →</a>
+        </div>
+      </article>
+
+      <div class="ad-inline">
+        <div class="ad-label" data-es="Publicidad" data-en="Advertisement">Publicidad</div>
+        <div id="banner-cpm">
+          <script type="text/javascript">atOptions = { 'key' : '80e5e141b1ea9ca9050b0db182a7dc37', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+          <script type="text/javascript" src="[https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37](https://bauval.org/22/80e5e141b1ea9ca9050b0db182a7dc37)"></script>
+        </div>
+      </div>
+
+      <aside class="related-box"><h3 data-es="📚 Sigue aprendiendo en MejorPrompts.es" data-en="📚 Keep learning at MejorPrompts.es">📚 Sigue aprendiendo en MejorPrompts.es</h3><ul><li><a href="/blog/prompts-maestros-para-datos-y-oficina-casos-reales-paso-a-paso.html">→ Prompts maestros para datos y oficina: casos reales paso a paso</a></li><li><a href="/blog/prompts-de-copywriting-para-landing-y-redes-casos-reales.html">→ Prompts de copywriting para landing y redes: casos reales</a></li><li><a href="/blog/prompts-maestros-para-datos-y-oficina-calidad-y-verificacion.html">→ Prompts maestros para datos y oficina: calidad y verificación</a></li><li><a href="/blog/prompts-para-cv-y-cartas-que-superan-filtros-ats.html">→ Prompts para CV y cartas que superan filtros ATS</a></li></ul></aside>
+    </main>
+  </div>
+  <footer class="wrap">
+    <p>© <span id="year">2026</span> MejorPrompts.es — <span data-es="Herramientas gratuitas y guías prácticas de Inteligencia Artificial." data-en="Free tools and practical guides on Artificial Intelligence.">Herramientas gratuitas y guías prácticas de Inteligencia Artificial.</span></p>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script src="/idiomas.js"></script>
+</body>
+</html>

@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Guiones, títulos y descripciones con IA: flujos reales",
+    "slug": "guiones-titulos-y-descripciones-con-ia-flujos-reales",
+    "categoria": "Productividad IA",
+    "meta_description": "Aprende flujos rápidos con IA para guiones, títulos y descripciones. Casos reales paso a paso, prompts listos y errores típicos que debes evitar.",
+    "fecha": "2026-12-16"
+  },
+  {
+    "titulo": "ChatGPT, Claude, Gemini y DeepSeek: qué prompt usar en cada uno",
+    "slug": "chatgpt-claude-gemini-y-deepseek-que-prompt-usar-en-cada-uno",
+    "categoria": "Ingeniería de Prompts",
+    "meta_description": "Guía práctica con casos reales y errores típicos para elegir el prompt adecuado según la IA: ChatGPT, Claude, Gemini o DeepSeek. Incluye plantillas listas…",
+    "fecha": "2026-12-16"
+  },
+  {
     "titulo": "Prompts maestros para datos y oficina: casos reales paso a paso",
     "slug": "prompts-maestros-para-datos-y-oficina-casos-reales-paso-a-paso",
     "categoria": "Productividad IA",
