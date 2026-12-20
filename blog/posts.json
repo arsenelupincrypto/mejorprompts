@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Prompts de investigación y síntesis: guía para no perder matices",
+    "slug": "prompts-de-investigacion-y-sintesis-guia-para-no-perder-matices",
+    "categoria": "Prompts Avanzados",
+    "meta_description": "Aprende a crear prompts de investigación y síntesis que conservan matices y contexto. Flujo rápido para principiantes y usuarios intermedios con ejemplos…",
+    "fecha": "2026-12-20"
+  },
+  {
+    "titulo": "Prompts para webs ligeras: plantillas diarias sin errores",
+    "slug": "prompts-para-webs-ligeras-plantillas-diarias-sin-errores",
+    "categoria": "Productividad IA",
+    "meta_description": "Plantillas de prompts listas para programar webs ligeras en HTML, CSS y JavaScript sin errores. Flujo práctico para tu día a día con IA.",
+    "fecha": "2026-12-20"
+  },
+  {
     "titulo": "Prompts de copywriting para landing y redes: casos y errores",
     "slug": "prompts-de-copywriting-para-landing-y-redes-casos-y-errores",
     "categoria": "Copywriting con IA",
