@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Guiones, títulos y descripciones: flujos IA que funcionan",
+    "slug": "guiones-titulos-y-descripciones-flujos-ia-que-funcionan",
+    "categoria": "Productividad IA",
+    "meta_description": "Guía práctica con casos reales paso a paso y errores típicos para crear guiones, títulos y descripciones con IA en minutos. Incluye prompts listos para…",
+    "fecha": "2026-12-22"
+  },
+  {
+    "titulo": "Alucinaciones de IA: cómo evitarlas con restricciones y verificación",
+    "slug": "alucinaciones-de-ia-como-evitarlas-con-restricciones-y",
+    "categoria": "Prompts Avanzados",
+    "meta_description": "Aprende a evitar alucinaciones de la IA con restricciones claras y verificación paso a paso. Incluye plantillas listas para copiar y pegar en tu día a día.",
+    "fecha": "2026-12-22"
+  },
+  {
     "titulo": "Plantillas diarias para investigar y sintetizar sin perder matices",
     "slug": "plantillas-diarias-para-investigar-y-sintetizar-sin-perder",
     "categoria": "Productividad IA",
