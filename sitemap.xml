@@ -58,7 +58,7 @@
    </url>
   <url>
     <loc>https://mejorprompts.es/blog/index.html</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://mejorprompts.es/blog/prompts-avanzados-para-automatizar-correos-y-atencion-al-cliente.html</loc>
@@ -299,5 +299,13 @@
   <url>
     <loc>https://mejorprompts.es/blog/curriculums-y-cartas-que-pasan-ats-prompts-y-errores-reales.html</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://mejorprompts.es/blog/correos-y-soporte-prompts-que-suenan-humanos.html</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://mejorprompts.es/blog/flujo-expres-anti-alucinaciones-restricciones-y-verificacion-en.html</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
