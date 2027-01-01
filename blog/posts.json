@@ -1,5 +1,19 @@
 [
   {
+    "titulo": "Plantillas diarias para evitar alucinaciones de IA",
+    "slug": "plantillas-diarias-para-evitar-alucinaciones-de-ia",
+    "categoria": "Productividad IA",
+    "meta_description": "Aprende a evitar alucinaciones de IA con restricciones y verificación paso a paso. Incluye plantillas listas para copiar y pegar en tu día a día.",
+    "fecha": "2027-01-01"
+  },
+  {
+    "titulo": "CV y cartas: prompts que superan el filtro ATS paso a paso",
+    "slug": "cv-y-cartas-prompts-que-superan-el-filtro-ats-paso-a-paso",
+    "categoria": "Productividad IA",
+    "meta_description": "Guía práctica con prompts reales para crear currículums y cartas que pasan los filtros ATS. Casos paso a paso y errores típicos que debes evitar.",
+    "fecha": "2027-01-01"
+  },
+  {
     "titulo": "Flujo exprés anti-alucinaciones: restricciones y verificación en tus",
     "slug": "flujo-expres-anti-alucinaciones-restricciones-y-verificacion-en",
     "categoria": "Prompts Avanzados",
